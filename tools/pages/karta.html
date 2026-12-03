@@ -1,0 +1,18 @@
+    <div class="container">
+      <div class="page-head">
+        <h1 class="title title--size_h1">Карта</h1>
+      </div>
+
+      <div class="map-tools">
+        <nav class="chips chips--rail toolbar__chips" aria-label="Когда" data-when></nav>
+        <button class="button button--ghost button--size_s map-tools__near" type="button" data-near>
+          <svg class="icon icon--size_s" aria-hidden="true"><use href="#navigate"></use></svg>Рядом со мной
+        </button>
+      </div>
+      <nav class="chips chips--rail map-cats" aria-label="Категории" data-map-cats></nav>
+
+      <div class="map-layout">
+        <div class="map-layout__map" id="map-canvas" aria-label="Карта событий"></div>
+        <div class="map-layout__list" data-list aria-live="polite"></div>
+      </div>
+    </div>

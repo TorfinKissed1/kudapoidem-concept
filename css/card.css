@@ -1,0 +1,402 @@
+/* Карточки: событие, сбор, сообщество, категория; ленты и сетки для них. */
+
+/* Лента карточек: на компьютере четыре в ряд, дальше листается; на телефоне карточка почти на ширину экрана. */
+
+.rail {
+  --rail-gap: var(--space-m);
+  display: flex;
+  gap: var(--rail-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  flex: 0 0 calc((100% - 3 * var(--rail-gap)) / 4);
+  scroll-snap-align: start;
+}
+
+.rail--dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.rail--dragging * {
+  pointer-events: none;
+}
+
+@media (max-width: 1240px) {
+  .rail > * {
+    flex-basis: calc((100% - 2 * var(--rail-gap)) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .rail {
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    scroll-padding: 0 var(--gutter);
+  }
+
+  .rail > * {
+    flex-basis: min(78vw, 320px);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+/* Карточка события: ссылка на заголовке растянута на всю карточку, сердечко лежит слоем выше. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--color-tile);
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.card__badge:not(.tag--accent):not(.tag--dark) {
+  background: var(--color-surface);
+}
+
+.card__like {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+.card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.card__title {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card__link:focus-visible::after {
+  outline: 2px solid var(--color-wood);
+  outline-offset: -2px;
+  border-radius: var(--radius-m);
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.card__meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__meta .icon {
+  color: var(--color-wood);
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Строка в списке рядом с картой и в «Моём плане» */
+
+.card--row {
+  flex-direction: row;
+}
+
+.card--row .card__media {
+  flex: 0 0 132px;
+  aspect-ratio: auto;
+}
+
+.card--row .card__badge {
+  display: none;
+}
+
+.card--row .card__like {
+  top: 6px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+}
+
+.card--row .card__body {
+  padding: 12px 14px;
+}
+
+.card--row .card__title {
+  font-size: 16px;
+}
+
+.card--active {
+  border-color: var(--color-wood);
+}
+
+/* Аватар с инициалами: у сборов и сообществ */
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--avatar-color, var(--color-river));
+  color: var(--color-on-dark);
+  font-weight: 600;
+}
+
+.avatar--size_l {
+  width: 64px;
+  height: 64px;
+  font-size: 20px;
+}
+
+/* Сбор жителей */
+
+.gathers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-m);
+}
+
+.gather {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-l);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.gather__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gather__who {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gather__host {
+  font-weight: 600;
+}
+
+.gather__when,
+.gather__place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.gather__place .icon,
+.gather__when .icon {
+  color: var(--color-wood);
+}
+
+.gather__tag {
+  align-self: flex-start;
+}
+
+.gather__title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gather__text {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.gather__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+.gather__spots {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.gather .button:disabled {
+  border-color: var(--color-line);
+  background: var(--color-tile);
+  color: var(--color-muted);
+  cursor: default;
+}
+
+/* Сообщество */
+
+.community {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--space-l);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.community__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.community__name {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.community__kind {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.community__text {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.community__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: auto;
+  padding-top: var(--space-s);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+/* Полоса категорий: иконка над названием, на телефоне листается */
+
+.cats {
+  display: flex;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.cats::-webkit-scrollbar {
+  display: none;
+}
+
+.cats__item {
+  display: flex;
+  flex: 1 0 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 12px 8px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.cats__item + .cats__item {
+  border-left: 1px solid var(--color-line);
+}
+
+.cats__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--cat-color, var(--color-wood));
+}
+
+@media (hover: hover) {
+  .cats__item:hover {
+    background: var(--color-tile);
+  }
+}
+
+@media (max-width: 768px) {
+  .cats__item {
+    flex-basis: 92px;
+    min-height: 84px;
+    font-size: var(--fs-caption);
+  }
+}

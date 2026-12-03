@@ -1,0 +1,760 @@
+/* Каркас всех страниц: шапка, нижняя навигация, подвал, окна, листы, выпадающие списки. */
+
+/* Шапка */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.header--stuck {
+  border-bottom-color: var(--color-line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  height: var(--header-height);
+}
+
+.header__search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.header__link {
+  position: relative;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.header__link--active {
+  color: var(--color-wood);
+}
+
+@media (hover: hover) {
+  .header__link:hover {
+    color: var(--color-wood);
+  }
+}
+
+.header__plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.header__plan-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.header__plan-icon .icon-button__count {
+  top: -7px;
+  right: -12px;
+}
+
+@media (hover: hover) {
+  .header__plan:hover {
+    color: var(--color-wood);
+  }
+}
+
+@media (max-width: 1240px) {
+  .header__inner {
+    gap: var(--space-m);
+  }
+
+  .header__nav {
+    gap: var(--space-m);
+  }
+
+  .header__link--secondary {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header__nav,
+  .header__plan {
+    display: none;
+  }
+}
+
+/* Логотип: знак со строгими углами и плакатное название */
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__mark {
+  width: 40px;
+  height: 40px;
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .logo__mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo__text {
+    display: none;
+  }
+}
+
+/* Поиск */
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search__icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 44px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition: border-color var(--transition);
+}
+
+.search__input:focus {
+  border-color: var(--color-ink);
+}
+
+.search__input::placeholder {
+  color: var(--color-muted);
+}
+
+.search--size_l .search__input {
+  height: 60px;
+  padding-right: 140px;
+  font-size: 17px;
+}
+
+.search__submit {
+  position: absolute;
+  right: 6px;
+  min-height: 48px;
+}
+
+@media (max-width: 768px) {
+  .search--size_l .search__input {
+    height: 54px;
+    padding-right: 14px;
+  }
+
+  .search__submit {
+    display: none;
+  }
+}
+
+/* Нижняя навигация на телефоне и планшете: с 1024 пункты шапки уже не помещаются */
+
+.tabbar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-bar);
+    display: flex;
+    height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  body {
+    padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  }
+}
+
+.tabbar__item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tabbar__item--active {
+  color: var(--color-wood);
+}
+
+.tabbar__icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.tabbar__icon .icon-button__count {
+  top: -6px;
+  right: -12px;
+}
+
+/* Подвал */
+
+.footer {
+  margin-top: var(--space-section);
+  padding: var(--space-xl) 0 var(--space-l);
+  border-top: 1px solid var(--color-line);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 320px;
+}
+
+.footer__tagline {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, auto));
+  gap: 10px var(--space-xl);
+}
+
+.footer__link {
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-wood);
+  }
+}
+
+.footer__city {
+  width: 100%;
+  max-width: 860px;
+  margin: var(--space-xl) auto 0;
+  opacity: 0.35;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-l);
+  margin-top: var(--space-l);
+  color: var(--color-muted);
+  font-size: var(--fs-caption);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: var(--space-l);
+  }
+
+  .footer__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+}
+
+/* Окна. Открытие и закрытие ключевыми кадрами: переходы на [open] в Safari не срабатывают. */
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog {
+  width: min(600px, 100vw - 2 * var(--gutter));
+  max-width: none;
+  max-height: min(92dvh, 880px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.35s var(--ease-out);
+}
+
+.dialog--closing[open] {
+  animation: dialog-out 0.2s ease-in forwards;
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+  animation: fade-in 0.3s ease-out;
+}
+
+.dialog--closing::backdrop {
+  animation: fade-out 0.2s ease-in forwards;
+}
+
+.dialog__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-m) var(--space-m) var(--space-l);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-l);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.dialog__foot {
+  flex-shrink: 0;
+  padding: var(--space-m) var(--space-l);
+  padding-bottom: max(var(--space-m), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+/* На телефоне окно (фильтры, формы) на весь экран, крестик не под вырезом экрана. */
+@media (max-width: 768px) {
+  .dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .dialog__head {
+    padding-top: max(var(--space-m), env(safe-area-inset-top));
+  }
+
+  .dialog[open] {
+    animation: full-in 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .dialog--closing[open] {
+    animation: full-out 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+/* Лист снизу (выбор из списка, «позвать друга») на любом экране шириной до 768 */
+
+.sheet {
+  width: 100vw;
+  max-width: none;
+  max-height: 86dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-in 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sheet--closing[open] {
+  animation: sheet-out 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.sheet::backdrop {
+  background: var(--color-backdrop);
+  animation: fade-in 0.3s ease-out;
+}
+
+.sheet--closing::backdrop {
+  animation: fade-out 0.26s ease-in forwards;
+}
+
+.sheet__handle {
+  flex-shrink: 0;
+  height: 28px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sheet__handle::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+
+.sheet__title {
+  padding: 0 var(--space-l) var(--space-s);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sheet__body {
+  min-height: 0;
+  padding: var(--space-s) var(--space-l) var(--space-l);
+  padding-bottom: max(var(--space-l), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 769px) {
+  .sheet {
+    width: min(480px, 100vw - 2 * var(--gutter));
+    margin: auto;
+    border-radius: var(--radius-m);
+  }
+
+  .sheet[open] {
+    animation: dialog-in 0.35s var(--ease-out);
+  }
+
+  .sheet--closing[open] {
+    animation: dialog-out 0.2s ease-in forwards;
+  }
+
+  .sheet__handle {
+    display: none;
+  }
+
+  .sheet__title {
+    padding-top: var(--space-l);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes full-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes full-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(var(--sheet-out, 100%));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Выпадающий список: на компьютере панель под кнопкой, на телефоне лист снизу (select.js) */
+
+.select {
+  position: relative;
+}
+
+.select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  font-weight: 500;
+  text-align: left;
+  transition: border-color var(--transition);
+}
+
+.select--open .select__button {
+  border-color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .select__button:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.select__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select__arrow {
+  transition: transform var(--transition);
+}
+
+.select--open .select__arrow {
+  transform: rotate(180deg);
+}
+
+.select__panel {
+  position: fixed;
+  z-index: var(--z-float);
+  display: none;
+  max-height: 320px;
+  padding: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.select--open .select__panel {
+  display: block;
+  animation: select-in 0.22s var(--ease-out);
+}
+
+.select--closing .select__panel {
+  animation: select-out 0.16s ease-in forwards;
+}
+
+.select__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.select__option--active {
+  font-weight: 600;
+}
+
+.select__option--active::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-left: auto;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-2px);
+}
+
+@media (hover: hover) {
+  .select__option:hover {
+    background: var(--color-tile);
+  }
+}
+
+@keyframes select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes select-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Список выбора на телефоне открывается на весь экран, а не выпадает под кнопкой */
+.choice__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.choice__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 17px;
+  text-align: left;
+}
+
+.choice__option--active {
+  font-weight: 600;
+}
+
+.choice__option--active::after {
+  content: "";
+  width: 12px;
+  height: 7px;
+  margin-left: auto;
+  border-bottom: 2px solid var(--color-wood);
+  border-left: 2px solid var(--color-wood);
+  transform: rotate(-45deg) translateY(-2px);
+}
+
+/* Кнопка «Наверх» */
+
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-m));
+  z-index: var(--z-float);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition);
+}
+
+.to-top--visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .to-top:hover {
+    background: var(--color-tile);
+  }
+}
+
+/* Прелоадер первого экрана */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-paper);
+  transition: opacity 0.45s ease, visibility 0.45s;
+}
+
+/* Класс ставит preloader.js на <html>: к срабатыванию потолка разметка прелоадера может быть ещё не разобрана. */
+.is-ready .preloader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__mark {
+  width: 64px;
+  height: 64px;
+  animation: preloader-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes preloader-pulse {
+  to {
+    transform: translateY(-6px);
+  }
+}

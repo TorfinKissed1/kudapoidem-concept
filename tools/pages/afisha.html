@@ -1,0 +1,38 @@
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="title title--size_h1">Афиша</h1>
+          <p class="page-head__text">Концерты, спектакли, маркеты и прогулки по Новосибирску</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <nav class="chips chips--rail toolbar__chips" aria-label="Когда" data-when></nav>
+        <div class="toolbar__sort" data-sort></div>
+        <button class="button button--ghost toolbar__filters" type="button" data-open="filters">
+          <svg class="icon icon--size_s" aria-hidden="true"><use href="#filter"></use></svg>Фильтры<span data-filters-count></span>
+        </button>
+        <p class="toolbar__count" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="catalog">
+        <aside class="catalog__aside" aria-label="Фильтры">
+          <div class="filters" data-filters="aside"></div>
+        </aside>
+        <div class="catalog__main">
+          <div class="grid" data-list></div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="dialog filters-dialog" id="filters" aria-labelledby="filters-title">
+      <div class="dialog__head">
+        <h2 class="title title--size_h3" id="filters-title">Фильтры</h2>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+      </div>
+      <div class="dialog__body"><div class="filters" data-filters="dialog"></div></div>
+      <div class="dialog__foot filters-dialog__foot">
+        <button class="button button--ghost" type="button" data-reset>Сбросить</button>
+        <button class="button" type="button" data-close data-show></button>
+      </div>
+    </dialog>

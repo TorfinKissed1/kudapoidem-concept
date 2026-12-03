@@ -1,0 +1,62 @@
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="title title--size_h1">Собираемся</h1>
+          <p class="page-head__text">Жители ищут компанию на каток, рыбалку, настолки и прогулки</p>
+        </div>
+        <button class="button page-head__action" type="button" data-open="gather-form-dialog">
+          <svg class="icon icon--size_s" aria-hidden="true"><use href="#plus"></use></svg>Создать сбор
+        </button>
+      </div>
+
+      <nav class="chips chips--rail toolbar__chips gather-when" aria-label="Когда" data-gather-when></nav>
+      <div class="gathers" data-gathers></div>
+    </div>
+
+    <dialog class="dialog" id="gather-form-dialog" aria-labelledby="gather-form-title">
+      <div class="dialog__head">
+        <h2 class="title title--size_h3" id="gather-form-title">Новый сбор</h2>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+      </div>
+      <div class="dialog__body" data-gather-body>
+        <form class="form" data-gather-form novalidate>
+          <label class="field form__wide">
+            <span class="field__label">Что делаем</span>
+            <input class="field__input" type="text" name="title" maxlength="80" placeholder="Например, каток в Заельцовском парке" data-check>
+          </label>
+          <label class="field">
+            <span class="field__label">Дата</span>
+            <input class="field__input" type="date" name="date" data-check>
+          </label>
+          <label class="field">
+            <span class="field__label">Время</span>
+            <input class="field__input" type="time" name="time" data-check>
+          </label>
+          <label class="field form__wide">
+            <span class="field__label">Место</span>
+            <input class="field__input" type="text" name="place" maxlength="120" placeholder="Парк, адрес или ориентир" data-check>
+          </label>
+          <label class="field">
+            <span class="field__label">Сколько человек ищете</span>
+            <input class="field__input" type="number" name="spots" min="1" max="30" value="3" inputmode="numeric" data-check>
+          </label>
+          <label class="field">
+            <span class="field__label">Как с вами связаться</span>
+            <input class="field__input" type="text" name="contact" maxlength="60" placeholder="@ник или телефон" autocomplete="tel" data-kind="contact" data-check>
+          </label>
+          <label class="field form__wide">
+            <span class="field__label">Комментарий</span>
+            <textarea class="field__input field__input--area" name="comment" maxlength="500" placeholder="Что взять с собой, какой темп, есть ли места в машине"></textarea>
+          </label>
+          <div class="form__trap" aria-hidden="true">
+            <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label class="check form__wide">
+            <input class="check__input" type="checkbox" name="consent" data-check>
+            <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+            <span class="check__text">Согласен на обработку персональных данных, чтобы со мной связались участники сбора</span>
+          </label>
+          <button class="button form__submit" type="submit">Отправить на проверку</button>
+        </form>
+      </div>
+    </dialog>
