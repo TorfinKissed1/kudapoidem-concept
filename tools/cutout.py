@@ -20,7 +20,6 @@ BRAND = (200, 38, 29)
 JOBS = {
     "src-deco-city": ("line", 1536),
     "src-deco-people": ("line", 1200),
-    "src-hero-bridge": ("green", 1536),
 }
 
 
