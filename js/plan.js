@@ -23,7 +23,7 @@
       root.innerHTML = `
         <div class="empty">
           <p class="empty__title">План пока пуст</p>
-          <p class="empty__text">Нажмите на сердечко у события в афише или на карте, и оно появится здесь</p>
+          <p class="empty__text">Отмечайте события сердечком</p>
           <a class="button" href="afisha.html">Открыть афишу</a>
         </div>`;
       return;

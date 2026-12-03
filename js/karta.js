@@ -138,7 +138,7 @@
     document.querySelector('[data-list-title]').textContent = listTitle();
     document.querySelector('[data-list]').innerHTML = list.length
       ? list.map(({ ev, km }) => cardHtml(ev, '', km === null ? '' : metaHtml('navigate', `${kmText(km)} по прямой`))).join('')
-      : `<div class="empty"><p class="empty__title">Здесь пусто</p><p class="empty__text">На эту дату в выбранных категориях событий нет</p></div>`;
+      : `<div class="empty"><p class="empty__title">Ничего не нашлось</p><p class="empty__text">Выберите другую дату или категорию</p></div>`;
     renderMarks(list);
   }
 
@@ -171,7 +171,7 @@
       showMe();
       return render();
     }
-    if (!navigator.geolocation) return toast('Браузер не умеет определять место');
+    if (!navigator.geolocation) return toast('Браузер не определяет местоположение');
     navigator.geolocation.getCurrentPosition((position) => {
       me = { lat: position.coords.latitude, lng: position.coords.longitude };
       showMe();

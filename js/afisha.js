@@ -29,7 +29,7 @@
       ? list.map((ev) => cardHtml(ev)).join('')
       : `<div class="empty">
           <p class="empty__title">Ничего не нашлось</p>
-          <p class="empty__text">Попробуйте другую дату или уберите часть фильтров</p>
+          <p class="empty__text">Выберите другую дату или сбросьте фильтры</p>
           <button class="button button--ghost" type="button" data-reset-all>Сбросить всё</button>
         </div>`;
   }

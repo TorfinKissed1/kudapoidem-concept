@@ -21,7 +21,7 @@
     document.querySelector('[data-gathers]').innerHTML = list.length
       ? list.map(gatherHtml).join('')
       : `<div class="empty"><p class="empty__title">Пока никто не собирается</p>
-          <p class="empty__text">Создайте сбор сами: в городе точно найдутся попутчики</p></div>`;
+          <p class="empty__text">Создайте свой сбор</p></div>`;
   }
 
   function showDone(body) {
