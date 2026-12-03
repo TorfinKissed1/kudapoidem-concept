@@ -11,19 +11,13 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT / "tools" / "pages"
 SPRITE = re.compile(r"<!-- sprite -->.*?<!-- /sprite -->", re.S)
-LEAFLET = (
-    '  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" '
-    'integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">\n'
-)
-LEAFLET_JS = (
-    '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" '
-    'integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>\n'
-)
+# API Яндекс Карт 2.1. Без ключа карта рисуется, но пишет предупреждение в консоль: для боевого сайта нужен ключ на домен.
+YANDEX_MAPS = '  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>\n'
 
 # имя страницы: (заголовок, нужна ли карта, общие скрипты перед скриптом страницы)
 PAGES = {
-    "afisha": ("Афиша Новосибирска: все события", False, ["filters"]),
-    "karta": ("Карта событий Новосибирска", True, ["filters"]),
+    "afisha": ("Афиша Новосибирска: все события", False, []),
+    "karta": ("Карта событий Новосибирска", True, []),
     "sobytie": ("Событие: Куда пойдём?", True, []),
     "sobiraemsya": ("Собираемся: компании на вечер и выходные", False, ["forms"]),
     "soobshchestva": ("Сообщества жителей Новосибирска", False, []),
@@ -58,8 +52,7 @@ def main():
         extra = "".join(f'<script src="js/{script}.js?v={version}"></script>\n  ' for script in shared)
         page_tail = tail.replace('<script src="js/home.js', extra + '<script src="js/home.js').replace("js/home.js", f"js/{name}.js")
         if needs_map:
-            page_head = page_head.replace("</head>", LEAFLET + "</head>")
-            page_tail = page_tail.replace('  <script src="js/data.js', LEAFLET_JS + '  <script src="js/data.js')
+            page_tail = page_tail.replace('  <script src="js/data.js', YANDEX_MAPS + '  <script src="js/data.js')
         body = part.read_text(encoding="utf-8").strip("\n")
         (ROOT / f"{name}.html").write_text(f"{page_head}<main>\n{body}\n  </main>{page_tail}", encoding="utf-8", newline="\n")
         print(f"{name}.html собрана")

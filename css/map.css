@@ -1,0 +1,579 @@
+/* Страница карты и страница события: раскладка, метки, балун, вкладки. */
+
+/* Категории над картой: белая плашка с таблетками, наезжает на низ фото */
+
+.map-cats {
+  position: relative;
+  z-index: 4;
+  margin-top: -34px;
+  padding: 12px;
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.map-cats__icon {
+  color: var(--cat-color, currentColor);
+}
+
+.chips__item--active .map-cats__icon {
+  color: currentColor;
+}
+
+/* Карта: фильтры слева, карта справа; на телефоне карта не выше половины экрана, фильтры в окне */
+
+.map-layout {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.map-layout__filters {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: 20px;
+}
+
+.map-layout__map {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: clamp(440px, 58vh, 600px);
+  border-radius: var(--radius-l);
+  background: var(--color-tile);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.map-layout__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Карта во весь экран: тот же блок поверх страницы, чтобы свои кнопки остались на месте. */
+.map-layout__map--full {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  border-radius: 0;
+}
+
+.map-layout__open {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .map-layout {
+    flex-direction: column;
+  }
+
+  .map-layout__filters {
+    display: none;
+  }
+
+  .map-layout__open {
+    display: inline-flex;
+  }
+
+  .map-layout__map {
+    flex: none;
+    height: 50svh;
+    min-height: 300px;
+  }
+
+  .map-layout__map--full {
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .map-cats {
+    margin-right: calc(-1 * var(--gutter));
+    margin-left: calc(-1 * var(--gutter));
+    padding: 12px var(--gutter);
+    border-radius: 0;
+  }
+
+  .map-layout__map:not(.map-layout__map--full) {
+    margin: 0 calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+}
+
+/* Свои кнопки поверх карты: масштаб, «моё место», полный экран */
+
+.map-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.map-controls__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: color var(--transition);
+}
+
+.map-controls__button--active {
+  color: var(--color-accent);
+}
+
+.map-full {
+  position: absolute;
+  right: 12px;
+  bottom: 36px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .map-controls__button:hover,
+  .map-full:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* Метка на карте: капля цвета категории с её иконкой. Яндекс ставит левый верхний угол макета
+   в точку события, поэтому капля сдвинута так, чтобы в точку смотрело остриё. */
+
+.marker {
+  position: absolute;
+  top: -44px;
+  left: -18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50% 50% 50% 4px;
+  background: var(--marker-color, var(--color-accent));
+  box-shadow: 0 2px 6px rgba(31, 58, 95, 0.35);
+  color: var(--color-on-dark);
+  cursor: pointer;
+  transform: rotate(-45deg);
+  transform-origin: 50% 50%;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.marker__icon {
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+}
+
+.marker--active {
+  transform: rotate(-45deg) scale(1.22);
+}
+
+/* Балун: карточка события с картинкой слева. Ширина только числом: балун Яндекса подгоняет себя под
+   содержимое, и ширина в процентах от него зацикливает подгонку до падения вкладки. */
+
+.map-popup {
+  display: flex;
+  gap: 12px;
+  width: 300px;
+  font-family: var(--font-main);
+  color: var(--color-ink);
+}
+
+.map-popup__image {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+}
+
+.map-popup__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.map-popup__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.map-popup__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.map-popup__icon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent);
+}
+
+.map-popup__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .map-popup {
+    width: 240px;
+  }
+
+  .map-popup__image {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Страница события: слева картинка и описание, справа колонка действий */
+
+.event {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-l);
+  padding-top: var(--space-l);
+}
+
+.event__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-width: 0;
+}
+
+.event__top {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.event__media {
+  flex: 1 1 54%;
+  min-width: 0;
+}
+
+.event__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-l);
+  object-fit: cover;
+  background: var(--color-tile);
+}
+
+.event__info {
+  display: flex;
+  flex: 1 1 46%;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+}
+
+.event__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.event__tags--top .tag {
+  min-height: 34px;
+  padding: 0 16px;
+  font-size: var(--fs-small);
+}
+
+.event__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m) var(--space-l);
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fact__icon {
+  margin-top: 2px;
+  color: var(--color-accent);
+}
+
+.fact__label {
+  color: var(--color-muted);
+  font-size: var(--fs-caption);
+}
+
+.fact__value {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.event__source {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.event__source-link {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.event__side {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event__plan {
+  border-color: var(--color-blush);
+  background: var(--color-blush);
+}
+
+.event__plan.button--done {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+.event__plan.button--done .icon {
+  fill: currentColor;
+}
+
+.side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.side-card--blush {
+  background: var(--color-blush);
+  box-shadow: none;
+}
+
+.side-card__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.side-card__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.side-card__icon {
+  margin-top: 1px;
+  color: var(--color-accent);
+}
+
+.side-card__name {
+  font-weight: 700;
+}
+
+.side-card__link {
+  color: var(--color-sky-dark);
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+/* Вкладки события: на телефоне строка вкладок листается */
+
+.tabs__list {
+  display: flex;
+  gap: var(--space-s);
+  border-bottom: 1.5px solid var(--color-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.tabs__tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1.5px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.tabs__tab--active {
+  color: var(--color-accent);
+}
+
+.tabs__tab--active::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tabs__tab:hover {
+    color: var(--color-accent);
+  }
+}
+
+.tabs__panel {
+  padding-top: var(--space-l);
+  animation: tabs-in 0.3s var(--ease-out);
+}
+
+@keyframes tabs-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.event__about {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.event__text {
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+}
+
+.event__map {
+  position: relative;
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 240px;
+  border-radius: var(--radius-l);
+  background: var(--color-tile);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.event__map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.event__routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.program {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+}
+
+.program__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-m);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.program__time {
+  flex: 0 0 64px;
+  color: var(--color-accent);
+  font-family: var(--font-accent);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.program__text {
+  font-weight: 600;
+}
+
+@media (max-width: 1240px) {
+  .event__top,
+  .event__about {
+    flex-direction: column;
+  }
+
+  .event__map {
+    flex: none;
+    height: 260px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .event {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .event__side {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .event__tabs-list {
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+  }
+
+  .event__routes .button {
+    flex: 1 1 100%;
+  }
+}

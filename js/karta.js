@@ -1,17 +1,23 @@
-/* Карта событий на Leaflet. Метки красятся цветом категории, список рядом повторяет фильтры карты.
-   «Рядом со мной» спрашивает место у браузера и сортирует список по расстоянию по прямой. */
+/* Карта событий на API Яндекс Карт 2.1. Метки красятся цветом категории, карточки под картой повторяют фильтры.
+   «Рядом со мной» спрашивает место у браузера и сортирует карточки по расстоянию по прямой.
+   Без карты (API не загрузился) фильтры и карточки работают как обычно. */
 (function (KP) {
-  const { CATS } = KP.data;
-  const { esc, icon, cardHtml, category, eventImage, whenText, priceText, toast, reveal } = KP.ui;
+  const { CATS, DISTS } = KP.data;
+  const { esc, icon, cardHtml, metaHtml, category, eventImage, whenText, fmtDate, whenRange, toast, reveal, bindDialog, ISO_DATE } = KP.ui;
   const F = KP.filters;
   const CENTER = [55.03, 82.92];
   const EARTH_KM = 6371;
+  const MAX_FIT_ZOOM = 14;
+  const LIST_TITLES = { all: 'События на карте', now: 'Прямо сейчас в Новосибирске', today: 'Сегодня в Новосибирске',
+    tomorrow: 'Завтра в Новосибирске', weekend: 'На выходных', week: 'На этой неделе' };
 
   const state = F.fromUrl();
   let map = null;
-  let layer = null;
+  let marks = null;
+  let markerLayout = null;
   let me = null;
-  const markers = new Map();
+  let meMark = null;
+  const byId = new Map();
 
   // Гаверсинус: расстояние по прямой, дорог и мостов не знает, поэтому подписано «по прямой».
   function distanceKm(a, b) {
@@ -26,86 +32,158 @@
     return km < 1 ? `${Math.round(km * 1000)} м` : `${km.toFixed(1).replace('.', ',')} км`;
   }
 
-  function markerIcon(ev, active = false) {
-    const cat = category(ev.cat);
-    return L.divIcon({
-      className: '',
-      html: `<span class="marker ${active ? 'marker--active' : ''}" style="--marker-color:${cat.color}">${icon(cat.icon)}</span>`,
-      iconSize: [36, 36],
-      // Острый угол метки после поворота на 45 градусов смотрит вниз из центра: 18 + 18·√2 ≈ 43.
-      iconAnchor: [18, 43],
-      popupAnchor: [0, -44],
-    });
-  }
-
   function popupHtml(ev) {
     return `
-      <img class="map-popup__image" src="${eventImage(ev)}" alt="" width="1200" height="800">
-      <div class="map-popup__body">
-        <p class="map-popup__title">${esc(ev.t)}</p>
-        <p class="map-popup__meta">${esc(whenText(ev))} · ${esc(ev.place)}</p>
-        <p class="map-popup__meta">${esc(priceText(ev))}</p>
-        <a class="map-popup__link" href="sobytie.html?id=${encodeURIComponent(ev.id)}">Подробнее</a>
+      <div class="map-popup">
+        <img class="map-popup__image" src="${eventImage(ev)}" alt="" width="1200" height="800">
+        <div class="map-popup__body">
+          <p class="map-popup__title">${esc(ev.t)}</p>
+          <p class="map-popup__meta">${icon('calendar', 'map-popup__icon')}${esc(whenText(ev))}</p>
+          <p class="map-popup__meta">${icon('pin', 'map-popup__icon')}${esc(ev.place)}</p>
+          <div class="map-popup__foot">
+            <span class="tag">${esc(category(ev.cat).name)}</span>
+            <a class="button button--size_xs" href="sobytie.html?id=${encodeURIComponent(ev.id)}">Подробнее${icon('arrow-right', 'icon--size_s')}</a>
+          </div>
+        </div>
       </div>`;
   }
 
   function catChipsHtml() {
-    const all = `<button class="chips__item ${state.cats.length ? '' : 'chips__item--active'}" type="button" data-map-cat="">Все</button>`;
+    const all = `<button class="chips__item ${state.cats.length ? '' : 'chips__item--active'}" type="button" data-map-cat="">${icon('grid', 'icon--size_s')}Все события</button>`;
     return all + CATS.map((cat) => {
       const active = state.cats.includes(cat.id);
-      return `<button class="chips__item ${active ? 'chips__item--active' : ''}" type="button" data-map-cat="${cat.id}" aria-pressed="${active}">
-        <span class="check__dot" style="--tag-color:${cat.c}"></span>${esc(cat.n)}</button>`;
+      return `<button class="chips__item ${active ? 'chips__item--active' : ''}" type="button" data-map-cat="${cat.id}" aria-pressed="${active}"
+        style="--cat-color:${cat.c}">${icon(cat.icon, 'icon--size_s map-cats__icon')}${esc(cat.n)}</button>`;
     }).join('');
   }
 
-  function render() {
-    document.querySelector('[data-when]').innerHTML = F.whenChipsHtml(state);
-    document.querySelector('[data-map-cats]').innerHTML = catChipsHtml();
-    let list = F.apply(state).filter((ev) => Number.isFinite(ev.lat) && Number.isFinite(ev.lng));
-    if (me) list = list.map((ev) => ({ ev, km: distanceKm(me, ev) })).sort((a, b) => a.km - b.km).map(({ ev, km }) => Object.assign(Object.create(ev), { km }));
+  function checkHtml(value, label) {
+    return `
+      <label class="check">
+        <input class="check__input" type="checkbox" data-map-price="${value}" ${state.price === value ? 'checked' : ''}>
+        <span class="check__box">${icon('check', 'icon--size_s')}</span>
+        <span class="check__text">${label}</span>
+      </label>`;
+  }
 
-    layer.clearLayers();
-    markers.clear();
-    list.forEach((ev) => {
-      const marker = L.marker([ev.lat, ev.lng], { icon: markerIcon(ev), title: ev.t })
-        .bindPopup(popupHtml(ev), { className: 'map-popup', closeButton: true, maxWidth: 260 });
-      marker.on('click', () => highlight(ev.id, true));
-      layer.addLayer(marker);
-      markers.set(ev.id, { marker, ev });
+  function panelHtml() {
+    const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
+    return `
+      <div class="filters__group">
+        <p class="filters__title">Дата</p>
+        <div class="chips">${F.whenChipsHtml(state, ['today', 'weekend', 'week'], 'chips__item--size_s')}</div>
+        ${F.dateSelectHtml(state)}
+      </div>
+      <fieldset class="filters__group">
+        <legend class="filters__title">Формат</legend>
+        ${checkHtml('free', 'Бесплатно')}
+        ${checkHtml('paid', 'Платно')}
+      </fieldset>
+      <div class="filters__group">
+        <p class="filters__title">Место</p>
+        ${KP.select.html({ title: 'Район', name: 'dist', value: state.dist, options: dists })}
+        <button class="switch ${me ? 'switch--on' : ''}" type="button" data-near aria-pressed="${!!me}">
+          <span class="switch__label">${icon('navigate', 'icon--size_s')}Рядом со мной</span><span class="switch__track"></span>
+        </button>
+      </div>
+      <button class="button button--ghost button--size_s filters__reset" type="button" data-reset>${icon('refresh', 'icon--size_s')}Сбросить фильтры</button>`;
+  }
+
+  function listTitle() {
+    if (!ISO_DATE.test(state.when)) return LIST_TITLES[state.when];
+    return `События ${fmtDate(whenRange(state.when)[1] - 1)}`;
+  }
+
+  function events() {
+    const list = F.apply(state).filter((ev) => Number.isFinite(ev.lat) && Number.isFinite(ev.lng));
+    if (!me) return list.map((ev) => ({ ev, km: null }));
+    return list.map((ev) => ({ ev, km: distanceKm(me, ev) })).sort((a, b) => a.km - b.km);
+  }
+
+  function renderMarks(list) {
+    if (!map) return;
+    marks.removeAll();
+    byId.clear();
+    list.forEach(({ ev }) => {
+      const cat = category(ev.cat);
+      const mark = new ymaps.Placemark([ev.lat, ev.lng], {
+        color: cat.color, iconName: cat.icon, active: false, hintContent: esc(ev.t), balloonContent: popupHtml(ev),
+      }, {
+        iconLayout: markerLayout,
+        // Область нажатия: круг на месте капли, точка события у её острия.
+        iconShape: { type: 'Circle', coordinates: [0, -26], radius: 20 },
+        balloonOffset: [0, -40],
+        balloonMaxWidth: 340,
+        hideIconOnBalloonOpen: false,
+      });
+      mark.events.add('click', () => highlight(ev.id));
+      marks.add(mark);
+      byId.set(ev.id, mark);
     });
+  }
 
+  // Пока в поиске печатают, поле и панели не перерисовываются: иначе пропал бы курсор.
+  function render({ typing = false } = {}) {
+    const list = events();
+    if (!typing) {
+      document.querySelector('[data-f-q]').value = state.q;
+      document.querySelector('[data-map-cats]').innerHTML = catChipsHtml();
+      document.querySelectorAll('[data-map-filters]').forEach((panel) => { panel.innerHTML = panelHtml(); });
+      document.querySelector('.map-controls [data-near]').classList.toggle('map-controls__button--active', !!me);
+    }
+    const count = F.countText(list.length);
+    document.querySelector('[data-show]').textContent = list.length ? `Показать ${count}` : 'Ничего не нашлось';
+    const active = Number(state.when !== 'all') + Number(!!state.dist) + Number(state.price !== 'any') + Number(!!me);
+    document.querySelector('[data-filters-count]').textContent = active ? ` · ${active}` : '';
+    document.querySelector('[data-list-title]').textContent = listTitle();
     document.querySelector('[data-list]').innerHTML = list.length
-      ? list.map((ev) => {
-        const html = cardHtml(ev, 'card--row');
-        return ev.km === undefined ? html : html.replace('</h3>', `</h3><p class="card__meta">${icon('navigate', 'icon--size_s')}<span>${kmText(ev.km)} по прямой</span></p>`);
-      }).join('')
+      ? list.map(({ ev, km }) => cardHtml(ev, '', km === null ? '' : metaHtml('navigate', `${kmText(km)} по прямой`))).join('')
       : `<div class="empty"><p class="empty__title">Здесь пусто</p><p class="empty__text">На эту дату в выбранных категориях событий нет</p></div>`;
+    renderMarks(list);
   }
 
-  // Метка и строка списка подсвечиваются вместе; по нажатию на метку строка прокручивается в видимую часть списка.
-  function highlight(id, scroll = false) {
-    markers.forEach(({ marker, ev }, key) => marker.setIcon(markerIcon(ev, key === id)));
+  // Метка и карточка подсвечиваются вместе.
+  function highlight(id) {
+    byId.forEach((mark, key) => mark.properties.set('active', key === id));
     document.querySelectorAll('[data-list] .card').forEach((card) => card.classList.toggle('card--active', card.dataset.event === id));
-    if (!scroll) return;
-    const card = document.querySelector(`[data-list] [data-event="${CSS.escape(id)}"]`);
-    const list = document.querySelector('[data-list]');
-    if (card && getComputedStyle(list).overflowY === 'auto') list.scrollTo({ top: card.offsetTop - list.offsetTop, behavior: 'smooth' });
   }
 
-  function locate(button) {
+  function fit() {
+    const bounds = map && marks.getBounds();
+    if (!bounds) return;
+    map.setBounds(bounds, { checkZoomRange: true, zoomMargin: 50 }).then(() => {
+      if (map.getZoom() > MAX_FIT_ZOOM) map.setZoom(MAX_FIT_ZOOM);
+    });
+  }
+
+  function showMe() {
+    if (!map) return;
+    if (meMark) map.geoObjects.remove(meMark);
+    meMark = me ? new ymaps.Placemark([me.lat, me.lng], { hintContent: 'Вы здесь' }, { preset: 'islands#geolocationIcon' }) : null;
+    if (!meMark) return;
+    map.geoObjects.add(meMark);
+    map.setCenter([me.lat, me.lng], 13, { duration: 300 });
+  }
+
+  function toggleNear() {
+    if (me) {
+      me = null;
+      showMe();
+      return render();
+    }
     if (!navigator.geolocation) return toast('Браузер не умеет определять место');
-    button.disabled = true;
     navigator.geolocation.getCurrentPosition((position) => {
-      button.disabled = false;
       me = { lat: position.coords.latitude, lng: position.coords.longitude };
-      L.circleMarker([me.lat, me.lng], { radius: 8, color: '#fbfaf7', weight: 3, fillColor: '#1f3a5f', fillOpacity: 1 }).addTo(map);
-      map.setView([me.lat, me.lng], 13);
+      showMe();
       render();
-      toast('Список отсортирован по расстоянию');
-    }, () => {
-      button.disabled = false;
-      toast('Не удалось определить место');
-    }, { timeout: 10000, maximumAge: 60000 });
+      toast('Сначала ближайшие к вам');
+    }, () => toast('Не удалось определить место'), { timeout: 10000, maximumAge: 60000 });
+  }
+
+  function toggleFull(box, on = !box.classList.contains('map-layout__map--full')) {
+    box.classList.toggle('map-layout__map--full', on);
+    document.querySelector('[data-map-full-text]').textContent = on ? 'Свернуть карту' : 'Открыть карту в полный экран';
+    if (map) map.container.fitToViewport();
   }
 
   function change(patch) {
@@ -114,33 +192,75 @@
     render();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!window.L) {
-      document.getElementById('map-canvas').innerHTML = '<div class="empty"><p class="empty__text">Карта не загрузилась. Проверьте интернет и обновите страницу</p></div>';
-      return;
-    }
-    map = L.map('map-canvas', { zoomControl: true, scrollWheelZoom: true }).setView(CENTER, 12);
-    KP.ui.tiles(map);
-    layer = L.layerGroup().addTo(map);
+  function initMap() {
+    map = new ymaps.Map('map-canvas', { center: CENTER, zoom: 12, controls: [] }, { yandexMapDisablePoiInteractivity: true });
+    markerLayout = ymaps.templateLayoutFactory.createClass(
+      '<span class="marker {% if properties.active %}marker--active{% endif %}" style="--marker-color:{{ properties.color }}">'
+      + '<svg class="icon marker__icon" aria-hidden="true"><use href="#{{ properties.iconName }}"></use></svg></span>');
+    marks = new ymaps.GeoObjectCollection();
+    map.geoObjects.add(marks);
     render();
-    if (markers.size) map.fitBounds(L.featureGroup([...markers.values()].map(({ marker }) => marker)).getBounds(), { padding: [40, 40], maxZoom: 14 });
+    fit();
+    showMe();
+  }
 
-    document.querySelector('main').addEventListener('click', (event) => {
+  function bindPage() {
+    const page = document.querySelector('main');
+    const box = document.querySelector('[data-map-box]');
+    bindDialog(document.getElementById('map-filters'));
+    page.addEventListener('click', (event) => {
       const when = event.target.closest('[data-f-when]');
-      if (when) return change({ when: when.dataset.fWhen });
+      if (when) return change({ when: state.when === when.dataset.fWhen ? 'all' : when.dataset.fWhen });
       const cat = event.target.closest('[data-map-cat]');
       if (cat) {
         const id = cat.dataset.mapCat;
         if (!id) return change({ cats: [] });
         return change({ cats: state.cats.includes(id) ? state.cats.filter((item) => item !== id) : [...state.cats, id] });
       }
-      const near = event.target.closest('[data-near]');
-      if (near) locate(near);
+      if (event.target.closest('[data-near]')) return toggleNear();
+      if (event.target.closest('[data-reset]')) {
+        me = null;
+        showMe();
+        return change({ ...F.EMPTY, when: 'all' });
+      }
+      if (event.target.closest('[data-map-full]')) return toggleFull(box);
+      const zoom = event.target.closest('[data-zoom]');
+      if (zoom && map) map.setZoom(map.getZoom() + Number(zoom.dataset.zoom), { duration: 200, checkZoomRange: true });
+    });
+    page.addEventListener('change', (event) => {
+      const price = event.target.closest('[data-map-price]');
+      if (price) change({ price: price.checked ? price.dataset.mapPrice : 'any' });
+    });
+    page.addEventListener('input', (event) => {
+      if (!event.target.matches('[data-f-q]')) return;
+      Object.assign(state, { q: event.target.value.trim().slice(0, 80) });
+      F.toUrl(state);
+      render({ typing: true });
+    });
+    page.addEventListener('kp:select', (event) => {
+      const name = event.target.dataset.name;
+      if (name === 'dist') change({ dist: event.detail.value });
+      if (name === 'date') change({ when: event.detail.value || 'all' });
     });
     document.querySelector('[data-list]').addEventListener('mouseover', (event) => {
       const card = event.target.closest('[data-event]');
       if (card && !card.classList.contains('card--active')) highlight(card.dataset.event);
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && box.classList.contains('map-layout__map--full')) toggleFull(box, false);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    bindPage();
+    render();
     reveal();
+    // С главной «Рядом со мной» приходит с пометкой в адресе: место спрашиваем сразу.
+    if (new URLSearchParams(location.search).get('near') === '1') toggleNear();
+    if (!window.ymaps) {
+      document.getElementById('map-canvas').innerHTML = '<div class="empty"><p class="empty__text">Карта не загрузилась. Проверьте интернет и обновите страницу</p></div>';
+      return;
+    }
+    ymaps.ready(initMap);
   });
 })(window.KP = window.KP || {});

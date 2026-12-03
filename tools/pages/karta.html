@@ -1,18 +1,68 @@
-    <div class="container">
-      <div class="page-head">
-        <h1 class="title title--size_h1">Карта</h1>
+    <section class="hero hero--compact hero--overlap">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Карта событий</h1>
+          <p class="hero__lead">Афиша города и события от жителей</p>
+          <div class="search search--size_l hero__search" role="search">
+            <svg class="icon search__icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input class="search__input" type="search" placeholder="Событие, место или район" aria-label="Поиск по афише" autocomplete="off" data-f-q>
+          </div>
+        </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
+    </section>
 
-      <div class="map-tools">
-        <nav class="chips chips--rail toolbar__chips" aria-label="Когда" data-when></nav>
-        <button class="button button--ghost button--size_s map-tools__near" type="button" data-near>
-          <svg class="icon icon--size_s" aria-hidden="true"><use href="#navigate"></use></svg>Рядом со мной
-        </button>
-      </div>
+    <div class="container">
       <nav class="chips chips--rail map-cats" aria-label="Категории" data-map-cats></nav>
 
       <div class="map-layout">
-        <div class="map-layout__map" id="map-canvas" aria-label="Карта событий"></div>
-        <div class="map-layout__list" data-list aria-live="polite"></div>
+        <aside class="panel map-layout__filters" aria-label="Фильтры">
+          <h2 class="title title--size_h3 title--icon"><svg class="icon" aria-hidden="true"><use href="#filter"></use></svg>Фильтры</h2>
+          <div class="filters" data-map-filters="aside"></div>
+        </aside>
+        <button class="button button--ghost map-layout__open" type="button" data-open="map-filters">
+          <svg class="icon icon--size_s" aria-hidden="true"><use href="#filter"></use></svg>Фильтры<span data-filters-count></span>
+        </button>
+        <div class="map-layout__map" data-map-box>
+          <div class="map-layout__canvas" id="map-canvas" aria-label="Карта событий"></div>
+          <div class="map-controls">
+            <button class="map-controls__button" type="button" data-zoom="1" aria-label="Приблизить"><svg class="icon" aria-hidden="true"><use href="#plus"></use></svg></button>
+            <button class="map-controls__button" type="button" data-zoom="-1" aria-label="Отдалить"><svg class="icon" aria-hidden="true"><use href="#minus"></use></svg></button>
+            <button class="map-controls__button" type="button" data-near aria-label="Рядом со мной"><svg class="icon" aria-hidden="true"><use href="#navigate"></use></svg></button>
+          </div>
+          <button class="map-full" type="button" data-map-full><span data-map-full-text>Открыть карту в полный экран</span><svg class="icon icon--size_s" aria-hidden="true"><use href="#expand"></use></svg></button>
+        </div>
       </div>
+
+      <section class="section">
+        <div class="section__layout">
+          <div class="section__main">
+            <div class="section__head">
+              <h2 class="title title--size_h2 title--icon"><svg class="icon title__icon" aria-hidden="true"><use href="#calendar"></use></svg><span data-list-title>События на карте</span></h2>
+              <a class="link-arrow section__more" href="afisha.html">Все события <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+            </div>
+            <div class="grid" data-list aria-live="polite"></div>
+          </div>
+          <aside class="promo promo--blush section__aside section__aside--top">
+          <svg class="icon promo__icon" aria-hidden="true"><use href="#megaphone"></use></svg>
+          <h3 class="title promo__title">Добавить своё событие</h3>
+          <p class="promo__text">Концерт, маркет, встреча клуба или открытая тренировка. Публикация бесплатная.</p>
+          <a class="button button--size_s promo__button" href="organizatoram.html#zayavka">Разместить событие <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+          <img class="promo__art" src="img/gen/deco-city.webp" alt="" width="1536" height="338" loading="lazy">
+        </aside>
+        </div>
+      </section>
     </div>
+
+    <dialog class="dialog filters-dialog" id="map-filters" aria-labelledby="map-filters-title">
+      <div class="dialog__head">
+        <h2 class="title title--size_h3" id="map-filters-title">Фильтры</h2>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+      </div>
+      <div class="dialog__body"><div class="filters" data-map-filters="dialog"></div></div>
+      <div class="dialog__foot filters-dialog__foot">
+        <button class="button button--ghost" type="button" data-reset>Сбросить</button>
+        <button class="button" type="button" data-close data-show></button>
+      </div>
+    </dialog>
