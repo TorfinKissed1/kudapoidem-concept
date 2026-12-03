@@ -13,7 +13,7 @@ def block(name):
     if not match:
         sys.exit(f"не нашёл массив {name}")
     body = match.group(1)
-    body = body.replace(" — ", ", ").replace("—", "-")
+    body = body.replace(" \u2014 ", ", ").replace("\u2014", "-")
     # Комментарии-разделители внутри массива исходника в прототипе не нужны.
     body = re.sub(r"/\*.*?\*/", "", body)
     return f"[{body}\n]"
