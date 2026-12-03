@@ -3,8 +3,8 @@
   const { cardHtml, bindDialog, reveal } = KP.ui;
   const F = KP.filters;
   const SORTS = [
-    { value: 'time', label: 'Сначала ближайшие' },
-    { value: 'free', label: 'Сначала бесплатные' },
+    { value: 'time', label: 'Ближайшие' },
+    { value: 'free', label: 'Бесплатные' },
     { value: 'name', label: 'По названию' },
   ];
 
@@ -34,17 +34,13 @@
         </div>`;
   }
 
-  // Поле, в котором сейчас печатают, не перерисовываем: иначе пропал бы курсор. Во второй панели обновляем только значение.
+  // Пока в поиске печатают, панели не трогаем: от поиска в них ничего не зависит.
   function render(_, { typing } = {}) {
     document.querySelector('[data-when]').innerHTML = F.whenChipsHtml(state);
-    document.querySelectorAll('[data-filters]').forEach((panel) => {
-      if (typing && panel.contains(typing)) return;
-      if (typing) {
-        panel.querySelector('[data-f-q]').value = state.q;
-        return;
-      }
-      panel.innerHTML = F.panelHtml(state);
-    });
+    if (!typing) {
+      document.querySelector('[data-f-q]').value = state.q;
+      document.querySelectorAll('[data-filters]').forEach((panel) => { panel.innerHTML = F.panelHtml(state); });
+    }
     renderList();
   }
 
@@ -52,7 +48,7 @@
     const page = document.querySelector('main');
     F.bind(page, state, render);
     bindDialog(document.getElementById('filters'));
-    document.querySelector('[data-sort]').innerHTML = KP.select.html({ title: 'Сортировка', name: 'sort', value: sort, options: SORTS });
+    document.querySelector('[data-sort]').innerHTML = KP.select.html({ title: 'Сортировка', name: 'sort', value: sort, options: SORTS, iconName: 'sort' });
     document.querySelector('[data-sort]').addEventListener('kp:select', (event) => {
       event.stopPropagation();
       sort = event.detail.value;
@@ -60,12 +56,10 @@
     });
     page.addEventListener('click', (event) => {
       if (!event.target.closest('[data-reset-all]')) return;
-      Object.assign(state, { when: 'all', cats: [], dist: '', price: 'any', age: 'any', q: '' });
+      Object.assign(state, { ...F.EMPTY, when: 'all' });
       F.toUrl(state);
       render();
     });
-    const headerSearch = document.querySelector('.header__search .search__input');
-    if (headerSearch) headerSearch.value = state.q;
     render();
     reveal();
   });

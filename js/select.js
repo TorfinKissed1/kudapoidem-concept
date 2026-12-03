@@ -8,8 +8,8 @@
   const phone = matchMedia('(max-width: 768px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // options: [{ value, label }]
-  function html({ title, value, options, name = '', modifier = '' }) {
+  // options: [{ value, label }]; iconName ставит иконку перед подписью кнопки
+  function html({ title, value, options, name = '', modifier = '', iconName = '' }) {
     const current = options.find((option) => option.value === value) || options[0];
     const rows = options.map((option) => {
       const active = option.value === current.value;
@@ -19,6 +19,7 @@
     return `
       <div class="select ${modifier}" data-select data-name="${esc(name)}" data-title="${esc(title)}" data-value="${esc(current.value)}">
         <button class="select__button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(title)}" data-select-button>
+          ${iconName ? icon(iconName, 'icon--size_s select__icon') : ''}
           <span class="select__label" data-select-label>${esc(current.label)}</span>
           ${icon('chevron-down', 'icon--size_s select__arrow')}
         </button>

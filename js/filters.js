@@ -1,8 +1,9 @@
-/* Фильтры афиши и карты: состояние живёт в адресе страницы, чтобы подборку можно было переслать.
+/* Фильтры афиши, карты и подбора на главной: состояние живёт в адресе страницы, чтобы подборку можно было переслать.
    Панель рисуется в несколько мест сразу (сбоку и в окне на телефоне) из одного состояния. */
 (function (KP) {
   const { CATS, DISTS } = KP.data;
-  const { esc, upcoming, whenRange, category, plural } = KP.ui;
+  const { esc, upcoming, whenRange, category, plural, ISO_DATE, isoDate, dayName } = KP.ui;
+  const { nsk, dayStart } = KP.data;
 
   const WHEN = [
     { value: 'all', label: 'Все даты' },
@@ -17,6 +18,14 @@
     { value: 'free', label: 'Бесплатно' },
     { value: 'paid', label: 'Платно' },
   ];
+  // Время суток по часу начала в Новосибирске. Долгие выставки открыты весь день и подходят под любое.
+  const TIMES = [
+    { value: 'any', label: 'Любое время', from: 0, to: 24 },
+    { value: 'morning', label: 'Утро, до 12:00', from: 0, to: 12 },
+    { value: 'day', label: 'День, 12:00-18:00', from: 12, to: 18 },
+    { value: 'evening', label: 'Вечер, после 18:00', from: 18, to: 24 },
+  ];
+  const DATE_DAYS = 14;
   const AGES = [
     { value: 'any', label: 'Любой возраст' },
     { value: '0', label: 'Для всех, 0+' },
@@ -30,8 +39,10 @@
     const params = new URLSearchParams(location.search);
     const known = (list, value, fallback) => (list.some((item) => item.value === value) ? value : fallback);
     const cats = (params.get('cat') || '').split(',').filter((id) => CATS.some((cat) => cat.id === id));
+    const when = params.get('when') || '';
     return {
-      when: known(WHEN, params.get('when'), 'all'),
+      when: ISO_DATE.test(when) && !Number.isNaN(Date.parse(when)) ? when : known(WHEN, when, 'all'),
+      time: known(TIMES, params.get('time'), 'any'),
       cats,
       dist: DISTS.includes(params.get('dist')) ? params.get('dist') : '',
       price: known(PRICES, params.get('price'), 'any'),
@@ -40,21 +51,34 @@
     };
   }
 
-  function toUrl(state) {
+  function query(state) {
     const params = new URLSearchParams();
     if (state.when !== 'all') params.set('when', state.when);
+    if (state.time !== 'any') params.set('time', state.time);
     if (state.cats.length) params.set('cat', state.cats.join(','));
     if (state.dist) params.set('dist', state.dist);
     if (state.price !== 'any') params.set('price', state.price);
     if (state.age !== 'any') params.set('age', state.age);
     if (state.q) params.set('q', state.q);
-    const query = params.toString();
-    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+    return params.toString();
+  }
+
+  function toUrl(state) {
+    const search = query(state);
+    history.replaceState(null, '', search ? `?${search}` : location.pathname);
+  }
+
+  function matchesTime(ev, time) {
+    if (time === 'any' || ev.long) return true;
+    const { from, to } = TIMES.find((item) => item.value === time);
+    const hour = nsk(ev.s).getUTCHours();
+    return hour >= from && hour < to;
   }
 
   function matches(ev, state) {
     const range = whenRange(state.when);
     if (range && !(ev.e > range[0] && ev.s < range[1])) return false;
+    if (!matchesTime(ev, state.time)) return false;
     if (state.cats.length && !state.cats.includes(category(ev.cat).id)) return false;
     if (state.dist && ev.dist !== state.dist) return false;
     if (state.price === 'free' && !ev.free) return false;
@@ -71,18 +95,35 @@
     return upcoming().filter((ev) => matches(ev, state));
   }
 
-  // Сколько фильтров включено кроме даты: дата видна чипами над списком.
+  // Сколько фильтров включено кроме даты и поиска: они видны над списком.
   function activeCount(state) {
-    return state.cats.length + Number(!!state.dist) + Number(state.price !== 'any') + Number(state.age !== 'any') + Number(!!state.q);
+    return state.cats.length + Number(!!state.dist) + Number(state.price !== 'any') + Number(state.age !== 'any') + Number(state.time !== 'any');
   }
 
   function countText(count) {
     return `${count} ${plural(count, 'событие', 'события', 'событий')}`;
   }
 
-  function whenChipsHtml(state) {
-    return WHEN.map((item) => `<button class="chips__item ${item.value === state.when ? 'chips__item--active' : ''}" type="button"
+  function whenChipsHtml(state, values = WHEN.map((item) => item.value), modifier = '') {
+    return WHEN.filter((item) => values.includes(item.value)).map((item) => `<button class="chips__item ${modifier} ${item.value === state.when ? 'chips__item--active' : ''}" type="button"
       data-f-when="${item.value}" aria-pressed="${item.value === state.when}">${item.label}</button>`).join('');
+  }
+
+  // Ближайшие две недели списком: свой список на телефоне открывается окном, системный календарь выглядел бы чужим.
+  function dateSelectHtml(state) {
+    const days = Array.from({ length: DATE_DAYS }, (_, index) => {
+      const ms = dayStart(index);
+      return { value: isoDate(ms), label: dayName(ms) };
+    });
+    const picked = ISO_DATE.test(state.when) ? state.when : '';
+    const options = [{ value: '', label: 'Выбрать дату' }, ...days];
+    // Дата из адреса может быть дальше двух недель: показываем её отдельной строкой, а не сбрасываем.
+    if (picked && !days.some((day) => day.value === picked)) options.push({ value: picked, label: picked.split('-').reverse().join('.') });
+    return KP.select.html({ title: 'Дата', name: 'date', value: picked, options, iconName: 'calendar' });
+  }
+
+  function timeSelectHtml(state) {
+    return KP.select.html({ title: 'Время', name: 'time', value: state.time, options: TIMES, iconName: 'clock' });
   }
 
   function panelHtml(state) {
@@ -97,11 +138,9 @@
     const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
     return `
       <div class="filters__group">
-        <p class="filters__title">Поиск</p>
-        <div class="search">
-          ${KP.ui.icon('search', 'search__icon')}
-          <input class="search__input" type="search" data-f-q value="${esc(state.q)}" placeholder="Название или место" aria-label="Поиск по афише" autocomplete="off">
-        </div>
+        <p class="filters__title">Дата и время</p>
+        ${dateSelectHtml(state)}
+        ${timeSelectHtml(state)}
       </div>
       <fieldset class="filters__group">
         <legend class="filters__title">Категория</legend>
@@ -119,8 +158,11 @@
         <p class="filters__title">Возраст</p>
         ${KP.select.html({ title: 'Возраст', name: 'age', value: state.age, options: AGES })}
       </div>
-      <button class="link-arrow filters__reset" type="button" data-reset>Сбросить фильтры</button>`;
+      <button class="button button--ghost button--size_s filters__reset" type="button" data-reset>${KP.ui.icon('refresh', 'icon--size_s')}Сбросить фильтры</button>`;
   }
+
+  // Сброс не трогает день: он выбран чипами над списком и виден без панели.
+  const EMPTY = { time: 'any', cats: [], dist: '', price: 'any', age: 'any', q: '' };
 
   /* Подключение: onChange получает новое состояние после каждого изменения. */
   function bind(root, state, onChange) {
@@ -134,7 +176,7 @@
       if (when) return change({ when: when.dataset.fWhen });
       const price = event.target.closest('[data-f-price]');
       if (price) return change({ price: price.dataset.fPrice });
-      if (event.target.closest('[data-reset]')) change({ cats: [], dist: '', price: 'any', age: 'any', q: '' });
+      if (event.target.closest('[data-reset]')) change({ ...EMPTY });
     });
     root.addEventListener('change', (event) => {
       const box = event.target.closest('[data-f-cat]');
@@ -142,7 +184,7 @@
       const id = box.dataset.fCat;
       change({ cats: box.checked ? [...state.cats, id] : state.cats.filter((item) => item !== id) });
     });
-    // Поиск применяется по мере набора; панель при этом не перерисовывается, иначе поле теряло бы курсор.
+    // Поиск применяется по мере набора; поле при этом не перерисовывается, иначе оно теряло бы курсор.
     root.addEventListener('input', (event) => {
       if (!event.target.matches('[data-f-q]')) return;
       Object.assign(state, { q: event.target.value.trim().slice(0, 80) });
@@ -153,8 +195,10 @@
       const name = event.target.dataset.name;
       if (name === 'dist') change({ dist: event.detail.value });
       if (name === 'age') change({ age: event.detail.value });
+      if (name === 'date') change({ when: event.detail.value || 'all' });
+      if (name === 'time') change({ time: event.detail.value });
     });
   }
 
-  KP.filters = { WHEN, fromUrl, toUrl, apply, matches, activeCount, countText, whenChipsHtml, panelHtml, bind };
+  KP.filters = { WHEN, EMPTY, fromUrl, query, toUrl, apply, matches, activeCount, countText, whenChipsHtml, dateSelectHtml, timeSelectHtml, panelHtml, bind };
 })(window.KP = window.KP || {});

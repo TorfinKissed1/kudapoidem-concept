@@ -1,21 +1,25 @@
-    <div class="container">
-      <div class="page-head">
-        <div>
-          <h1 class="title title--size_h1">Сообщества</h1>
-          <p class="page-head__text">Кто уже собирает компании в городе</p>
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner hero__photo--water" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Сообщества</h1>
+          <p class="hero__lead">Кто уже собирает компании в городе</p>
         </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
-      <div class="gathers" data-communities></div>
+    </section>
+
+    <div class="container">
+      <div class="gathers gather-when" data-communities></div>
 
       <section class="section">
         <div class="notice" data-reveal="0">
-          <svg class="icon icon--size_l notice__icon" aria-hidden="true"><use href="#users"></use></svg>
+          <svg class="icon notice__icon" aria-hidden="true"><use href="#users"></use></svg>
           <div class="notice__body">
-            <h2 class="title title--size_h3">Своё сообщество?</h2>
-            <p class="notice__text">Расскажите о нём в боте: добавим в каталог и дадим кнопку «Вступить». Это бесплатно.</p>
+            <h2 class="title title--size_h3">Расскажите о своём сообществе в боте</h2>
           </div>
-          <a class="button notice__button" href="https://t.me/kudapoidembot" target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#send"></use></svg>Добавить сообщество</a>
           <img class="notice__art" src="img/gen/deco-city.webp" alt="" width="1536" height="338" loading="lazy">
+          <a class="button notice__button" href="https://t.me/kudapoidembot" target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#send"></use></svg>Добавить сообщество</a>
         </div>
       </section>
     </div>

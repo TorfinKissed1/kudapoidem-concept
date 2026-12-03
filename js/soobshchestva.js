@@ -16,7 +16,7 @@
         <p class="community__text">${esc(item.d)}</p>
         <div class="community__foot">
           <span>${item.m.toLocaleString('ru-RU')} ${plural(item.m, 'участник', 'участника', 'участников')}</span>
-          <a class="button button--size_s button--ghost" href="${BOT}" target="_blank" rel="noopener">${icon('send', 'icon--size_s')}Вступить</a>
+          <a class="button button--size_s button--outline" href="${BOT}" target="_blank" rel="noopener">${icon('send', 'icon--size_s')}Вступить</a>
         </div>
       </article>`;
   }

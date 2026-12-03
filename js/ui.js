@@ -1,6 +1,6 @@
 /* Общий интерфейс всех страниц: даты по Новосибирску, карточки, «Мой план», окна, листы, сообщения. */
 (function (KP) {
-  const { CATS, SUB, DAY, nsk, dayStart, EVENTS } = KP.data;
+  const { CATS, SUB, DAY, OFF, nsk, dayStart, EVENTS } = KP.data;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const BOT = 'https://t.me/kudapoidembot';
   const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -57,12 +57,12 @@
   }
 
   function badge(ev) {
-    if (ev.long) return { text: `До ${fmtDate(ev.e, true)}`, modifier: '' };
+    if (ev.long) return { text: `До ${fmtDate(ev.e, true)}`, modifier: 'tag--light' };
     if (isNow(ev)) return { text: 'Сейчас', modifier: 'tag--accent' };
     const offset = dayOffset(ev.s);
     if (offset === 0) return { text: 'Сегодня', modifier: 'tag--accent' };
     if (offset === 1) return { text: 'Завтра', modifier: 'tag--dark' };
-    return { text: fmtDate(ev.s, true), modifier: '' };
+    return { text: fmtDate(ev.s, true), modifier: 'tag--light' };
   }
 
   // Выходные этой недели; в субботу и воскресенье считаются от сегодняшнего дня.
@@ -73,8 +73,20 @@
     return [dayStart(6 - weekday), dayStart(8 - weekday)];
   }
 
+  // День по Новосибирску из записи ГГГГ-ММ-ДД: так дата приходит из адреса страницы и из списка дат.
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function isoDate(ms) {
+    return nsk(ms).toISOString().slice(0, 10);
+  }
+
   function whenRange(when) {
     const now = Date.now();
+    if (ISO_DATE.test(when)) {
+      const [year, month, day] = when.split('-').map(Number);
+      const start = Date.UTC(year, month - 1, day) - OFF;
+      return [Math.max(start, now), start + DAY];
+    }
     if (when === 'now') return [now, now + 1];
     if (when === 'today') return [now, dayStart(1)];
     if (when === 'tomorrow') return [dayStart(1), dayStart(2)];
@@ -170,21 +182,30 @@
     return `<span class="tag" style="--tag-color:${cat.color}"><span class="tag__dot"></span>${esc(cat.name)}</span>`;
   }
 
-  function cardHtml(ev, modifier = '') {
+  function metaHtml(name, text, modifier = '') {
+    return `<p class="card__meta">${icon(name, `icon--size_s card__meta-icon ${modifier}`)}<span class="card__meta-text">${esc(text)}</span></p>`;
+  }
+
+  // «Подробнее» здесь рисунок кнопки: вся карточка и так ссылка, вторая ссылка внутри была бы лишней остановкой для клавиатуры.
+  function cardHtml(ev, modifier = '', extraMeta = '') {
     const mark = badge(ev);
-    const price = ev.free ? '<span class="tag">Бесплатно</span>' : '';
     return `
       <article class="card ${modifier}" data-event="${esc(ev.id)}">
         <div class="card__media">
           <img class="card__image" src="${eventImage(ev)}" alt="" width="1200" height="800" loading="lazy">
-          <span class="tag ${mark.modifier} card__badge">${esc(mark.text)}</span>
+          <span class="tag tag--badge ${mark.modifier} card__badge">${esc(mark.text)}</span>
+          <span class="tag tag--light card__cat">${esc(category(ev.cat).name)}</span>
           ${likeHtml(ev.id, 'card__like')}
         </div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="sobytie.html?id=${encodeURIComponent(ev.id)}">${esc(ev.t)}</a></h3>
-          <p class="card__meta">${icon('pin', 'icon--size_s')}<span>${esc(ev.place)}</span></p>
-          <p class="card__meta">${icon('clock', 'icon--size_s')}<span>${esc(whenText(ev))}</span></p>
-          <div class="card__tags">${catTagHtml(ev)}${price}</div>
+          ${metaHtml('pin', ev.place)}
+          ${metaHtml('clock', whenText(ev), 'card__meta-icon--muted')}
+          ${extraMeta}
+          <div class="card__foot">
+            <span class="card__price">${esc(ev.free ? 'Бесплатно' : ev.price || '')}</span>
+            <span class="button button--size_xs card__more" aria-hidden="true">Подробнее${icon('arrow-right', 'icon--size_s')}</span>
+          </div>
         </div>
       </article>`;
   }
@@ -203,13 +224,13 @@
           <span class="avatar" style="--avatar-color:${gather.c}">${esc(gather.ini)}</span>
           <div class="gather__who">
             <p class="gather__host">${esc(gather.host)} собирает</p>
-            <p class="gather__when">${icon('clock', 'icon--size_s')}${esc(dayName(gather.when))}, ${esc(fmtTime(gather.when))}</p>
+            <p class="gather__when">${icon('clock', 'icon--size_s gather__icon')}${esc(dayName(gather.when))}, ${esc(fmtTime(gather.when))}</p>
           </div>
         </div>
-        <span class="tag gather__tag" style="--tag-color:${cat.color}"><span class="tag__dot"></span>${esc(cat.name)}</span>
+        <span class="tag gather__tag">${esc(cat.name)}</span>
         <h3 class="gather__title">${esc(gather.t)}</h3>
         <p class="gather__text">${esc(gather.cm)}</p>
-        <p class="gather__place">${icon('pin', 'icon--size_s')}${esc(gather.place)}</p>
+        <p class="gather__place">${icon('pin', 'icon--size_s gather__icon')}${esc(gather.place)}</p>
         <div class="gather__foot">
           <span class="gather__spots" data-gather-left>${spotsText(left)}</span>
           <button class="button button--size_s ${joined ? 'button--done' : ''}" type="button" data-going="${esc(gather.id)}"
@@ -366,7 +387,7 @@
       shareSheet = mountDialog(sheetHtml('share-sheet', 'Позвать друга', `
         <p class="share__text" data-share-text></p>
         <div class="share__actions">
-          <a class="button button--river button--wide" data-share-telegram target="_blank" rel="noopener">${icon('send', 'icon--size_s')}Отправить в Telegram</a>
+          <a class="button button--sky button--wide" data-share-telegram target="_blank" rel="noopener">${icon('send', 'icon--size_s')}Отправить в Telegram</a>
           <button class="button button--ghost button--wide" type="button" data-share-copy>${icon('link', 'icon--size_s')}Скопировать ссылку</button>
           <button class="button button--ghost button--wide" type="button" data-share-native hidden>${icon('share', 'icon--size_s')}Другие приложения</button>
         </div>`));
@@ -381,15 +402,6 @@
     native.hidden = !navigator.share;
     native.onclick = () => navigator.share({ title, text, url }).catch(() => {});
     openDialog(shareSheet);
-  }
-
-  /* Подложка карт. Тайлы OpenStreetMap годятся для прототипа: их правила допускают лёгкую нагрузку
-     с подписью, для боевого сайта с посещаемостью нужен свой поставщик подложки. */
-  function tiles(map) {
-    return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
   }
 
   /* Отметки и счётчики */
@@ -544,8 +556,8 @@
 
   KP.ui = {
     BOT, esc, icon, plural, fmtTime, fmtDate, dayName, dayOffset, whenText, isNow, whenRange, category, eventImage,
-    upcoming, findEvent, priceText, plan, going, cardHtml, gatherHtml, likeHtml, catTagHtml,
-    openDialog, closeDialog, mountDialog, bindDialog, dialogHead, sheetHtml, toast, share, tiles, reveal, reduceMotion,
+    upcoming, findEvent, priceText, plan, going, cardHtml, metaHtml, gatherHtml, likeHtml, catTagHtml,
+    ISO_DATE, isoDate, openDialog, closeDialog, mountDialog, bindDialog, dialogHead, sheetHtml, toast, share, reveal, reduceMotion,
   };
 
   document.addEventListener('DOMContentLoaded', init);

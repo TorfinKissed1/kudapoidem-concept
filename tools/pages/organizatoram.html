@@ -1,12 +1,16 @@
-    <div class="container">
-      <div class="page-head">
-        <div>
-          <h1 class="title title--size_h1">Как попасть в афишу</h1>
-          <p class="page-head__text">Публикация бесплатная. Каждую заявку смотрит человек, обычно отвечаем за 1-2 дня.</p>
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Как попасть в афишу</h1>
+          <p class="hero__lead">Публикация бесплатная. Каждую заявку смотрит человек, обычно отвечаем за 1-2 дня.</p>
+          <a class="button hero__action" href="#zayavka">Заполнить заявку <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
         </div>
-        <a class="button page-head__action" href="#zayavka">Заполнить заявку</a>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
+    </section>
 
+    <div class="container">
       <ol class="org-steps">
         <li class="org-step" data-reveal="0">
           <span class="steps__num">1</span>
@@ -34,24 +38,24 @@
         <div class="rules">
           <div class="rules__col rules__col--yes">
             <h2 class="title title--size_h3">Берём в афишу</h2>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg>Концерты, спектакли, выставки, экскурсии</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg>Маркеты, фестивали, гастрономические события</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg>Спортивные события и открытые тренировки</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg>Встречи сообществ и бесплатные городские события</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#check"></use></svg>Концерты, спектакли, выставки, экскурсии</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#check"></use></svg>Маркеты, фестивали, гастрономические события</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#check"></use></svg>Спортивные события и открытые тренировки</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#check"></use></svg>Встречи сообществ и бесплатные городские события</p>
           </div>
           <div class="rules__col rules__col--no">
             <h2 class="title title--size_h3">Не берём</h2>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>Рекламу услуг без конкретного события</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>Закрытые и корпоративные мероприятия</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>Онлайн-курсы без офлайн-части</p>
-            <p class="rules__item"><svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>Заявки без даты или без площадки</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#close"></use></svg>Рекламу услуг без конкретного события</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#close"></use></svg>Закрытые и корпоративные мероприятия</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#close"></use></svg>Онлайн-курсы без офлайн-части</p>
+            <p class="rules__item"><svg class="icon icon--size_s rules__icon" aria-hidden="true"><use href="#close"></use></svg>Заявки без даты или без площадки</p>
           </div>
         </div>
       </section>
 
       <section class="section">
         <h2 class="title title--size_h2 section__head">Что подготовить</h2>
-        <dl class="reqs">
+        <dl class="panel reqs">
           <div><dt class="reqs__term">Фото</dt><dd class="reqs__text">Горизонтальное, от 1200×800, без чужих водяных знаков</dd></div>
           <div><dt class="reqs__term">Описание</dt><dd class="reqs__text">До 700 знаков: что будет и для кого</dd></div>
           <div><dt class="reqs__term">Адрес</dt><dd class="reqs__text">Точный: улица и дом, чтобы доехали</dd></div>
@@ -62,59 +66,70 @@
       </section>
 
       <section class="section" id="zayavka">
-        <h2 class="title title--size_h2 section__head">Заявка на событие</h2>
-        <div class="form-card" data-org-card>
-          <form class="form" data-org-form novalidate>
-            <label class="field form__wide">
-              <span class="field__label">Название</span>
-              <input class="field__input" type="text" name="title" maxlength="120" data-check>
-            </label>
-            <label class="field">
-              <span class="field__label">Дата</span>
-              <input class="field__input" type="date" name="date" data-check>
-            </label>
-            <label class="field">
-              <span class="field__label">Время начала</span>
-              <input class="field__input" type="time" name="time" data-check>
-            </label>
-            <div class="field">
-              <span class="field__label">Категория</span>
-              <div data-org-cat></div>
-            </div>
-            <label class="field">
-              <span class="field__label">Цена</span>
-              <input class="field__input" type="text" name="price" maxlength="60" placeholder="Например, от 500 ₽ или бесплатно" data-check>
-            </label>
-            <label class="field">
-              <span class="field__label">Площадка</span>
-              <input class="field__input" type="text" name="place" maxlength="120" data-check>
-            </label>
-            <label class="field">
-              <span class="field__label">Адрес</span>
-              <input class="field__input" type="text" name="addr" maxlength="160" placeholder="Улица и дом" data-check>
-            </label>
-            <label class="field form__wide">
-              <span class="field__label">Описание</span>
-              <textarea class="field__input field__input--area" name="desc" maxlength="700" placeholder="Что будет и для кого" data-check></textarea>
-            </label>
-            <label class="field">
-              <span class="field__label">Ссылка на билеты</span>
-              <input class="field__input" type="url" name="tickets" maxlength="300" placeholder="https://">
-            </label>
-            <label class="field">
-              <span class="field__label">Контакт для связи</span>
-              <input class="field__input" type="text" name="contact" maxlength="60" placeholder="@ник, телефон или почта" autocomplete="tel" data-kind="contact" data-check>
-            </label>
-            <div class="form__trap" aria-hidden="true">
-              <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <label class="check form__wide">
-              <input class="check__input" type="checkbox" name="consent" data-check>
-              <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
-              <span class="check__text">Согласен на обработку персональных данных, чтобы со мной связались по заявке</span>
-            </label>
-            <button class="button form__submit" type="submit">Отправить на проверку</button>
-          </form>
+        <div class="apply">
+          <div class="apply__intro">
+            <h2 class="title title--size_h3">Что будет после отправки</h2>
+            <ul class="steps steps--column">
+              <li class="steps__item"><span class="steps__num">1</span><span class="steps__text">Заявку смотрит человек, обычно за 1-2 дня</span></li>
+              <li class="steps__item"><span class="steps__num">2</span><span class="steps__text">Если чего-то не хватает, напишем в ваш контакт</span></li>
+              <li class="steps__item"><span class="steps__num">3</span><span class="steps__text">Событие появится на сайте, на карте и в боте</span></li>
+            </ul>
+            <img class="apply__art" src="img/gen/deco-people.webp" alt="" width="1200" height="762" loading="lazy">
+          </div>
+          <div class="form-card apply__form" data-org-card>
+            <h2 class="title title--size_h2">Заявка на событие</h2>
+            <form class="form" data-org-form novalidate>
+              <label class="field form__wide">
+                <span class="field__label">Название</span>
+                <input class="field__input" type="text" name="title" maxlength="120" data-check>
+              </label>
+              <label class="field">
+                <span class="field__label">Дата</span>
+                <input class="field__input" type="date" name="date" data-check>
+              </label>
+              <label class="field">
+                <span class="field__label">Время начала</span>
+                <input class="field__input" type="time" name="time" data-check>
+              </label>
+              <div class="field">
+                <span class="field__label">Категория</span>
+                <div data-org-cat></div>
+              </div>
+              <label class="field">
+                <span class="field__label">Цена</span>
+                <input class="field__input" type="text" name="price" maxlength="60" placeholder="Например, от 500 ₽ или бесплатно" data-check>
+              </label>
+              <label class="field">
+                <span class="field__label">Площадка</span>
+                <input class="field__input" type="text" name="place" maxlength="120" data-check>
+              </label>
+              <label class="field">
+                <span class="field__label">Адрес</span>
+                <input class="field__input" type="text" name="addr" maxlength="160" placeholder="Улица и дом" data-check>
+              </label>
+              <label class="field form__wide">
+                <span class="field__label">Описание</span>
+                <textarea class="field__input field__input--area" name="desc" maxlength="700" placeholder="Что будет и для кого" data-check></textarea>
+              </label>
+              <label class="field">
+                <span class="field__label">Ссылка на билеты</span>
+                <input class="field__input" type="url" name="tickets" maxlength="300" placeholder="https://">
+              </label>
+              <label class="field">
+                <span class="field__label">Контакт для связи</span>
+                <input class="field__input" type="text" name="contact" maxlength="60" placeholder="@ник, телефон или почта" autocomplete="tel" data-kind="contact" data-check>
+              </label>
+              <div class="form__trap" aria-hidden="true">
+                <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <label class="check form__wide">
+                <input class="check__input" type="checkbox" name="consent" data-check>
+                <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+                <span class="check__text">Согласен на обработку персональных данных, чтобы со мной связались по заявке</span>
+              </label>
+              <button class="button form__submit" type="submit">Отправить на проверку</button>
+            </form>
+          </div>
         </div>
       </section>
     </div>

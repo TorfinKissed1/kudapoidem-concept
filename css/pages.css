@@ -1,148 +1,287 @@
-/* Разделы страниц: первый экран, секции главной, афиша, карта, событие, план, формы. */
+/* Разделы страниц: первый экран, секции главной, афиша, план, организаторам, формы. Карта и событие в map.css. */
 
-/* Первый экран: небо и город, огромное название, перед ним арка моста, внизу поиск над водой. */
+/* Первый экран: фото моста на всю ширину, шапка лежит поверх его светлого верха.
+   Слева фото затемнено под белый текст, сверху высветлено под тёмные пункты меню. */
 
 .hero {
-  --bridge-width: min(1480px, 104vw);
-  --water-line: max(18.16vw, 27.25%);
   position: relative;
-  display: flex;
-  height: clamp(640px, calc(100svh - var(--header-height)), 920px);
-  overflow: hidden;
-  background: var(--color-river-dark);
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+  background: var(--color-ink);
   color: var(--color-on-dark);
+  overflow: hidden;
 }
 
-.hero__sky {
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Светлый верх лежит над затемнением: пункты меню тёмные и над левой частью фото. */
+.hero::before {
+  z-index: 2;
+  inset: 0 0 auto;
+  height: calc(var(--header-height) + 36px);
+  background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86) 62%, rgba(255, 255, 255, 0));
+}
+
+.hero::after {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 38, 66, 0.82), rgba(20, 38, 66, 0.5) 40%, rgba(20, 38, 66, 0) 66%);
+}
+
+.hero__photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: right center;
+}
+
+/* Внутренние страницы: другой кадр моста, арка в центре или отражения в воде */
+.hero__photo--inner {
+  object-position: center 38%;
+}
+
+.hero__photo--water {
+  object-position: center 72%;
 }
 
 .hero__inner {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: calc(var(--space-xl) + var(--space-l));
-}
-
-/* Заголовок привязан к мосту: верх арки (0,196 ширины моста над водой) проходит по нижней части букв. */
-.hero__title {
-  position: absolute;
-  right: 0;
-  bottom: calc(var(--water-line) + 0.196 * var(--bridge-width) - 0.42 * var(--fs-hero));
-  left: 0;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-size: var(--fs-hero);
-  font-weight: 800;
-  line-height: 0.84;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* Мост стоит на линии воды. Небо растянуто по ширине или по высоте, смотря что больше: вода на фото
-   на высоте 279 из 1024 точек от низа, отсюда max() из двух масштабов. */
-.hero__bridge {
-  position: absolute;
-  bottom: calc(var(--water-line) - 0.07 * var(--bridge-width));
-  left: 50%;
-  z-index: 2;
-  width: var(--bridge-width);
-  max-width: none;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.hero__bottom {
-  position: relative;
   z-index: 3;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-m);
-  width: min(760px, 100%);
-  margin-top: auto;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-top: 44px;
+  padding-bottom: 92px;
+}
+
+.hero__text {
+  display: flex;
+  flex: 0 1 720px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
 }
 
 .hero__lead {
   font-size: var(--fs-lead);
-  font-weight: 500;
-  text-align: center;
+  font-weight: 600;
 }
 
 .hero__search {
   width: 100%;
-}
-
-.hero__search .search__input {
-  border-color: transparent;
+  margin-top: var(--space-s);
   color: var(--color-ink);
 }
 
-.hero__chips {
-  justify-content: center;
+.hero__action {
+  margin-top: var(--space-s);
 }
 
-.hero__chip {
-  border-color: rgba(251, 250, 247, 0.5);
-  background: rgba(21, 42, 70, 0.55);
-  color: var(--color-on-dark);
+.hero__script {
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-right: 2%;
+  font-family: var(--font-script);
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 0.95;
+  text-align: center;
+  transform: rotate(-9deg);
 }
 
-@media (hover: hover) {
-  .hero__chip:hover {
-    border-color: var(--color-on-dark);
-    background: var(--color-on-dark);
-    color: var(--color-ink);
+/* Главная: фото занимает весь первый экран, поиск и подбор лежат поверх него */
+
+.hero--home .hero__inner {
+  min-height: clamp(470px, calc(100svh - var(--header-height) - 150px), 640px);
+  padding-top: var(--space-l);
+  padding-bottom: 86px;
+}
+
+.hero--home .hero__text {
+  flex-basis: 900px;
+}
+
+.hero--home::after {
+  background: linear-gradient(90deg, rgba(20, 38, 66, 0.84), rgba(20, 38, 66, 0.55) 45%, rgba(20, 38, 66, 0.12) 78%);
+}
+
+/* Короткий первый экран внутренних страниц: заголовок страницы на том же фото */
+
+.hero--compact .hero__inner {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.hero--compact .hero__title {
+  font-size: var(--fs-h1);
+}
+
+.hero--compact .hero__script {
+  font-size: clamp(28px, 2.8vw, 42px);
+}
+
+/* Над плашкой категорий: низ первого экрана уходит под неё */
+.hero--overlap .hero__inner {
+  padding-bottom: 76px;
+}
+
+/* Полоса с фото на странице события: только ссылка «назад» */
+.hero--band .hero__inner {
+  padding-top: var(--space-m);
+  padding-bottom: var(--space-m);
+}
+
+@media (max-width: 1024px) {
+  .hero__script {
+    display: none;
   }
 }
 
 @media (max-width: 768px) {
-  .hero {
-    height: calc(100svh - var(--header-height) - var(--tabbar-height));
-    min-height: 600px;
-    max-height: 820px;
+  .hero::after {
+    background: linear-gradient(90deg, rgba(20, 38, 66, 0.8), rgba(20, 38, 66, 0.45));
   }
 
-  .hero {
-    --bridge-width: 130vw;
-    --fs-hero: clamp(64px, 25vw, 132px);
+  .hero__inner {
+    padding-top: var(--space-l);
+    padding-bottom: 72px;
   }
 
-  .hero__lead {
-    display: none;
+  .hero--home .hero__inner {
+    min-height: 0;
+    padding-bottom: 68px;
   }
 
-  .hero__title {
-    white-space: normal;
+  .hero--compact .hero__inner {
+    padding-top: 20px;
+    padding-bottom: 28px;
   }
 
-  .hero__chips {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    width: calc(100% + 2 * var(--gutter));
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
+  .hero--overlap .hero__inner {
+    padding-bottom: 60px;
   }
 
-  .hero__chips::-webkit-scrollbar {
-    display: none;
+  .hero__action {
+    width: 100%;
   }
 }
 
-/* Полоса категорий наезжает на первый экран: так между ними нет шва. */
+/* Плашка категорий наезжает на низ фото. */
 .home-cats {
   position: relative;
-  z-index: 1;
-  margin-top: calc(-1 * var(--space-xl));
+  z-index: 4;
+  margin-top: -46px;
+}
+
+@media (max-width: 768px) {
+  .home-cats {
+    margin-top: -42px;
+  }
+}
+
+/* Подбор на первом экране: поиск, день, дата и время; результат открывается в афише.
+   Ширину блока задаёт ряд чипов со списками, поиск тянется на неё же: правые края совпадают. */
+
+.finder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--space-s);
+  color: var(--color-ink);
+}
+
+.finder__search {
+  width: 100%;
+}
+
+.finder__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.finder__chips .chips__item,
+.finder__near,
+.finder .select__button {
+  border-color: transparent;
+}
+
+.finder__select {
+  flex: 0 0 228px;
+  min-width: 0;
+}
+
+.finder__near-icon {
+  color: var(--color-accent);
+}
+
+.finder__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 var(--space-s);
+  color: var(--color-on-dark);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+  .finder__reset:hover {
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 768px) {
+  .finder {
+    width: 100%;
+  }
+
+  .finder__chips {
+    flex: 1 1 100%;
+  }
+
+  .finder__chips .chips__item,
+  .finder__near {
+    padding: 0 14px;
+    font-size: var(--fs-small);
+  }
+
+  .finder__select {
+    flex: 1 1 calc(50% - 5px);
+  }
+}
+
+/* На узком телефоне два списка стоят рядом: иконка уступает место подписи. */
+@media (max-width: 480px) {
+  .finder__select .select__icon {
+    display: none;
+  }
+
+  .finder .select__button {
+    gap: 4px;
+    padding: 0 12px;
+    font-size: var(--fs-caption);
+  }
 }
 
 /* Секции */
@@ -153,10 +292,10 @@
 
 .section__head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
-  margin-bottom: var(--space-l);
+  margin-bottom: var(--space-m);
 }
 
 .section__layout {
@@ -171,7 +310,7 @@
 }
 
 .section__aside {
-  flex: 0 0 290px;
+  flex: 0 0 280px;
 }
 
 .section__more-mobile {
@@ -188,6 +327,17 @@
   }
 }
 
+/* Рядом с длинным списком плашка не тянется на всю его высоту. */
+.section__aside--top {
+  align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .section__aside--top {
+    align-self: stretch;
+  }
+}
+
 @media (max-width: 768px) {
   .section__more {
     display: none;
@@ -199,6 +349,15 @@
   }
 }
 
+/* Белая панель с тенью: фильтры, справочные блоки */
+
+.panel {
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
 /* Плашки сбоку: «Добавить своё событие», «Будь в курсе» */
 
 .promo {
@@ -207,7 +366,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: var(--space-l) var(--space-l) 0;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
   overflow: hidden;
 }
 
@@ -220,15 +379,21 @@
 }
 
 .promo__icon {
-  color: var(--color-wood);
+  width: 44px;
+  height: 44px;
+  color: var(--color-accent);
 }
 
 .promo--mist .promo__icon {
-  color: var(--color-river);
+  color: var(--color-sky);
+}
+
+.promo__title {
+  font-size: 22px;
+  line-height: 1.15;
 }
 
 .promo__text {
-  color: var(--color-muted);
   font-size: var(--fs-small);
 }
 
@@ -238,16 +403,16 @@
 }
 
 .promo__art {
-  width: 150%;
+  width: 140%;
   max-width: none;
   margin-top: auto;
   padding-top: var(--space-m);
-  opacity: 0.7;
 }
 
+/* Рисунок города красный: в голубой плашке он сдвинут на мост и перекрашен в синий. */
 .promo--mist .promo__art {
-  margin-left: -45%;
-  filter: hue-rotate(195deg) saturate(0.7) brightness(0.8);
+  margin-left: -62%;
+  filter: hue-rotate(215deg) saturate(0.75);
 }
 
 @media (max-width: 1024px) {
@@ -263,32 +428,76 @@
 /* Баннер «Организаторам» */
 
 .org-banner {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-xl);
   padding: 0 var(--space-xl) 0 var(--space-l);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
   background: var(--color-blush);
   overflow: hidden;
 }
 
 .org-banner__art {
-  flex: 0 0 300px;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 250px;
   align-self: flex-end;
-  width: 300px;
-  margin-top: var(--space-l);
+  width: 250px;
+  margin-top: var(--space-m);
 }
 
 .org-banner__body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--space-l);
-  padding: var(--space-xl) 0;
+  gap: 10px;
+  padding: 28px 0;
 }
 
-.org-banner__button {
+.org-banner__lead {
+  font-weight: 600;
+}
+
+.org-banner__steps {
+  margin-top: var(--space-s);
+}
+
+.org-banner__action {
+  position: relative;
+  z-index: 1;
+  display: flex;
   flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.org-banner__note {
+  font-size: var(--fs-caption);
+}
+
+.org-banner__city {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 460px;
+  max-width: none;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+@media (max-width: 1240px) {
+  .org-banner__art {
+    flex-basis: 190px;
+    width: 190px;
+  }
+
+  .org-banner {
+    gap: var(--space-l);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -304,11 +513,21 @@
   .org-banner__body {
     padding: 0;
   }
+
+  .org-banner__action {
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 768px) {
-  .org-banner__button {
+  .org-banner__action {
+    align-items: stretch;
     width: 100%;
+    text-align: center;
+  }
+
+  .org-banner__city {
+    display: none;
   }
 }
 
@@ -317,13 +536,26 @@
   gap: var(--space-l);
 }
 
+.steps--column {
+  flex-direction: column;
+  gap: 12px;
+}
+
 .steps__item {
+  --steps-num: 32px;
+  --steps-line: 1.4em;
   display: flex;
   flex: 1 1 0;
   align-items: flex-start;
   gap: 12px;
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
+  line-height: var(--steps-line);
+}
+
+/* Первая строка текста стоит по центру кружка и при одной строке, и при нескольких. */
+.steps__text {
+  padding-top: calc((var(--steps-num) - var(--steps-line)) / 2);
 }
 
 .steps__num {
@@ -331,12 +563,13 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--steps-num, 32px);
+  height: var(--steps-num, 32px);
   border-radius: 50%;
-  background: var(--color-wood);
+  background: var(--color-accent);
   color: var(--color-on-dark);
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1;
 }
 
 @media (max-width: 768px) {
@@ -346,48 +579,21 @@
   }
 }
 
-/* Заголовок внутренней страницы */
-
-.page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-m) var(--space-l);
-  padding: var(--space-xl) 0 var(--space-l);
-}
-
-.page-head__text {
-  max-width: 640px;
-  margin-top: var(--space-s);
-  color: var(--color-muted);
-  font-size: var(--fs-lead);
-}
-
-@media (max-width: 768px) {
-  .page-head {
-    padding-top: var(--space-l);
-  }
-
-  .page-head__action {
-    width: 100%;
-  }
-}
+/* Ссылка «назад» на фото страницы события */
 
 .back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: var(--space-l);
-  color: var(--color-muted);
+  min-height: 40px;
   font-size: var(--fs-small);
-  font-weight: 500;
-  transition: color var(--transition);
+  font-weight: 600;
+  transition: opacity var(--transition);
 }
 
 @media (hover: hover) {
   .back:hover {
-    color: var(--color-ink);
+    opacity: 0.75;
   }
 }
 
@@ -398,7 +604,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-m);
-  margin-bottom: var(--space-l);
+  margin: var(--space-l) 0;
 }
 
 .toolbar__chips {
@@ -406,13 +612,21 @@
   min-width: 0;
 }
 
+/* На компьютере чипы переносятся на вторую строку, а не прячутся за краем ленты. */
+@media (min-width: 769px) {
+  .toolbar__chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
 .toolbar__sort {
-  flex: 0 0 220px;
+  flex: 0 0 200px;
   min-width: 0;
 }
 
 .gather-when {
-  margin-bottom: var(--space-l);
+  margin: var(--space-l) 0;
 }
 
 .toolbar__filters {
@@ -437,27 +651,53 @@
 }
 
 @media (max-width: 768px) {
+  /* Лента чипов идёт от края до края экрана: без своей ширины соседняя кнопка втискивалась бы в ту же строку. */
   .toolbar__chips {
+    flex-basis: calc(100% + 2 * var(--gutter));
     margin: 0 calc(-1 * var(--gutter));
     padding: 0 var(--gutter);
   }
 
-  .toolbar__sort,
+  /* Кнопка фильтров держит свою ширину, сортировка занимает остаток: подписи обеих видны целиком. */
   .toolbar__filters {
+    flex: 0 0 auto;
+    padding: 0 var(--space-m);
+  }
+
+  .toolbar__sort {
     flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* На узком телефоне подпись сортировки важнее её иконки. */
+@media (max-width: 480px) {
+  .toolbar {
+    gap: var(--space-s);
+  }
+
+  .toolbar__filters {
+    padding: 0 14px;
+  }
+
+  .toolbar__sort .select__icon {
+    display: none;
+  }
+
+  .toolbar__sort .select__button {
+    gap: 4px;
+    padding: 0 14px;
   }
 }
 
 .catalog {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-xl);
+  gap: var(--space-l);
 }
 
 .catalog__aside {
-  position: sticky;
-  top: calc(var(--header-height) + var(--space-m));
-  flex: 0 0 270px;
+  flex: 0 0 280px;
 }
 
 .catalog__main {
@@ -474,7 +714,7 @@
 .filters {
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
+  gap: 20px;
 }
 
 .filters__group {
@@ -485,11 +725,12 @@
 
 .filters__title {
   margin-bottom: 2px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .filters__reset {
-  align-self: flex-start;
+  gap: 6px;
 }
 
 .filters-dialog__foot {
@@ -501,402 +742,73 @@
   flex: 1 1 0;
 }
 
-/* Карта: на компьютере карта и список рядом, на телефоне карта не выше половины экрана и список под ней */
-
-.map-layout {
-  display: flex;
-  gap: var(--space-m);
-  height: calc(100svh - var(--header-height) - 200px);
-  min-height: 520px;
-}
-
-.map-layout__map {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-m);
-  background: var(--color-tile);
-  overflow: hidden;
-}
-
-.map-layout__list {
-  display: flex;
-  flex: 0 0 380px;
-  flex-direction: column;
-  gap: var(--space-s);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-
-.map-layout__list > * {
-  flex-shrink: 0;
-}
-
-@media (max-width: 1024px) {
-  .map-layout__list {
-    flex-basis: 320px;
-  }
-}
-
-@media (max-width: 768px) {
-  .map-layout {
-    flex-direction: column;
-    height: auto;
-    min-height: 0;
-  }
-
-  .map-layout__map {
-    flex: none;
-    height: 50svh;
-    min-height: 300px;
-    margin: 0 calc(-1 * var(--gutter));
-    border-width: 1px 0;
-    border-radius: 0;
-  }
-
-  .map-layout__list {
-    flex: none;
-    overflow: visible;
-  }
-}
-
-.map-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-s);
-  margin-bottom: var(--space-m);
-}
-
-.map-cats {
-  margin-bottom: var(--space-m);
-}
-
-@media (max-width: 768px) {
-  .map-cats {
-    margin: 0 calc(-1 * var(--gutter)) var(--space-m);
-    padding: 0 var(--gutter);
-  }
-}
-
-.map-tools__near {
-  margin-left: auto;
-}
-
-@media (max-width: 768px) {
-  .map-tools__near {
-    width: 100%;
-    margin-left: 0;
-  }
-}
-
-/* Метка на карте: цвет категории, иконка категории */
-
-.marker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--color-surface);
-  border-radius: 50% 50% 50% 4px;
-  background: var(--marker-color, var(--color-wood));
-  color: var(--color-on-dark);
-  transform: rotate(-45deg);
-  transition: transform 0.2s var(--ease-out);
-}
-
-.marker .icon {
-  width: 18px;
-  height: 18px;
-  transform: rotate(45deg);
-}
-
-.marker--active {
-  transform: rotate(-45deg) scale(1.2);
-}
-
-.map-popup .leaflet-popup-content-wrapper {
-  padding: 0;
-  border-radius: var(--radius-m);
-  box-shadow: none;
-  border: 1px solid var(--color-line);
-  overflow: hidden;
-}
-
-.map-popup .leaflet-popup-content {
-  width: 260px !important;
-  margin: 0;
-  font-family: var(--font-main);
-  line-height: 1.4;
-}
-
-.map-popup .leaflet-popup-tip {
-  box-shadow: none;
-}
-
-.map-popup__image {
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-}
-
-.map-popup__body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px 14px;
-}
-
-/* Leaflet задаёт абзацам во всплывашке отступы 1,3em: перебиваем своим классом внутри его контейнера. */
-.leaflet-popup-content .map-popup__title,
-.leaflet-popup-content .map-popup__meta {
-  margin: 0;
-}
-
-.map-popup__title {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.map-popup__meta {
-  color: var(--color-muted);
-  font-size: var(--fs-caption);
-}
-
-.map-popup__link {
-  margin-top: 6px;
-  color: var(--color-wood);
-  font-weight: 600;
-}
-
-.leaflet-container {
-  font-family: var(--font-main);
-}
-
-.leaflet-container a.map-popup__link {
-  color: var(--color-wood);
-}
-
-/* Страница события */
-
-.event {
-  display: flex;
-  gap: var(--space-xl);
-  padding-top: var(--space-l);
-}
-
-.event__media {
-  flex: 1 1 52%;
-  min-width: 0;
-}
-
-.event__image {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  border-radius: var(--radius-m);
-  object-fit: cover;
-  background: var(--color-tile);
-}
-
-.event__info {
-  display: flex;
-  flex: 1 1 48%;
-  flex-direction: column;
-  gap: var(--space-m);
-  min-width: 0;
-}
-
-.event__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.event__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-m) var(--space-l);
-  padding: var(--space-m) 0;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.fact {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  min-width: 140px;
-}
-
-.fact__icon {
-  margin-top: 2px;
-  color: var(--color-wood);
-}
-
-.fact__label {
-  color: var(--color-muted);
-  font-size: var(--fs-caption);
-}
-
-.fact__value {
-  font-weight: 600;
-}
-
-.event__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-}
-
-.event__plan.button--ghost .icon {
-  color: var(--color-wood);
-}
-
-.event__plan.button--done .icon {
-  fill: currentColor;
-}
-
-.event__source {
-  color: var(--color-muted);
-  font-size: var(--fs-small);
-}
-
-.event__source a {
-  color: var(--color-wood);
-  font-weight: 500;
-}
-
-.event__more {
-  display: flex;
-  gap: var(--space-xl);
-  padding-top: var(--space-section);
-}
-
-.event__about {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: var(--space-m);
-  min-width: 0;
-  max-width: 720px;
-  font-size: 17px;
-}
-
-.event__place {
-  display: flex;
-  flex: 0 0 380px;
-  flex-direction: column;
-  gap: var(--space-m);
-  padding: var(--space-l);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-m);
-  background: var(--color-surface);
-}
-
-.event__map {
-  height: 220px;
-  border-radius: var(--radius-m);
-  background: var(--color-tile);
-  overflow: hidden;
-}
-
-.event__routes {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-}
-
-@media (max-width: 1024px) {
-  .event,
-  .event__more {
-    flex-direction: column;
-    gap: var(--space-l);
-  }
-
-  .event__place {
-    flex-basis: auto;
-  }
-}
-
-@media (max-width: 768px) {
-  .event__media {
-    margin: 0 calc(-1 * var(--gutter));
-  }
-
-  .event__image {
-    border-radius: 0;
-  }
-
-  .event__actions .button {
-    flex: 1 1 100%;
-  }
-}
-
-/* Баннер «Не пропустите» */
+/* Баннер «Не пропустите» и «Своё сообщество»: рисунок города стоит в строке, текст на него не наезжает */
 
 .notice {
-  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-m) var(--space-l);
-  padding: var(--space-l) var(--space-xl);
-  border-radius: var(--radius-m);
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-l);
   background: var(--color-blush);
   overflow: hidden;
 }
 
 .notice__icon {
-  color: var(--color-wood);
+  width: 48px;
+  height: 48px;
+  color: var(--color-accent);
 }
 
 .notice__body {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 320px;
-}
-
-.notice__text {
-  color: var(--color-muted);
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--space-l) 0;
 }
 
 .notice__button {
-  position: relative;
-  z-index: 1;
+  flex-shrink: 0;
 }
 
 .notice__art {
-  position: absolute;
-  right: 0;
-  bottom: -4px;
-  width: 620px;
-  max-width: none;
-  opacity: 0.35;
-  pointer-events: none;
+  flex: 0 1 360px;
+  align-self: flex-end;
+  min-width: 0;
+  opacity: 0.6;
 }
 
-@media (max-width: 768px) {
-  .notice {
-    padding: var(--space-l);
-  }
-
-  .notice__button {
-    width: 100%;
-  }
-
+@media (max-width: 1024px) {
   .notice__art {
     display: none;
   }
 }
 
+@media (max-width: 768px) {
+  .notice {
+    flex-wrap: wrap;
+    padding: var(--space-l);
+  }
+
+  .notice__body {
+    flex-basis: calc(100% - 48px - var(--space-l));
+    padding: 0;
+  }
+
+  .notice__button {
+    width: 100%;
+  }
+}
+
 /* Мой план */
+
+.plan {
+  padding-top: var(--space-l);
+}
 
 .plan-day {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
+  gap: 12px;
 }
 
 .plan-day + .plan-day {
@@ -904,8 +816,8 @@
 }
 
 .plan-day__title {
-  font-family: var(--font-display);
-  font-size: 30px;
+  font-family: var(--font-accent);
+  font-size: 34px;
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -914,7 +826,7 @@
 .plan-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-  gap: var(--space-s) var(--space-m);
+  gap: 12px var(--space-m);
 }
 
 @media (max-width: 768px) {
@@ -929,12 +841,31 @@
   font-size: var(--fs-small);
 }
 
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+@media (max-width: 768px) {
+  .plan-actions {
+    width: 100%;
+  }
+
+  .plan-actions .button {
+    flex: 1 1 0;
+    padding: 0 var(--space-m);
+  }
+}
+
 /* Организаторам */
 
 .org-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-m);
+  padding-top: var(--space-l);
 }
 
 .org-step {
@@ -942,14 +873,14 @@
   flex-direction: column;
   gap: 10px;
   padding: var(--space-l);
-  border: 1px solid var(--color-line);
   border-radius: var(--radius-m);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .org-step__title {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .org-step__text {
@@ -968,7 +899,7 @@
   flex-direction: column;
   gap: 12px;
   padding: var(--space-l);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
 }
 
 .rules__col--yes {
@@ -984,28 +915,70 @@
   gap: 10px;
 }
 
-.rules__item .icon {
-  margin-top: 1px;
-  color: var(--color-river);
+.rules__icon {
+  margin-top: 3px;
+  color: var(--color-sky);
 }
 
-.rules__col--no .rules__item .icon {
-  color: var(--color-wood);
+.rules__col--no .rules__icon {
+  color: var(--color-accent);
 }
 
 .reqs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: var(--space-m) var(--space-l);
 }
 
 .reqs__term {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .reqs__text {
   color: var(--color-muted);
   font-size: var(--fs-small);
+}
+
+/* Заявка: слева короткое пояснение, справа форма; на телефоне остаётся только форма */
+
+.apply {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-l);
+}
+
+.apply__intro {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+  padding: var(--space-l) var(--space-l) 0;
+  border-radius: var(--radius-l);
+  background: var(--color-blush);
+  overflow: hidden;
+}
+
+.apply__art {
+  width: 82%;
+  margin: 0 auto;
+}
+
+.apply__form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .apply__intro {
+    flex-basis: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .apply__intro {
+    display: none;
+  }
 }
 
 /* Формы заявки и сбора */
@@ -1043,11 +1016,13 @@
 }
 
 .form-card {
-  max-width: 880px;
-  padding: var(--space-xl);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-m);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--radius-l);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 768px) {
@@ -1073,7 +1048,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--color-wood);
+  background: var(--color-accent);
   color: var(--color-on-dark);
 }
 
@@ -1087,16 +1062,18 @@
 .about {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-xl);
+  gap: var(--space-m);
+  padding-top: var(--space-l);
 }
 
 .about__block {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-m);
 }
 
-.about__block p {
+.about__text {
   color: var(--color-muted);
 }
 
@@ -1110,15 +1087,15 @@
   padding: var(--space-l);
   border-radius: var(--radius-m);
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
 }
 
 .stats__value {
-  font-family: var(--font-display);
-  font-size: 56px;
+  font-family: var(--font-accent);
+  font-size: 68px;
   font-weight: 800;
-  line-height: 1;
-  color: var(--color-wood);
+  line-height: 0.95;
+  color: var(--color-accent);
 }
 
 .stats__label {
@@ -1127,9 +1104,9 @@
 }
 
 .honest {
-  padding: var(--space-xl);
-  border-radius: var(--radius-m);
-  background: var(--color-river);
+  padding: 28px;
+  border-radius: var(--radius-l);
+  background: var(--color-ink);
   color: var(--color-on-dark);
 }
 
@@ -1137,6 +1114,12 @@
   max-width: 720px;
   margin-top: var(--space-m);
   opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .honest {
+    padding: var(--space-l);
+  }
 }
 
 /* Сообщение внизу экрана */
@@ -1147,12 +1130,12 @@
   left: 50%;
   z-index: var(--z-float);
   max-width: calc(100vw - 2 * var(--gutter));
-  padding: 12px 18px;
-  border-radius: var(--radius-m);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-on-dark);
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
   transform: translateX(-50%);
   animation: toast-in 0.3s var(--ease-out);
 }

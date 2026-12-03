@@ -1,14 +1,19 @@
-    <div class="container">
-      <div class="page-head">
-        <div>
-          <h1 class="title title--size_h1">Мой план</h1>
-          <p class="page-head__text" data-plan-summary>События, которые вы отметили сердечком</p>
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner hero__photo--water" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Мой план</h1>
+          <p class="hero__lead" data-plan-summary>События, которые вы отметили сердечком</p>
+          <div class="plan-actions" data-plan-actions hidden>
+            <button class="button" type="button" data-plan-share><svg class="icon icon--size_s" aria-hidden="true"><use href="#share"></use></svg>Позвать друга</button>
+            <button class="button button--light" type="button" data-plan-clear><svg class="icon icon--size_s" aria-hidden="true"><use href="#trash"></use></svg>Очистить</button>
+          </div>
         </div>
-        <div class="event__actions page-head__action" data-plan-actions hidden>
-          <button class="button" type="button" data-plan-share><svg class="icon icon--size_s" aria-hidden="true"><use href="#share"></use></svg>Позвать друга</button>
-          <button class="button button--ghost" type="button" data-plan-clear><svg class="icon icon--size_s" aria-hidden="true"><use href="#trash"></use></svg>Очистить</button>
-        </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
+    </section>
+
+    <div class="container plan">
       <div data-plan></div>
       <p class="plan-note">План хранится только в этой вкладке браузера и пропадёт, когда её закроете. Чтобы не потерять, отправьте его себе или другу.</p>
     </div>

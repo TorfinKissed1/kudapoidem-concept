@@ -1,14 +1,18 @@
-    <div class="container">
-      <div class="page-head">
-        <div>
-          <h1 class="title title--size_h1">Собираемся</h1>
-          <p class="page-head__text">Жители ищут компанию на каток, рыбалку, настолки и прогулки</p>
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Собираемся</h1>
+          <p class="hero__lead">Жители ищут компанию на каток, рыбалку, настолки и прогулки</p>
+          <button class="button hero__action" type="button" data-open="gather-form-dialog">
+            <svg class="icon icon--size_s" aria-hidden="true"><use href="#plus"></use></svg>Создать сбор
+          </button>
         </div>
-        <button class="button page-head__action" type="button" data-open="gather-form-dialog">
-          <svg class="icon icon--size_s" aria-hidden="true"><use href="#plus"></use></svg>Создать сбор
-        </button>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
+    </section>
 
+    <div class="container">
       <nav class="chips chips--rail toolbar__chips gather-when" aria-label="Когда" data-gather-when></nav>
       <div class="gathers" data-gathers></div>
     </div>

@@ -1,8 +1,11 @@
-/* Главная: категории, ленты «Сегодня» и «На выходных», сборы жителей. */
+/* Главная: категории, подбор «Куда отправимся?», ленты «Сегодня» и «На выходных», сборы жителей. */
 (function (KP) {
   const { CATS, GATHER } = KP.data;
   const { esc, icon, upcoming, whenRange, cardHtml, gatherHtml, reveal } = KP.ui;
+  const F = KP.filters;
   const RAIL_SIZE = 8;
+  // Столько категорий помещается в плашку на узком экране компьютера, остальные уходят в список «Ещё».
+  const CATS_SHOWN = 6;
   const MIN_TODAY = 4;
 
   function inRange(ev, [from, to]) {
@@ -10,10 +13,58 @@
   }
 
   function renderCats() {
-    document.querySelector('[data-cats]').innerHTML = CATS.map((cat) => `
-      <a class="cats__item" href="afisha.html?cat=${cat.id}" style="--cat-color:${cat.c}">
+    const root = document.querySelector('[data-cats]');
+    const items = CATS.map((cat, index) => `
+      <a class="cats__item ${index < CATS_SHOWN ? '' : 'cats__item--extra'}" href="afisha.html?cat=${cat.id}" style="--cat-color:${cat.c}">
         ${icon(cat.icon, 'cats__icon')}<span>${esc(cat.n)}</span>
       </a>`).join('');
+    const rest = CATS.slice(CATS_SHOWN).map((cat) => ({ value: cat.id, label: cat.n }));
+    const more = KP.select.html({ title: 'Категории', name: 'cat', value: '', options: [{ value: '', label: 'Ещё' }, ...rest], iconName: 'dots' });
+    root.innerHTML = `${items}<div class="cats__more">${more}</div>`;
+    root.addEventListener('kp:select', (event) => {
+      if (event.detail.value) location.href = `afisha.html?cat=${encodeURIComponent(event.detail.value)}`;
+    });
+  }
+
+  // Подбор копит выбор на главной и открывает афишу с теми же параметрами в адресе.
+  function initFinder() {
+    const form = document.querySelector('[data-finder]');
+    const input = form.querySelector('[data-finder-q]');
+    const initial = { ...F.EMPTY, when: 'today' };
+    const state = { ...initial };
+    const render = () => {
+      form.querySelectorAll('[data-finder-when]').forEach((chip) => {
+        const active = chip.dataset.finderWhen === state.when;
+        chip.classList.toggle('chips__item--active', active);
+        chip.setAttribute('aria-pressed', active);
+      });
+      form.querySelector('[data-finder-date]').innerHTML = F.dateSelectHtml(state);
+      form.querySelector('[data-finder-time]').innerHTML = F.timeSelectHtml(state);
+    };
+    form.addEventListener('click', (event) => {
+      const chip = event.target.closest('[data-finder-when]');
+      if (chip) {
+        state.when = state.when === chip.dataset.finderWhen ? 'all' : chip.dataset.finderWhen;
+        return render();
+      }
+      if (event.target.closest('[data-finder-reset]')) {
+        Object.assign(state, initial);
+        input.value = '';
+        render();
+      }
+    });
+    form.addEventListener('kp:select', (event) => {
+      if (event.target.dataset.name === 'date') state.when = event.detail.value || 'all';
+      if (event.target.dataset.name === 'time') state.time = event.detail.value;
+      render();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      state.q = input.value.trim().slice(0, 80);
+      const search = F.query(state);
+      location.href = search ? `afisha.html?${search}` : 'afisha.html';
+    });
+    render();
   }
 
   // Долгие выставки идут каждый день: в ленте они уходят в конец, чтобы не закрывать разовые события.
@@ -44,6 +95,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderCats();
+    initFinder();
     renderToday();
     renderRail('weekend', pick('weekend'));
     renderGathers();

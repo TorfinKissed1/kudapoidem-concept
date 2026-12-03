@@ -1,11 +1,19 @@
-    <div class="container">
-      <div class="page-head">
-        <div>
-          <h1 class="title title--size_h1">Афиша</h1>
-          <p class="page-head__text">Концерты, спектакли, маркеты и прогулки по Новосибирску</p>
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Афиша</h1>
+          <p class="hero__lead">Концерты, спектакли, маркеты и прогулки по Новосибирску</p>
+          <div class="search search--size_l hero__search" role="search">
+            <svg class="icon search__icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input class="search__input" type="search" placeholder="Событие, место или район" aria-label="Поиск по афише" autocomplete="off" data-f-q>
+          </div>
         </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
       </div>
+    </section>
 
+    <div class="container">
       <div class="toolbar">
         <nav class="chips chips--rail toolbar__chips" aria-label="Когда" data-when></nav>
         <div class="toolbar__sort" data-sort></div>
@@ -16,7 +24,7 @@
       </div>
 
       <div class="catalog">
-        <aside class="catalog__aside" aria-label="Фильтры">
+        <aside class="panel catalog__aside" aria-label="Фильтры">
           <div class="filters" data-filters="aside"></div>
         </aside>
         <div class="catalog__main">
