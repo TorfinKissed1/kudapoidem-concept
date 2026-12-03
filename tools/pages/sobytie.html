@@ -1,77 +1,110 @@
+    <section class="hero hero--band">
+      <img class="hero__photo hero__photo--inner hero__photo--water" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <a class="back" href="afisha.html" data-back><svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-left"></use></svg>Афиша</a>
+      </div>
+    </section>
+
     <div class="container" data-event-page>
-      <a class="back" href="afisha.html" data-back><svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-left"></use></svg>Афиша</a>
+      <div class="event">
+        <div class="event__main">
+          <article class="event__top">
+            <div class="event__media">
+              <img class="event__image" data-ev-image src="img/gen/cat-8.webp" alt="" width="1200" height="800">
+            </div>
+            <div class="event__info">
+              <div class="event__tags event__tags--top" data-ev-tags></div>
+              <h1 class="title title--size_h1" data-ev-title>Событие</h1>
+              <div class="event__facts">
+                <div class="fact">
+                  <svg class="icon fact__icon" aria-hidden="true"><use href="#calendar"></use></svg>
+                  <div><p class="fact__label">Когда</p><p class="fact__value" data-ev-when></p></div>
+                </div>
+                <div class="fact">
+                  <svg class="icon fact__icon" aria-hidden="true"><use href="#pin"></use></svg>
+                  <div><p class="fact__label">Где</p><p class="fact__value" data-ev-place></p></div>
+                </div>
+                <div class="fact">
+                  <svg class="icon fact__icon" aria-hidden="true"><use href="#ticket"></use></svg>
+                  <div><p class="fact__label">Цена</p><p class="fact__value" data-ev-price></p></div>
+                </div>
+                <div class="fact">
+                  <svg class="icon fact__icon" aria-hidden="true"><use href="#users"></use></svg>
+                  <div><p class="fact__label">Возраст</p><p class="fact__value" data-ev-age></p></div>
+                </div>
+              </div>
+              <div class="event__tags" data-ev-hashtags></div>
+              <p class="event__source" data-ev-source hidden></p>
+            </div>
+          </article>
 
-      <article class="event">
-        <div class="event__media">
-          <img class="event__image" data-ev-image src="img/gen/cat-8.webp" alt="" width="1200" height="800">
-        </div>
-        <div class="event__info">
-          <div class="event__tags" data-ev-tags></div>
-          <h1 class="title title--size_h1" data-ev-title>Событие</h1>
-          <div class="event__facts">
-            <div class="fact">
-              <svg class="icon fact__icon" aria-hidden="true"><use href="#calendar"></use></svg>
-              <div><p class="fact__label">Когда</p><p class="fact__value" data-ev-when></p></div>
+          <div class="tabs" data-tabs>
+            <div class="tabs__list event__tabs-list" role="tablist" aria-label="Разделы события">
+              <button class="tabs__tab tabs__tab--active" type="button" role="tab" aria-selected="true" data-tab="about">О событии</button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="program" hidden>Программа</button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="route">Как добраться</button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="similar">Похожие события</button>
             </div>
-            <div class="fact">
-              <svg class="icon fact__icon" aria-hidden="true"><use href="#pin"></use></svg>
-              <div><p class="fact__label">Где</p><p class="fact__value" data-ev-place></p></div>
-            </div>
-            <div class="fact">
-              <svg class="icon fact__icon" aria-hidden="true"><use href="#ticket"></use></svg>
-              <div><p class="fact__label">Цена</p><p class="fact__value" data-ev-price></p></div>
-            </div>
-            <div class="fact">
-              <svg class="icon fact__icon" aria-hidden="true"><use href="#age"></use></svg>
-              <div><p class="fact__label">Возраст</p><p class="fact__value" data-ev-age></p></div>
-            </div>
+            <section class="tabs__panel" role="tabpanel" data-panel="about">
+              <div class="event__about">
+                <div class="event__text">
+                  <h2 class="title title--size_h3">О событии</h2>
+                  <p data-ev-desc></p>
+                </div>
+                <div class="event__map">
+                  <div class="event__map-canvas" id="event-map"></div>
+                </div>
+              </div>
+            </section>
+            <section class="tabs__panel" role="tabpanel" data-panel="program" hidden>
+              <ol class="program" data-ev-program></ol>
+            </section>
+            <section class="tabs__panel" role="tabpanel" data-panel="route" hidden>
+              <div class="event__text">
+                <p><strong data-ev-place-name></strong><br><span class="text-muted" data-ev-addr></span></p>
+                <div class="event__routes">
+                  <a class="button button--outline" data-ev-route target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#navigate"></use></svg>Построить маршрут</a>
+                  <a class="button button--ghost" data-ev-2gis target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#route"></use></svg>Маршрут в 2ГИС</a>
+                  <a class="button button--ghost" data-ev-yandex target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#map"></use></svg>Открыть в Яндекс Картах</a>
+                </div>
+              </div>
+            </section>
+            <section class="tabs__panel" role="tabpanel" data-panel="similar" hidden>
+              <div class="section__head">
+                <h2 class="title title--size_h3">Похожие события</h2>
+                <a class="link-arrow" data-ev-more href="afisha.html">Вся категория <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+              </div>
+              <div class="rail" data-similar></div>
+            </section>
           </div>
-          <div class="event__actions">
-            <button class="button button--ghost event__plan" type="button" data-ev-plan>
-              <svg class="icon icon--size_s" aria-hidden="true"><use href="#heart"></use></svg><span data-ev-plan-text>В мой план</span>
-            </button>
-            <button class="button" type="button" data-ev-share>
-              <svg class="icon icon--size_s" aria-hidden="true"><use href="#share"></use></svg>Позвать друга
-            </button>
-          </div>
-          <p class="event__source" data-ev-source hidden></p>
         </div>
-      </article>
 
-      <div class="event__more">
-        <section class="event__about">
-          <h2 class="title title--size_h2">О событии</h2>
-          <p data-ev-desc></p>
-          <div class="event__tags" data-ev-hashtags></div>
-        </section>
-        <aside class="event__place">
-          <h2 class="title title--size_h3">Как добраться</h2>
-          <p><span data-ev-place-name></span><br><span class="text-muted" data-ev-addr></span></p>
-          <div class="event__map" id="event-map"></div>
-          <div class="event__routes">
-            <a class="button button--ghost button--wide" data-ev-2gis target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#route"></use></svg>Маршрут в 2ГИС</a>
-            <a class="button button--ghost button--wide" data-ev-yandex target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#map"></use></svg>Открыть в Яндекс Картах</a>
+        <aside class="event__side">
+          <button class="button button--outline button--wide event__plan" type="button" data-ev-plan>
+            <svg class="icon icon--size_s" aria-hidden="true"><use href="#heart"></use></svg><span data-ev-plan-text>Добавить в план</span>
+          </button>
+          <button class="button button--wide" type="button" data-ev-share>
+            <svg class="icon icon--size_s" aria-hidden="true"><use href="#megaphone"></use></svg>Поделиться событием
+          </button>
+          <div class="side-card side-card--blush" data-ev-org hidden></div>
+          <div class="side-card">
+            <h2 class="side-card__title">Время и место</h2>
+            <p class="side-card__row"><svg class="icon side-card__icon" aria-hidden="true"><use href="#calendar"></use></svg><span data-ev-when-side></span></p>
+            <p class="side-card__row"><svg class="icon side-card__icon" aria-hidden="true"><use href="#pin"></use></svg><span data-ev-place-side></span></p>
+            <a class="button button--outline button--size_s button--wide" data-ev-route target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#navigate"></use></svg>Построить маршрут</a>
           </div>
         </aside>
       </div>
 
       <section class="section">
-        <div class="section__head">
-          <h2 class="title title--size_h2">Похожие события</h2>
-          <a class="link-arrow section__more" data-ev-more href="afisha.html">Вся категория <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
-        </div>
-        <div class="rail" data-similar></div>
-      </section>
-
-      <section class="section">
         <div class="notice" data-reveal="0">
-          <svg class="icon icon--size_l notice__icon" aria-hidden="true"><use href="#bell"></use></svg>
+          <svg class="icon notice__icon" aria-hidden="true"><use href="#megaphone"></use></svg>
           <div class="notice__body">
-            <h2 class="title title--size_h3">Не пропустите</h2>
-            <p class="notice__text">Бот присылает утреннюю подборку и напоминает о событиях из плана</p>
+            <h2 class="title title--size_h3">Не пропустите!</h2>
+            <p>Бот присылает утреннюю подборку событий</p>
           </div>
-          <a class="button notice__button" href="https://t.me/kudapoidembot" target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#send"></use></svg>Подписаться в боте</a>
           <img class="notice__art" src="img/gen/deco-city.webp" alt="" width="1536" height="338" loading="lazy">
+          <a class="button notice__button" data-ev-bot target="_blank" rel="noopener"><svg class="icon icon--size_s" aria-hidden="true"><use href="#bell"></use></svg>Подписаться</a>
         </div>
       </section>
     </div>
