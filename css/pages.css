@@ -397,11 +397,6 @@
   font-size: var(--fs-small);
 }
 
-.promo__note {
-  color: var(--color-muted);
-  font-size: var(--fs-caption);
-}
-
 .promo__art {
   width: 140%;
   max-width: none;
