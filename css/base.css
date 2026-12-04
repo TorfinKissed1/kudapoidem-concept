@@ -170,6 +170,7 @@ input[type="search"]::-webkit-search-cancel-button {
   display: none !important;
 }
 
+/* Середина тянется на всю свободную высоту: на короткой странице подвал стоит внизу экрана, а не посередине. */
 .page {
   flex: 1 0 auto;
 }
@@ -707,6 +708,27 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 100%;
   padding: var(--space-2xl) var(--space-m);
   text-align: center;
+  /* В сетке карточек пустой блок занимает все колонки, иначе он жмётся в первую ячейку слева. */
+  grid-column: 1 / -1;
+}
+
+/* Пустая страница («План пока пуст», «Ничего не нашлось») занимает весь экран под шапкой, подвал уходит ниже.
+   Середина получает высоту экрана, и каждый блок на пути к .empty--page растягивается за ней цепочкой flex. */
+.page:has(.empty--page) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-height) - env(safe-area-inset-top) - var(--tabbar-height) - env(safe-area-inset-bottom));
+}
+
+.page :has(.empty--page) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.empty--page {
+  flex: 1 0 auto;
+  justify-content: center;
 }
 
 .empty__title {

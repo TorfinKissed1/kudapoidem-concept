@@ -20,7 +20,7 @@
       .sort((a, b) => a.when - b.when);
     document.querySelector('[data-gathers]').innerHTML = list.length
       ? list.map(gatherHtml).join('')
-      : `<div class="empty"><p class="empty__title">Пока никто не собирается</p>
+      : `<div class="empty empty--page"><p class="empty__title">Пока никто не собирается</p>
           <p class="empty__text">Создайте свой сбор</p></div>`;
   }
 

@@ -21,7 +21,7 @@
       : 'События, которые вы отметили сердечком';
     if (!list.length) {
       root.innerHTML = `
-        <div class="empty">
+        <div class="empty empty--page">
           <p class="empty__title">План пока пуст</p>
           <p class="empty__text">Отмечайте события сердечком</p>
           <a class="button" href="afisha.html">Открыть афишу</a>

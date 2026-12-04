@@ -134,7 +134,10 @@
     const ev = findEvent(id);
     if (!ev) {
       document.querySelector('[data-event-page]').hidden = true;
-      document.querySelector('[data-event-missing]').hidden = false;
+      const missing = document.querySelector('[data-event-missing]');
+      missing.hidden = false;
+      // Модификатор ставится только при показе: на обычной странице события скрытый блок не должен тянуть её на экран.
+      missing.querySelector('.empty').classList.add('empty--page');
       return;
     }
     fill(ev);

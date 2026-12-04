@@ -700,6 +700,17 @@
   min-width: 0;
 }
 
+/* Пустая выдача тянется на экран (base.css, .empty--page), а фильтры остаются слева своей высоты. */
+.catalog:has(.empty--page) {
+  flex-direction: row;
+}
+
+/* Сжатие возвращено: в строке без него колонка растягивалась по длине текста и вылезала за экран телефона. */
+.catalog__main:has(.empty--page) {
+  flex-shrink: 1;
+  align-self: stretch;
+}
+
 @media (max-width: 1024px) {
   .catalog__aside {
     display: none;

@@ -27,7 +27,7 @@
     document.querySelector('[data-filters-count]').textContent = active ? ` · ${active}` : '';
     document.querySelector('[data-list]').innerHTML = list.length
       ? list.map((ev) => cardHtml(ev)).join('')
-      : `<div class="empty">
+      : `<div class="empty empty--page">
           <p class="empty__title">Ничего не нашлось</p>
           <p class="empty__text">Выберите другую дату или сбросьте фильтры</p>
           <button class="button button--ghost" type="button" data-reset-all>Сбросить всё</button>

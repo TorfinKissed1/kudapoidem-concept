@@ -10,6 +10,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT / "tools" / "pages"
+MAIN = '<main class="page">'
 SPRITE = re.compile(r"<!-- sprite -->.*?<!-- /sprite -->", re.S)
 # API Яндекс Карт 2.1. Без ключа карта рисуется, но пишет предупреждение в консоль: для боевого сайта нужен ключ на домен.
 YANDEX_MAPS = '  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>\n'
@@ -37,7 +38,9 @@ def main():
     index_path.write_text(source, encoding="utf-8", newline="\n")
     print("index.html: спрайт обновлён")
 
-    head, rest = source.split("<main>", 1)
+    if MAIN not in source:
+        raise SystemExit(f"в index.html не нашёлся {MAIN}")
+    head, rest = source.split(MAIN, 1)
     tail = rest.split("</main>", 1)[1]
     if "js/home.js" not in tail:
         raise SystemExit("в index.html не нашлась ссылка на js/home.js")
@@ -54,7 +57,7 @@ def main():
         if needs_map:
             page_tail = page_tail.replace('  <script src="js/data.js', YANDEX_MAPS + '  <script src="js/data.js')
         body = part.read_text(encoding="utf-8").strip("\n")
-        (ROOT / f"{name}.html").write_text(f"{page_head}<main>\n{body}\n  </main>{page_tail}", encoding="utf-8", newline="\n")
+        (ROOT / f"{name}.html").write_text(f"{page_head}{MAIN}\n{body}\n  </main>{page_tail}", encoding="utf-8", newline="\n")
         print(f"{name}.html собрана")
 
 
