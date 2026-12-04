@@ -357,14 +357,20 @@
 }
 
 @media (max-width: 1024px) {
+  /* Ссылки переносятся на несколько строк: черта-разделитель оказывалась в начале строки, поэтому вместо неё зазор. */
   .footer__links {
     justify-content: flex-start;
     order: 1;
     flex-basis: 100%;
+    gap: 10px var(--space-l);
   }
 
-  .footer__link:first-child {
-    padding-left: 0;
+  .footer__link {
+    padding: 0;
+  }
+
+  .footer__link + .footer__link {
+    border-left: 0;
   }
 
   .footer__social {
