@@ -481,9 +481,11 @@
     display: none;
   }
 
+  /* Ширина под самое длинное слово, «Соревнования» (102 px): в ячейке уже оно налезало на черту соседа. */
   .cats__item {
-    flex: 0 0 92px;
+    flex: 0 0 114px;
     min-height: 80px;
+    padding: 12px 6px;
     font-size: var(--fs-caption);
   }
 

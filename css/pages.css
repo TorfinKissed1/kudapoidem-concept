@@ -420,6 +420,22 @@
   }
 }
 
+/* На телефоне плашка становится призывом посередине экрана, кнопка во всю ширину. */
+@media (max-width: 768px) {
+  .promo {
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-xl) var(--space-l);
+    text-align: center;
+  }
+
+  .promo__button {
+    width: 100%;
+    min-height: var(--control-height);
+    font-size: var(--fs-body);
+  }
+}
+
 /* Баннер «Организаторам» */
 
 .org-banner {
@@ -515,6 +531,15 @@
 }
 
 @media (max-width: 768px) {
+  .org-banner {
+    padding: var(--space-xl) var(--space-l);
+  }
+
+  .org-banner__body {
+    gap: 12px;
+    text-align: center;
+  }
+
   .org-banner__action {
     align-items: stretch;
     width: 100%;
@@ -571,6 +596,17 @@
   .steps {
     flex-direction: column;
     gap: var(--space-m);
+  }
+
+  /* В блоке-призыве по центру номер шага стоит над текстом. */
+  .steps--center .steps__item {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .steps--center .steps__text {
+    padding-top: 0;
   }
 }
 
@@ -647,9 +683,10 @@
 
 @media (max-width: 768px) {
   /* Лента чипов идёт от края до края экрана: без своей ширины соседняя кнопка втискивалась бы в ту же строку. */
+  /* Только боковые поля: верхний и нижний отступ ленте задаёт страница (.gather-when у «Собираемся»). */
   .toolbar__chips {
     flex-basis: calc(100% + 2 * var(--gutter));
-    margin: 0 calc(-1 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
     padding: 0 var(--gutter);
   }
 
@@ -1079,6 +1116,12 @@
 
 .about__text {
   color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .about__button {
+    width: 100%;
+  }
 }
 
 .stats {
