@@ -1013,3 +1013,167 @@ body:has(.toast) .float-contacts {
     transform: translateY(-6px);
   }
 }
+
+/* Переключатель языка в полосе над шапкой (js/lang.js). Список открывается в верхнем
+   слое браузера (popover), поэтому соседние блоки его не перекрывают. На компьютере lang.js ставит его под
+   кнопку, на телефоне он листом снизу. Без скрипта список встаёт по центру экрана, ссылки работают. */
+
+.lang-switch__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-s);
+  border-radius: var(--radius-s);
+  color: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--transition);
+}
+
+.lang-switch__arrow {
+  transition: transform var(--transition);
+}
+
+.lang-switch__button--open .lang-switch__arrow {
+  transform: rotate(180deg);
+}
+
+/* Закрытие плавное там, где браузер умеет переход с display (allow-discrete); открытие ключевой анимацией,
+   она работает и на iPhone. */
+.lang-switch__list {
+  position: fixed;
+  width: max-content;
+  min-width: 180px;
+  max-height: min(420px, 80dvh);
+  margin: auto;
+  padding: 6px;
+  border: 0;
+  color: var(--color-ink);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.16s ease-in, display 0.16s allow-discrete, overlay 0.16s allow-discrete;
+}
+
+.lang-switch__list:popover-open {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  animation: lang-switch-in 0.22s var(--ease-out);
+}
+
+.lang-switch__list--placed {
+  inset: auto;
+  margin: 0;
+}
+
+.lang-switch__title {
+  display: none;
+}
+
+.lang-switch__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.lang-switch__item--active {
+  font-weight: 600;
+}
+
+.lang-switch__item--active::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-left: auto;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-2px);
+}
+
+@media (hover: hover) {
+  .lang-switch__button:hover {
+    color: var(--color-accent);
+  }
+
+  .lang-switch__item:hover {
+    background: var(--color-tile);
+  }
+}
+
+@media (max-width: 768px) {
+  .lang-switch__list {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 70dvh;
+    margin: 0;
+    padding: var(--space-m) var(--space-l) max(var(--space-l), env(safe-area-inset-bottom));
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+    touch-action: pan-y;
+  }
+
+  .lang-switch__list::before {
+    content: "";
+    flex-shrink: 0;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto var(--space-m);
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+  }
+
+  .lang-switch__list::backdrop {
+    background: var(--color-backdrop);
+  }
+
+  .lang-switch__list:popover-open {
+    animation-name: lang-switch-up;
+    animation-duration: 0.3s;
+  }
+
+  .lang-switch__list--dragging {
+    transition: none;
+  }
+
+  .lang-switch__title {
+    display: block;
+    margin-bottom: var(--space-s);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+}
+
+@keyframes lang-switch-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes lang-switch-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch__list,
+  .lang-switch__list:popover-open {
+    animation: none;
+    transition: none;
+  }
+}

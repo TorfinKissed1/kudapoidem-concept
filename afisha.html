@@ -6,15 +6,16 @@
   <title>Афиша Новосибирска: все события</title>
   <meta name="theme-color" content="#f8f5ef">
   <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
-  <script src="js/preloader.js?v=4"></script>
+  <script src="js/preloader.js?v=5"></script>
+  <script src="js/i18n.js?v=5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=4">
-  <link rel="stylesheet" href="css/chrome.css?v=4">
-  <link rel="stylesheet" href="css/card.css?v=4">
-  <link rel="stylesheet" href="css/pages.css?v=4">
-  <link rel="stylesheet" href="css/map.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/chrome.css?v=5">
+  <link rel="stylesheet" href="css/card.css?v=5">
+  <link rel="stylesheet" href="css/pages.css?v=5">
+  <link rel="stylesheet" href="css/map.css?v=5">
 </head>
 <body>
   <div class="preloader" aria-hidden="true"><svg class="preloader__mark"><use href="#logo"></use></svg></div>
@@ -81,6 +82,33 @@
       </div>
       <div class="contact-bar__side">
         <a class="contact-bar__requests" href="moi-zayavki.html">Мои заявки</a>
+        <div class="lang-switch">
+          <button class="lang-switch__button" type="button" popovertarget="kp-lang-list" aria-label="Язык: Русский" data-lang-button>
+            <span class="lang-switch__code" data-lang-code>RU</span>
+            <svg class="icon icon--size_s lang-switch__arrow" aria-hidden="true"><use href="#chevron-down"></use></svg>
+          </button>
+          <div class="lang-switch__list" id="kp-lang-list" popover data-lang-list>
+            <p class="lang-switch__title" aria-hidden="true">Язык</p>
+            <a class="lang-switch__item" href="?lang=ru" lang="ru" data-lang="ru">Русский</a>
+            <a class="lang-switch__item" href="?lang=en" lang="en" data-lang="en">English</a>
+            <a class="lang-switch__item" href="?lang=de" lang="de" data-lang="de">Deutsch</a>
+            <a class="lang-switch__item" href="?lang=uk" lang="uk" data-lang="uk">Українська</a>
+            <a class="lang-switch__item" href="?lang=be" lang="be" data-lang="be">Беларуская</a>
+            <a class="lang-switch__item" href="?lang=kk" lang="kk" data-lang="kk">Қазақша</a>
+            <a class="lang-switch__item" href="?lang=zh" lang="zh" data-lang="zh">中文</a>
+            <a class="lang-switch__item" href="?lang=uz" lang="uz" data-lang="uz">Oʻzbekcha</a>
+            <a class="lang-switch__item" href="?lang=ky" lang="ky" data-lang="ky">Кыргызча</a>
+            <a class="lang-switch__item" href="?lang=tg" lang="tg" data-lang="tg">Тоҷикӣ</a>
+            <a class="lang-switch__item" href="?lang=tk" lang="tk" data-lang="tk">Türkmençe</a>
+            <a class="lang-switch__item" href="?lang=az" lang="az" data-lang="az">Azərbaycanca</a>
+            <a class="lang-switch__item" href="?lang=hy" lang="hy" data-lang="hy">Հայերեն</a>
+            <a class="lang-switch__item" href="?lang=ka" lang="ka" data-lang="ka">ქართული</a>
+            <a class="lang-switch__item" href="?lang=ro" lang="ro" data-lang="ro">Română</a>
+            <a class="lang-switch__item" href="?lang=lt" lang="lt" data-lang="lt">Lietuvių</a>
+            <a class="lang-switch__item" href="?lang=lv" lang="lv" data-lang="lv">Latviešu</a>
+            <a class="lang-switch__item" href="?lang=et" lang="et" data-lang="et">Eesti</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -268,13 +296,14 @@
   </dialog>
   <!-- /org-dialog -->
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/ui.js?v=4"></script>
-  <script src="js/contacts.js?v=4"></script>
-  <script src="js/select.js?v=4"></script>
-  <script src="js/filters.js?v=4"></script>
-  <script src="js/forms.js?v=4"></script>
-  <script src="js/zayavka.js?v=4"></script>
-  <script src="js/afisha.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/ui.js?v=5"></script>
+  <script src="js/contacts.js?v=5"></script>
+  <script src="js/lang.js?v=5"></script>
+  <script src="js/select.js?v=5"></script>
+  <script src="js/filters.js?v=5"></script>
+  <script src="js/forms.js?v=5"></script>
+  <script src="js/zayavka.js?v=5"></script>
+  <script src="js/afisha.js?v=5"></script>
 </body>
 </html>
