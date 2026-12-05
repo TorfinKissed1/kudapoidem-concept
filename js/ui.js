@@ -508,21 +508,40 @@
 
   function initScroll() {
     const header = document.querySelector('.header');
-    // Полоса связи над шапкой уезжает вместе со страницей: фон шапке нужен, когда она прилипла к верху.
-    const bar = document.querySelector('.contact-bar');
     let stuck = null;
     // Прокрутка шлёт событие на каждый кадр, а состояние меняется редко: в DOM пишем только смену.
     const sync = () => {
-      const nextStuck = window.scrollY > (bar ? bar.offsetHeight : 0) + 8;
+      const nextStuck = window.scrollY > 8;
       if (nextStuck !== stuck) header.classList.toggle('header--stuck', (stuck = nextStuck));
     };
     window.addEventListener('scroll', sync, { passive: true });
     sync();
   }
 
+  // Длина пунктов шапки зависит от языка: казахский на 1440 не влезает, русский влезает и на 1240. Поэтому
+  // шапка ужимается по шагам, пока не поместится: подпись «Мои заявки», второстепенные пункты, подпись «Мой план».
+  const HEADER_STEPS = ['header--compact-requests', 'header--compact-nav', 'header--compact-plan'];
+
+  function initHeaderFit() {
+    const header = document.querySelector('.header');
+    const inner = header && header.querySelector('.header__inner');
+    if (!inner) return;
+    const fit = () => {
+      header.classList.remove(...HEADER_STEPS);
+      for (const step of HEADER_STEPS) {
+        if (inner.scrollWidth <= inner.clientWidth) break;
+        header.classList.add(step);
+      }
+    };
+    // Ширину шапки меняет только окно: смена классов внутри не зовёт наблюдателя снова.
+    new ResizeObserver(fit).observe(inner);
+    document.fonts.ready.then(fit);
+  }
+
   function init() {
     markCurrent();
     initScroll();
+    initHeaderFit();
     initRailDrag();
     initSheetDrag();
     updateCounters();

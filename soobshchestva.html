@@ -65,24 +65,40 @@
     <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 13 11M10 19.5H4.5V14M4.5 19.5 11 13"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-    <symbol id="telegram" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m7.3 11.7 9-3.5-1.6 8.3-3.5-2.6-1.7 1.8V12.6l4.1-3.4"/></symbol>
-    <symbol id="max" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-4.4 15.8L4 20.2l.9-3.6A8.5 8.5 0 0 1 12 3.5Z"/><path d="M8.7 15V9.2l3.3 3.9 3.3-3.9V15"/></symbol>
-    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
-    <symbol id="email" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="#26a5e4" stroke="none"/></symbol>
+    <defs><linearGradient id="max-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0.1" stop-color="#00bfff"/><stop offset="0.5" stop-color="#471aff"/><stop offset="0.9" stop-color="#9500ff"/></linearGradient></defs>
+    <symbol id="max" viewBox="0 0 100 100"><path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" fill="url(#max-gradient)" stroke="none"/></symbol>
+    <symbol id="clipboard" viewBox="0 0 24 24"><path d="M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M9 11h6M9 14.5h6M9 18h3"/></symbol>
   </svg>
   <!-- /sprite -->
 
-  <div class="contact-bar">
-    <div class="container contact-bar__inner">
-      <div class="contact-bar__contacts">
-        <a class="contact-bar__link contact-bar__link--phone" href="tel:+73830000000"><svg class="icon icon--size_s" aria-hidden="true"><use href="#phone"></use></svg><span class="contact-bar__text">+7 (383) 000-00-00</span></a>
-        <a class="contact-bar__link contact-bar__link--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon icon--size_s" aria-hidden="true"><use href="#telegram"></use></svg></a>
-        <a class="contact-bar__link contact-bar__link--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon icon--size_s" aria-hidden="true"><use href="#max"></use></svg></a>
-        <a class="contact-bar__link contact-bar__link--email" href="mailto:hello@example.com" aria-label="Почта"><svg class="icon icon--size_s" aria-hidden="true"><use href="#email"></use></svg></a>
-      </div>
-      <div class="contact-bar__side">
-        <a class="contact-bar__requests" href="moi-zayavki.html">Мои заявки</a>
-        <div class="lang-switch">
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Куда пойдём? На главную">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo"></use></svg>
+        <span class="logo__text">Куда<br><span class="logo__accent">п</span>ойдём?</span>
+      </a>
+      <nav class="header__nav" aria-label="Разделы">
+        <a class="header__link" href="afisha.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#calendar"></use></svg>Афиша</a>
+        <a class="header__link" href="karta.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#map"></use></svg>Карта</a>
+        <a class="header__link" href="sobiraemsya.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#users"></use></svg>Собираемся</a>
+        <a class="header__link header__link--secondary" href="soobshchestva.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#chat"></use></svg>Сообщества</a>
+        <a class="header__link" href="organizatoram.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#megaphone"></use></svg>Организаторам</a>
+        <a class="header__link header__link--secondary" href="o-proekte.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#star"></use></svg>О проекте</a>
+      </nav>
+      <div class="header__side">
+        <a class="header__requests" href="moi-zayavki.html">
+          <span class="header__requests-icon"><svg class="icon" aria-hidden="true"><use href="#clipboard"></use></svg></span>
+          <span class="header__requests-text">Мои заявки</span>
+        </a>
+        <a class="header__plan" href="plan.html">
+          <span class="header__plan-icon">
+            <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
+            <span class="icon-button__count" data-plan-count hidden>0</span>
+          </span>
+          <span class="header__plan-text">Мой план</span>
+        </a>
+        <div class="lang-switch header__lang">
           <button class="lang-switch__button" type="button" popovertarget="kp-lang-list" aria-label="Язык: Русский" data-lang-button>
             <span class="lang-switch__code" data-lang-code>RU</span>
             <svg class="icon icon--size_s lang-switch__arrow" aria-hidden="true"><use href="#chevron-down"></use></svg>
@@ -110,30 +126,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <header class="header">
-    <div class="container header__inner">
-      <a class="logo" href="index.html" aria-label="Куда пойдём? На главную">
-        <svg class="logo__mark" aria-hidden="true"><use href="#logo"></use></svg>
-        <span class="logo__text">Куда<br><span class="logo__accent">п</span>ойдём?</span>
-      </a>
-      <nav class="header__nav" aria-label="Разделы">
-        <a class="header__link" href="afisha.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#calendar"></use></svg>Афиша</a>
-        <a class="header__link" href="karta.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#map"></use></svg>Карта</a>
-        <a class="header__link" href="sobiraemsya.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#users"></use></svg>Собираемся</a>
-        <a class="header__link header__link--secondary" href="soobshchestva.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#chat"></use></svg>Сообщества</a>
-        <a class="header__link" href="organizatoram.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#megaphone"></use></svg>Организаторам</a>
-        <a class="header__link header__link--secondary" href="o-proekte.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#star"></use></svg>О проекте</a>
-      </nav>
-      <a class="header__plan" href="plan.html">
-        <span class="header__plan-icon">
-          <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
-          <span class="icon-button__count" data-plan-count hidden>0</span>
-        </span>
-        Мой план
-      </a>
     </div>
   </header>
 
@@ -184,7 +176,13 @@
         <a class="footer__link" href="plan.html">Мой план</a>
         <a class="footer__link" href="moi-zayavki.html">Мои заявки</a>
       </nav>
-      <a class="footer__social" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Бот в Telegram"><svg class="icon" aria-hidden="true"><use href="#send"></use></svg></a>
+      <a class="footer__social" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Бот в Telegram"><svg class="icon footer__social-icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+    </div>
+    <div class="container footer__info">
+      <p class="footer__contacts">
+        <a class="footer__contact" href="tel:+73830000000">+7 (383) 000-00-00</a>
+        <a class="footer__contact" href="mailto:hello@example.com">hello@example.com</a>
+      </p>
     </div>
     <div class="container footer__bottom">
       <span>© 2026 Куда пойдём? Новосибирск</span>
@@ -202,8 +200,8 @@
 
   <div class="float-contacts" data-float-contacts hidden>
     <div class="float-contacts__list" id="float-contacts-list">
-      <a class="float-contacts__button float-contacts__item float-contacts__item--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
-      <a class="float-contacts__button float-contacts__item float-contacts__item--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon" aria-hidden="true"><use href="#max"></use></svg></a>
+      <a class="float-contacts__button float-contacts__item float-contacts__item--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon float-contacts__brand" aria-hidden="true"><use href="#telegram"></use></svg></a>
+      <a class="float-contacts__button float-contacts__item float-contacts__item--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon float-contacts__brand" aria-hidden="true"><use href="#max"></use></svg></a>
     </div>
     <div class="float-contacts__base">
       <button class="float-contacts__button float-contacts__toggle" type="button" aria-expanded="false" aria-controls="float-contacts-list" aria-label="Связь" data-float-toggle><svg class="icon float-contacts__icon float-contacts__icon--open" aria-hidden="true"><use href="#chat"></use></svg><svg class="icon float-contacts__icon float-contacts__icon--close" aria-hidden="true"><use href="#close"></use></svg></button>
