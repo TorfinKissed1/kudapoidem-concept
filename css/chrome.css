@@ -63,8 +63,8 @@
   }
 }
 
-/* Справа «Мои заявки», «Мой план» и язык. На планшете и телефоне «Мой план» в нижней панели, от заявок
-   остаётся кружок со значком, язык на месте. */
+/* Справа «Мои заявки», «Мой план» и язык. На планшете и телефоне «Мой план» в нижней панели, «Мои заявки»
+   мелким текстом рядом с языком. */
 .header__side {
   display: flex;
   flex-shrink: 0;
@@ -85,8 +85,7 @@
   transition: color var(--transition);
 }
 
-.header__plan-icon,
-.header__requests-icon {
+.header__plan-icon {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -116,9 +115,8 @@
   }
 }
 
-/* Шапка не помещается в строку (ui.js, initHeaderFit): сначала от заявок и плана остаются кружки, подписи
-   слышит экранный диктор; второстепенные пункты остаются в подвале. */
-.header--compact-requests .header__requests-text,
+/* Шапка не помещается в строку (ui.js, initHeaderFit): второстепенные пункты остаются в подвале, потом от
+   «Мой план» остаётся кружок, подпись слышит экранный диктор. */
 .header--compact-plan .header__plan-text {
   position: absolute;
   width: 1px;
@@ -143,14 +141,14 @@
     gap: var(--space-xs);
   }
 
-  .header__requests-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+  /* Длинный перевод («Менің өтінімдерім») переносится на вторую строку, а не наезжает на логотип. */
+  .header__requests {
+    max-width: 9em;
+    min-height: 44px;
+    font-size: var(--fs-caption);
+    line-height: 1.15;
+    text-align: right;
+    white-space: normal;
   }
 }
 

@@ -519,8 +519,8 @@
   }
 
   // Длина пунктов шапки зависит от языка: казахский на 1440 не влезает, русский влезает и на 1240. Поэтому
-  // шапка ужимается по шагам, пока не поместится: подпись «Мои заявки», второстепенные пункты, подпись «Мой план».
-  const HEADER_STEPS = ['header--compact-requests', 'header--compact-nav', 'header--compact-plan'];
+  // шапка ужимается по шагам, пока не поместится: второстепенные пункты, потом подпись «Мой план».
+  const HEADER_STEPS = ['header--compact-nav', 'header--compact-plan'];
 
   function initHeaderFit() {
     const header = document.querySelector('.header');
