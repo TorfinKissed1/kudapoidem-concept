@@ -771,13 +771,149 @@
   transform: rotate(-45deg) translateY(-2px);
 }
 
-/* Кнопка «Наверх» */
+/* Полоса связи над шапкой: уезжает вместе со страницей, шапка под ней прилипает к верху как раньше.
+   На компьютере телефон текстом, значки, справа «Мои заявки» и язык; на телефоне только значки и язык. */
 
-.to-top {
+.contact-bar {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-tile);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.contact-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: 36px;
+}
+
+.contact-bar__contacts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.contact-bar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.contact-bar__side {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-m);
+  margin-left: auto;
+}
+
+.contact-bar__requests {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .contact-bar__link:hover,
+  .contact-bar__requests:hover {
+    color: var(--color-accent);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-bar__inner {
+    gap: var(--space-s);
+    min-height: 44px;
+  }
+
+  .contact-bar__contacts {
+    gap: 0;
+  }
+
+  .contact-bar__link {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  /* Порядок значков на телефоне: Telegram, MAX, телефон, почта. */
+  .contact-bar__link--phone {
+    order: 1;
+  }
+
+  .contact-bar__link--email {
+    order: 2;
+  }
+
+  /* Номер остаётся подписью ссылки для экранного диктора, на экране только значок. */
+  .contact-bar__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .contact-bar__requests {
+    display: none;
+  }
+}
+
+/* Плавающий столбик связи (contacts.js). Свёрнут: одна кнопка «Связь». Раскрыт нажатием: над ней Telegram
+   и MAX. Раскрыт прокруткой: Telegram, MAX и «Наверх» на месте «Связи». Скрытая кнопка невидима для нажатий
+   и Tab через visibility; показанная берёт visibility у столбика, поэтому скрытый столбик прячет всё. */
+
+.float-contacts {
   position: fixed;
   right: var(--gutter);
   bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-m));
   z-index: var(--z-float);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  pointer-events: none;
+  transition: opacity var(--transition), visibility 0s linear 0s;
+}
+
+.float-contacts[hidden] {
+  display: none;
+}
+
+/* Пока открыто окно, лист или висит сообщение, столбик не лезет поверх них. */
+.float-contacts--away,
+body:has(dialog[open]) .float-contacts,
+body:has(.toast) .float-contacts {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility 0s linear 0.3s;
+}
+
+.float-contacts__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.float-contacts__base {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.float-contacts__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -786,20 +922,63 @@
   border-radius: 50%;
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
-  transition: opacity var(--transition), transform var(--transition), background-color var(--transition);
+  color: var(--color-ink);
+  pointer-events: auto;
+  visibility: inherit;
+  transition: opacity var(--transition), transform var(--transition), visibility 0s linear 0s, background-color var(--transition);
 }
 
-.to-top--visible {
+.float-contacts__toggle,
+.float-contacts__top {
+  position: absolute;
+  inset: 0;
+}
+
+.float-contacts__toggle {
+  color: var(--color-accent);
+}
+
+.float-contacts__item--telegram {
+  color: var(--color-sky);
+}
+
+/* Спрятанная кнопка чуть ниже своего места; visibility выключается, когда переход прозрачности кончился. */
+.float-contacts__item,
+.float-contacts__top,
+.float-contacts--scrolled .float-contacts__toggle {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition-delay: 0s, 0s, 0.3s, 0s;
+}
+
+.float-contacts--open .float-contacts__item,
+.float-contacts--scrolled .float-contacts__item,
+.float-contacts--scrolled .float-contacts__top {
+  opacity: 1;
+  visibility: inherit;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.float-contacts__icon {
+  position: absolute;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.float-contacts__icon--close,
+.float-contacts--open .float-contacts__icon--open {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.float-contacts--open .float-contacts__icon--close {
   opacity: 1;
   transform: none;
-  pointer-events: auto;
 }
 
 @media (hover: hover) {
-  .to-top:hover {
+  .float-contacts__button:hover {
     background: var(--color-tile);
   }
 }

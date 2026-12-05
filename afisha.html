@@ -64,8 +64,25 @@
     <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 13 11M10 19.5H4.5V14M4.5 19.5 11 13"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m7.3 11.7 9-3.5-1.6 8.3-3.5-2.6-1.7 1.8V12.6l4.1-3.4"/></symbol>
+    <symbol id="max" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-4.4 15.8L4 20.2l.9-3.6A8.5 8.5 0 0 1 12 3.5Z"/><path d="M8.7 15V9.2l3.3 3.9 3.3-3.9V15"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
   </svg>
   <!-- /sprite -->
+
+  <div class="contact-bar">
+    <div class="container contact-bar__inner">
+      <div class="contact-bar__contacts">
+        <a class="contact-bar__link contact-bar__link--phone" href="tel:+73830000000"><svg class="icon icon--size_s" aria-hidden="true"><use href="#phone"></use></svg><span class="contact-bar__text">+7 (383) 000-00-00</span></a>
+        <a class="contact-bar__link contact-bar__link--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon icon--size_s" aria-hidden="true"><use href="#telegram"></use></svg></a>
+        <a class="contact-bar__link contact-bar__link--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon icon--size_s" aria-hidden="true"><use href="#max"></use></svg></a>
+        <a class="contact-bar__link contact-bar__link--email" href="mailto:hello@example.com" aria-label="Почта"><svg class="icon icon--size_s" aria-hidden="true"><use href="#email"></use></svg></a>
+      </div>
+      <div class="contact-bar__side">
+      </div>
+    </div>
+  </div>
 
   <header class="header">
     <div class="container header__inner">
@@ -174,10 +191,20 @@
     <a class="tabbar__item" href="plan.html" data-tab="plan"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#heart"></use></svg><span class="icon-button__count" data-plan-count hidden>0</span></span>Мой план</a>
   </nav>
 
-  <button class="to-top" type="button" aria-label="Наверх" data-to-top><svg class="icon" aria-hidden="true"><use href="#arrow-up"></use></svg></button>
+  <div class="float-contacts" data-float-contacts hidden>
+    <div class="float-contacts__list" id="float-contacts-list">
+      <a class="float-contacts__button float-contacts__item float-contacts__item--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+      <a class="float-contacts__button float-contacts__item float-contacts__item--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon" aria-hidden="true"><use href="#max"></use></svg></a>
+    </div>
+    <div class="float-contacts__base">
+      <button class="float-contacts__button float-contacts__toggle" type="button" aria-expanded="false" aria-controls="float-contacts-list" aria-label="Связь" data-float-toggle><svg class="icon float-contacts__icon float-contacts__icon--open" aria-hidden="true"><use href="#chat"></use></svg><svg class="icon float-contacts__icon float-contacts__icon--close" aria-hidden="true"><use href="#close"></use></svg></button>
+      <button class="float-contacts__button float-contacts__top" type="button" aria-label="Наверх" data-to-top><svg class="icon" aria-hidden="true"><use href="#arrow-up"></use></svg></button>
+    </div>
+  </div>
 
   <script src="js/data.js?v=4"></script>
   <script src="js/ui.js?v=4"></script>
+  <script src="js/contacts.js?v=4"></script>
   <script src="js/select.js?v=4"></script>
   <script src="js/filters.js?v=4"></script>
   <script src="js/afisha.js?v=4"></script>

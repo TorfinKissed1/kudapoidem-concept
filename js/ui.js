@@ -508,19 +508,16 @@
 
   function initScroll() {
     const header = document.querySelector('.header');
-    const up = document.querySelector('[data-to-top]');
+    // Полоса связи над шапкой уезжает вместе со страницей: фон шапке нужен, когда она прилипла к верху.
+    const bar = document.querySelector('.contact-bar');
     let stuck = null;
-    let shown = null;
     // Прокрутка шлёт событие на каждый кадр, а состояние меняется редко: в DOM пишем только смену.
     const sync = () => {
-      const nextStuck = window.scrollY > 8;
-      const nextShown = window.scrollY > window.innerHeight * 1.2;
+      const nextStuck = window.scrollY > (bar ? bar.offsetHeight : 0) + 8;
       if (nextStuck !== stuck) header.classList.toggle('header--stuck', (stuck = nextStuck));
-      if (nextShown !== shown) up.classList.toggle('to-top--visible', (shown = nextShown));
     };
     window.addEventListener('scroll', sync, { passive: true });
     sync();
-    up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
   }
 
   function init() {
