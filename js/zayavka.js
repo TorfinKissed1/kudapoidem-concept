@@ -1,7 +1,8 @@
 /* Форма заявки на событие. На странице «Организаторам» она стоит в середине, на остальных лежит в окне
    #zayavka-dialog: его открывают ссылки на organizatoram.html#zayavka. Без скрипта ссылка ведёт на страницу. */
 (function (KP) {
-  const { CATS } = KP.data;
+  const { CATS, DISTS } = KP.data;
+  const AGES = ['0', '6', '12', '16', '18'];
   const { icon, openDialog, bindDialog, reduceMotion } = KP.ui;
   const FORM_LINK = 'a[href$="organizatoram.html#zayavka"]';
 
@@ -24,6 +25,10 @@
   function mount(card, inDialog) {
     const options = CATS.map((cat) => ({ value: cat.id, label: cat.n }));
     card.querySelector('[data-org-cat]').innerHTML = KP.select.html({ title: 'Категория', name: 'cat', value: CATS[0].id, options });
+    const districts = [{ value: '', label: 'Не выбран' }, ...DISTS.map((name) => ({ value: name, label: name }))];
+    card.querySelector('[data-org-dist]').innerHTML = KP.select.html({ title: 'Район', name: 'district', value: '', options: districts });
+    const ages = AGES.map((age) => ({ value: age, label: `${age}+` }));
+    card.querySelector('[data-org-age]').innerHTML = KP.select.html({ title: 'Возраст', name: 'age', value: '0', options: ages });
     KP.forms.bind(card.querySelector('[data-org-form]'), (data) => {
       // data пустая, когда сработала приманка для ботов: экран тот же, в список ничего не пишем.
       if (data) KP.myRequests.add({ kind: 'request', title: data.title, date: data.date, time: data.time, sent: Date.now() });

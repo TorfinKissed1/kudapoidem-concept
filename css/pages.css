@@ -1034,6 +1034,19 @@
   grid-column: 1 / -1;
 }
 
+/* Галочка «Бесплатно» рядом с ценой: на высоте поля, а не подписи над ним */
+.form__free {
+  align-self: end;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+/* Цена при отмеченном «Бесплатно» не нужна: поле выключено (forms.js) */
+.field__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .form__trap {
   position: absolute;
   left: -9999px;

@@ -65,6 +65,7 @@
   function validate(form) {
     let first = null;
     form.querySelectorAll('[data-check]').forEach((input) => {
+      if (input.disabled) return;
       const value = input.type === 'checkbox' ? input.checked : input.value.trim();
       let ok = input.type === 'checkbox' ? value : value !== '';
       if (ok && input.dataset.kind === 'contact') ok = contactValid(value);
@@ -88,6 +89,12 @@
     form.addEventListener('change', (event) => {
       const holder = event.target.closest('.check--error');
       if (holder && event.target.checked) holder.classList.remove('check--error');
+      // «Бесплатно» выключает цену: она не обязательна, как в форме прототипа.
+      const price = event.target.matches('[data-org-free]') && form.querySelector('[data-org-price]');
+      if (price) {
+        price.disabled = event.target.checked;
+        price.closest('.field').classList.remove('field--error');
+      }
     });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
