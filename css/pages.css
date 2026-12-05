@@ -1202,3 +1202,104 @@
   flex-direction: column;
   gap: var(--space-s);
 }
+
+/* Окно заявки: на компьютере по центру шириной до 640 px, прокрутка внутри .dialog__body; на телефоне на весь
+   экран, как все окна (chrome.css). */
+
+@media (min-width: 769px) {
+  .dialog--form {
+    width: min(640px, 100vw - 2 * var(--gutter));
+  }
+}
+
+/* Кнопки экрана «на проверке» в строку, на узком экране друг под другом во всю ширину */
+
+.done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+@media (max-width: 480px) {
+  .done__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+
+/* «Мои заявки»: строка с подписью и «Очистить список», под ней записи карточками */
+
+.mine {
+  padding-top: var(--space-l);
+}
+
+.mine__full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.mine__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+
+.mine__note {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.mine__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-m);
+}
+
+.mine__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.mine__kind {
+  margin-bottom: var(--space-xs);
+}
+
+.mine__kind--gather {
+  background: var(--color-mist);
+}
+
+.mine__title {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mine__when {
+  font-weight: 600;
+}
+
+.mine__sent {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 480px) {
+  .mine__list {
+    grid-template-columns: 1fr;
+  }
+
+  .mine__clear {
+    width: 100%;
+  }
+}

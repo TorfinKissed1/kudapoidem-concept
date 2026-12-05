@@ -80,6 +80,7 @@
         <a class="contact-bar__link contact-bar__link--email" href="mailto:hello@example.com" aria-label="Почта"><svg class="icon icon--size_s" aria-hidden="true"><use href="#email"></use></svg></a>
       </div>
       <div class="contact-bar__side">
+        <a class="contact-bar__requests" href="moi-zayavki.html">Мои заявки</a>
       </div>
     </div>
   </div>
@@ -146,6 +147,7 @@
         <a class="footer__link" href="organizatoram.html">Организаторам</a>
         <a class="footer__link" href="o-proekte.html">О проекте</a>
         <a class="footer__link" href="plan.html">Мой план</a>
+        <a class="footer__link" href="moi-zayavki.html">Мои заявки</a>
       </nav>
       <a class="footer__social" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Бот в Telegram"><svg class="icon" aria-hidden="true"><use href="#send"></use></svg></a>
     </div>
@@ -174,11 +176,77 @@
     </div>
   </div>
 
+  <!-- org-dialog -->
+  <dialog class="dialog dialog--form" id="zayavka-dialog" aria-labelledby="zayavka-dialog-title">
+    <div class="dialog__head">
+      <h2 class="title title--size_h3" id="zayavka-dialog-title">Заявка на событие</h2>
+      <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+    </div>
+    <div class="dialog__body" data-org-card>
+      <!-- org-form -->
+      <form class="form" data-org-form novalidate>
+        <label class="field form__wide">
+          <span class="field__label">Название</span>
+          <input class="field__input" type="text" name="title" maxlength="120" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Дата</span>
+          <input class="field__input" type="date" name="date" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Время начала</span>
+          <input class="field__input" type="time" name="time" data-check>
+        </label>
+        <div class="field">
+          <span class="field__label">Категория</span>
+          <div data-org-cat></div>
+        </div>
+        <label class="field">
+          <span class="field__label">Цена</span>
+          <input class="field__input" type="text" name="price" maxlength="60" placeholder="Например, от 500 ₽ или бесплатно" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Площадка</span>
+          <input class="field__input" type="text" name="place" maxlength="120" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Адрес</span>
+          <input class="field__input" type="text" name="addr" maxlength="160" placeholder="Улица и дом" data-check>
+        </label>
+        <label class="field form__wide">
+          <span class="field__label">Описание</span>
+          <textarea class="field__input field__input--area" name="desc" maxlength="700" placeholder="Что будет и для кого" data-check></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Ссылка на билеты</span>
+          <input class="field__input" type="url" name="tickets" maxlength="300" placeholder="https://">
+        </label>
+        <label class="field">
+          <span class="field__label">Контакт для связи</span>
+          <input class="field__input" type="text" name="contact" maxlength="60" placeholder="@ник, телефон или почта" autocomplete="tel" data-kind="contact" data-check>
+        </label>
+        <div class="form__trap" aria-hidden="true">
+          <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="check form__wide">
+          <input class="check__input" type="checkbox" name="consent" data-check>
+          <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+          <span class="check__text">Даю согласие на обработку персональных данных</span>
+        </label>
+        <button class="button form__submit" type="submit">Отправить на проверку</button>
+      </form>
+      <!-- /org-form -->
+    </div>
+  </dialog>
+  <!-- /org-dialog -->
+
   <script src="js/data.js?v=4"></script>
   <script src="js/ui.js?v=4"></script>
   <script src="js/contacts.js?v=4"></script>
   <script src="js/select.js?v=4"></script>
   <script src="js/filters.js?v=4"></script>
+  <script src="js/forms.js?v=4"></script>
+  <script src="js/zayavka.js?v=4"></script>
   <script src="js/plan.js?v=4"></script>
 </body>
 </html>

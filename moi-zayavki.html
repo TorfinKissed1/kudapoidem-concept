@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мои заявки: Куда пойдём?</title>
+  <meta name="theme-color" content="#f8f5ef">
+  <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
+  <script src="js/preloader.js?v=4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/chrome.css?v=4">
+  <link rel="stylesheet" href="css/card.css?v=4">
+  <link rel="stylesheet" href="css/pages.css?v=4">
+  <link rel="stylesheet" href="css/map.css?v=4">
+</head>
+<body>
+  <div class="preloader" aria-hidden="true"><svg class="preloader__mark"><use href="#logo"></use></svg></div>
+  <!-- sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 40 48"><path d="M20 46C14 38 3 31 3 19a17 17 0 0 1 34 0c0 12-11 19-17 27Z" fill="#e30613"/><path d="M9 25Q20-1 31 25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 18.04V25M16.25 13.51V25M20 12.0V25M23.75 13.51V25M27.5 18.04V25" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M6.5 25h27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M11 29.5h18M15 33.5h10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15M10 6.5 4.5 12l5.5 5.5"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15M6.5 10 12 4.5l5.5 5.5"/></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4Z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14a6 6 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M20 4 3 11l7 3 3 7Z"/><path d="m10 14 4.5-4.5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18h7a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6h7"/></symbol>
+    <symbol id="navigate" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7Z"/></symbol>
+    <symbol id="megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h3l8 4.5v-15L8 9H5a1 1 0 0 0-1 1Z"/><path d="M8 15l1.5 5M19.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6v12" stroke-dasharray="2 2"/></symbol>
+    <symbol id="age" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15V9.5l-1.5 1M12.5 12h4M14.5 10v4"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="M4 15.5V12l2-5h12l2 5v3.5a1 1 0 0 1-1 1h-1.5M6.5 16.5H5a1 1 0 0 1-1-1M9.5 16.5h5"/><path d="M4 12h16"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5.5l10.5-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8Z"/></symbol>
+    <symbol id="masks" viewBox="0 0 24 24"><path d="M3.5 5h10v5.5a5 5 0 0 1-10 0Z"/><path d="M6 8.5h1M10 8.5h1M6.5 12.5a3 3 0 0 0 4 0"/><path d="M13.5 9.5h7V15a5 5 0 0 1-8.7 3.3"/><path d="M15.5 13h1M18 13h1M15.5 16.5a3 3 0 0 1 3.5 0"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="M2.5 19.5 9 8l3.5 6 2.5-4 6.5 9.5Z"/><path d="m7 11.5 2 1.5 1.5-1"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0Z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5Z"/></symbol>
+    <symbol id="food" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5M17 20.5V3.5c-2 1-3.5 3.5-3.5 7.5h3.5"/></symbol>
+    <symbol id="frame" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
+    <symbol id="dots" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11.5h-6.5Z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 13 11M10 19.5H4.5V14M4.5 19.5 11 13"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m7.3 11.7 9-3.5-1.6 8.3-3.5-2.6-1.7 1.8V12.6l4.1-3.4"/></symbol>
+    <symbol id="max" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-4.4 15.8L4 20.2l.9-3.6A8.5 8.5 0 0 1 12 3.5Z"/><path d="M8.7 15V9.2l3.3 3.9 3.3-3.9V15"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
+  </svg>
+  <!-- /sprite -->
+
+  <div class="contact-bar">
+    <div class="container contact-bar__inner">
+      <div class="contact-bar__contacts">
+        <a class="contact-bar__link contact-bar__link--phone" href="tel:+73830000000"><svg class="icon icon--size_s" aria-hidden="true"><use href="#phone"></use></svg><span class="contact-bar__text">+7 (383) 000-00-00</span></a>
+        <a class="contact-bar__link contact-bar__link--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon icon--size_s" aria-hidden="true"><use href="#telegram"></use></svg></a>
+        <a class="contact-bar__link contact-bar__link--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon icon--size_s" aria-hidden="true"><use href="#max"></use></svg></a>
+        <a class="contact-bar__link contact-bar__link--email" href="mailto:hello@example.com" aria-label="Почта"><svg class="icon icon--size_s" aria-hidden="true"><use href="#email"></use></svg></a>
+      </div>
+      <div class="contact-bar__side">
+        <a class="contact-bar__requests" href="moi-zayavki.html">Мои заявки</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Куда пойдём? На главную">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo"></use></svg>
+        <span class="logo__text">Куда<br><span class="logo__accent">п</span>ойдём?</span>
+      </a>
+      <nav class="header__nav" aria-label="Разделы">
+        <a class="header__link" href="afisha.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#calendar"></use></svg>Афиша</a>
+        <a class="header__link" href="karta.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#map"></use></svg>Карта</a>
+        <a class="header__link" href="sobiraemsya.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#users"></use></svg>Собираемся</a>
+        <a class="header__link header__link--secondary" href="soobshchestva.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#chat"></use></svg>Сообщества</a>
+        <a class="header__link" href="organizatoram.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#megaphone"></use></svg>Организаторам</a>
+        <a class="header__link header__link--secondary" href="o-proekte.html"><svg class="icon icon--size_s header__link-icon" aria-hidden="true"><use href="#star"></use></svg>О проекте</a>
+      </nav>
+      <a class="header__plan" href="plan.html">
+        <span class="header__plan-icon">
+          <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
+          <span class="icon-button__count" data-plan-count hidden>0</span>
+        </span>
+        Мой план
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Мои заявки</h1>
+          <p class="hero__lead">События и сборы, которые вы отправили на проверку</p>
+          <a class="button hero__action" href="organizatoram.html#zayavka">Разместить событие <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+        </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
+      </div>
+    </section>
+
+    <div class="container mine" data-mine>
+      <div class="mine__full" data-mine-full hidden>
+        <div class="mine__bar">
+          <p class="mine__note">Список хранится только в этом браузере</p>
+          <button class="button button--ghost mine__clear" type="button" data-mine-clear>Очистить список</button>
+        </div>
+        <ol class="mine__list" data-mine-list></ol>
+      </div>
+      <div class="empty empty--page" data-mine-empty tabindex="-1" hidden>
+        <p class="empty__title">Заявок пока нет</p>
+        <p class="empty__text">Здесь появятся события и сборы, которые вы отправите из этого браузера</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="Куда пойдём? На главную">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo"></use></svg>
+        <span class="logo__text">Куда<br><span class="logo__accent">п</span>ойдём?</span>
+      </a>
+        <p class="footer__tagline">Городская афиша<br>Новосибирска</p>
+      </div>
+      <nav class="footer__links" aria-label="Разделы сайта">
+        <a class="footer__link" href="afisha.html">Афиша</a>
+        <a class="footer__link" href="karta.html">Карта</a>
+        <a class="footer__link" href="sobiraemsya.html">Собираемся</a>
+        <a class="footer__link" href="soobshchestva.html">Сообщества</a>
+        <a class="footer__link" href="organizatoram.html">Организаторам</a>
+        <a class="footer__link" href="o-proekte.html">О проекте</a>
+        <a class="footer__link" href="plan.html">Мой план</a>
+        <a class="footer__link" href="moi-zayavki.html">Мои заявки</a>
+      </nav>
+      <a class="footer__social" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Бот в Telegram"><svg class="icon" aria-hidden="true"><use href="#send"></use></svg></a>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Куда пойдём? Новосибирск</span>
+    </div>
+    <div class="footer__city" aria-hidden="true"></div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Разделы">
+    <a class="tabbar__item" href="index.html" data-tab="index"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#home"></use></svg></span>Главная</a>
+    <a class="tabbar__item" href="afisha.html" data-tab="afisha"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#list"></use></svg></span>Афиша</a>
+    <a class="tabbar__item" href="karta.html" data-tab="karta"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#map"></use></svg></span>Карта</a>
+    <a class="tabbar__item" href="sobiraemsya.html" data-tab="sobiraemsya"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#users"></use></svg></span>Собираемся</a>
+    <a class="tabbar__item" href="plan.html" data-tab="plan"><span class="tabbar__icon"><svg class="icon" aria-hidden="true"><use href="#heart"></use></svg><span class="icon-button__count" data-plan-count hidden>0</span></span>Мой план</a>
+  </nav>
+
+  <div class="float-contacts" data-float-contacts hidden>
+    <div class="float-contacts__list" id="float-contacts-list">
+      <a class="float-contacts__button float-contacts__item float-contacts__item--telegram" href="https://t.me/kudapoidembot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+      <a class="float-contacts__button float-contacts__item float-contacts__item--max" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><svg class="icon" aria-hidden="true"><use href="#max"></use></svg></a>
+    </div>
+    <div class="float-contacts__base">
+      <button class="float-contacts__button float-contacts__toggle" type="button" aria-expanded="false" aria-controls="float-contacts-list" aria-label="Связь" data-float-toggle><svg class="icon float-contacts__icon float-contacts__icon--open" aria-hidden="true"><use href="#chat"></use></svg><svg class="icon float-contacts__icon float-contacts__icon--close" aria-hidden="true"><use href="#close"></use></svg></button>
+      <button class="float-contacts__button float-contacts__top" type="button" aria-label="Наверх" data-to-top><svg class="icon" aria-hidden="true"><use href="#arrow-up"></use></svg></button>
+    </div>
+  </div>
+
+  <!-- org-dialog -->
+  <dialog class="dialog dialog--form" id="zayavka-dialog" aria-labelledby="zayavka-dialog-title">
+    <div class="dialog__head">
+      <h2 class="title title--size_h3" id="zayavka-dialog-title">Заявка на событие</h2>
+      <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+    </div>
+    <div class="dialog__body" data-org-card>
+      <!-- org-form -->
+      <form class="form" data-org-form novalidate>
+        <label class="field form__wide">
+          <span class="field__label">Название</span>
+          <input class="field__input" type="text" name="title" maxlength="120" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Дата</span>
+          <input class="field__input" type="date" name="date" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Время начала</span>
+          <input class="field__input" type="time" name="time" data-check>
+        </label>
+        <div class="field">
+          <span class="field__label">Категория</span>
+          <div data-org-cat></div>
+        </div>
+        <label class="field">
+          <span class="field__label">Цена</span>
+          <input class="field__input" type="text" name="price" maxlength="60" placeholder="Например, от 500 ₽ или бесплатно" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Площадка</span>
+          <input class="field__input" type="text" name="place" maxlength="120" data-check>
+        </label>
+        <label class="field">
+          <span class="field__label">Адрес</span>
+          <input class="field__input" type="text" name="addr" maxlength="160" placeholder="Улица и дом" data-check>
+        </label>
+        <label class="field form__wide">
+          <span class="field__label">Описание</span>
+          <textarea class="field__input field__input--area" name="desc" maxlength="700" placeholder="Что будет и для кого" data-check></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Ссылка на билеты</span>
+          <input class="field__input" type="url" name="tickets" maxlength="300" placeholder="https://">
+        </label>
+        <label class="field">
+          <span class="field__label">Контакт для связи</span>
+          <input class="field__input" type="text" name="contact" maxlength="60" placeholder="@ник, телефон или почта" autocomplete="tel" data-kind="contact" data-check>
+        </label>
+        <div class="form__trap" aria-hidden="true">
+          <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="check form__wide">
+          <input class="check__input" type="checkbox" name="consent" data-check>
+          <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+          <span class="check__text">Даю согласие на обработку персональных данных</span>
+        </label>
+        <button class="button form__submit" type="submit">Отправить на проверку</button>
+      </form>
+      <!-- /org-form -->
+    </div>
+  </dialog>
+  <!-- /org-dialog -->
+
+  <script src="js/data.js?v=4"></script>
+  <script src="js/ui.js?v=4"></script>
+  <script src="js/contacts.js?v=4"></script>
+  <script src="js/select.js?v=4"></script>
+  <script src="js/filters.js?v=4"></script>
+  <script src="js/forms.js?v=4"></script>
+  <script src="js/zayavka.js?v=4"></script>
+  <script src="js/moi-zayavki.js?v=4"></script>
+</body>
+</html>

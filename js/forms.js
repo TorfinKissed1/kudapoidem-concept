@@ -1,6 +1,7 @@
 /* Формы заявки и сбора: проверка полей, маска телефона, приманка для ботов.
    Ошибка показывается только красной рамкой поля. В прототипе форма никуда не отправляется:
-   после проверки показывается экран «отправлено», данные остаются в браузере до перезагрузки. */
+   после проверки показывается экран «отправлено», а в «Мои заявки» (KP.myRequests, localStorage) страница
+   дописывает запись без контакта, описания и адреса. */
 (function (KP) {
   const USERNAME = /^@[A-Za-z0-9_]{5,32}$/;
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -102,5 +103,33 @@
     });
   }
 
+  /* «Мои заявки»: что отправлено из этого браузера, от новых к старым. */
+  const myRequests = {
+    KEY: 'kp_my_requests_v1',
+    MAX: 50,
+    KINDS: ['request', 'gather'],
+    list() {
+      try {
+        const list = JSON.parse(localStorage.getItem(this.KEY) || '[]');
+        // Запись могли поправить руками в инструментах браузера: битая не должна ронять страницу.
+        return Array.isArray(list)
+          ? list.filter((item) => item && this.KINDS.includes(item.kind) && typeof item.title === 'string' && Number.isFinite(item.sent))
+          : [];
+      } catch {
+        return [];
+      }
+    },
+    write(list) {
+      try {
+        localStorage.setItem(this.KEY, JSON.stringify(list));
+      } catch {
+        // Приватный режим Safari без хранилища: экран «на проверке» покажется, просто записи в списке не будет.
+      }
+    },
+    add(entry) { this.write([entry, ...this.list()].slice(0, this.MAX)); },
+    clear() { this.write([]); },
+  };
+
   KP.forms = { bind, formatPhone, phoneDigits };
+  KP.myRequests = myRequests;
 })(window.KP = window.KP || {});

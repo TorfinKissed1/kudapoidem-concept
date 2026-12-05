@@ -1,0 +1,25 @@
+    <section class="hero hero--compact">
+      <img class="hero__photo hero__photo--inner" src="img/hero-inner.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">Мои заявки</h1>
+          <p class="hero__lead">События и сборы, которые вы отправили на проверку</p>
+          <a class="button hero__action" href="organizatoram.html#zayavka">Разместить событие <svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+        </div>
+        <p class="hero__script" aria-hidden="true">Город<br>впечатлений!</p>
+      </div>
+    </section>
+
+    <div class="container mine" data-mine>
+      <div class="mine__full" data-mine-full hidden>
+        <div class="mine__bar">
+          <p class="mine__note">Список хранится только в этом браузере</p>
+          <button class="button button--ghost mine__clear" type="button" data-mine-clear>Очистить список</button>
+        </div>
+        <ol class="mine__list" data-mine-list></ol>
+      </div>
+      <div class="empty empty--page" data-mine-empty tabindex="-1" hidden>
+        <p class="empty__title">Заявок пока нет</p>
+        <p class="empty__text">Здесь появятся события и сборы, которые вы отправите из этого браузера</p>
+      </div>
+    </div>

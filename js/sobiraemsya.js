@@ -30,7 +30,10 @@
         <span class="done__icon">${icon('check', 'icon--size_l')}</span>
         <p class="title title--size_h3">Сбор на проверке</p>
         <p class="done__text">Посмотрим его и опубликуем на сайте и в боте. Участники напишут вам в указанный контакт.</p>
-        <button class="button button--ghost" type="button" data-close>Хорошо</button>
+        <div class="done__actions">
+          <a class="button button--ghost" href="moi-zayavki.html">Мои заявки</a>
+          <button class="button button--ghost" type="button" data-close>Хорошо</button>
+        </div>
       </div>`;
   }
 
@@ -45,7 +48,11 @@
     const dialog = bindDialog(document.getElementById('gather-form-dialog'));
     const body = dialog.querySelector('[data-gather-body]');
     const formHtml = body.innerHTML;
-    const mount = () => KP.forms.bind(body.querySelector('[data-gather-form]'), () => showDone(body));
+    const mount = () => KP.forms.bind(body.querySelector('[data-gather-form]'), (data) => {
+      // data пустая, когда сработала приманка для ботов: экран тот же, в список ничего не пишем.
+      if (data) KP.myRequests.add({ kind: 'gather', title: data.title, date: data.date, time: data.time, sent: Date.now() });
+      showDone(body);
+    });
     mount();
     // Закрыли окно после отправки: в следующий раз открывается чистая форма.
     dialog.addEventListener('close', () => {
