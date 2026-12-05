@@ -43,6 +43,12 @@
   }
 }
 
+/* Лента рядом с боковой плашкой (главная): три в ряд, иначе карточка уже 250 px и цена «Бесплатно» не влезает
+   рядом с кнопкой */
+.rail--three > * {
+  flex-basis: calc((100% - 2 * var(--rail-gap)) / 3);
+}
+
 @media (max-width: 768px) {
   .rail {
     --rail-pad: var(--gutter);
@@ -104,11 +110,30 @@
   left: 10px;
 }
 
+/* Справа внизу фото место под кружок возраста */
 .card__cat {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  max-width: calc(100% - 20px);
+  max-width: calc(100% - 64px);
+}
+
+/* Возраст кружком в правом нижнем углу фото, как метка «6+» в прототипе */
+.card__age {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .card__like {

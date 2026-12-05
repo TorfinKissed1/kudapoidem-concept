@@ -2,7 +2,7 @@
    Панель рисуется в несколько мест сразу (сбоку и в окне на телефоне) из одного состояния. */
 (function (KP) {
   const { CATS, DISTS } = KP.data;
-  const { esc, upcoming, whenRange, category, plural, ISO_DATE, isoDate, dayName } = KP.ui;
+  const { esc, upcoming, whenRange, openSoon, category, plural, ISO_DATE, isoDate, dayName } = KP.ui;
   const { nsk, dayStart } = KP.data;
 
   const WHEN = [
@@ -78,6 +78,7 @@
   function matches(ev, state) {
     const range = whenRange(state.when);
     if (range && !(ev.e > range[0] && ev.s < range[1])) return false;
+    if (state.when === 'now' && !openSoon(ev)) return false;
     if (!matchesTime(ev, state.time)) return false;
     if (state.cats.length && !state.cats.includes(category(ev.cat).id)) return false;
     if (state.dist && ev.dist !== state.dist) return false;

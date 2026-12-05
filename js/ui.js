@@ -46,6 +46,31 @@
     return `${WEEKDAYS[nsk(ms).getUTCDay()]}, ${fmtDate(ms, true)}`;
   }
 
+  // «Прямо сейчас» как в прототипе: идёт или начнётся в ближайшие 2 часа.
+  const NOW_AHEAD = 2 * 3600000;
+
+  /* Часы работы долгого события, минуты от полуночи [from, to): каждый день с часа начала до часа конца.
+     Конец раньше начала значит работу через полночь (to больше 1440), одинаковые часы значат весь день. */
+  function dayWindow(ev) {
+    const start = nsk(ev.s);
+    const end = nsk(ev.e);
+    const from = start.getUTCHours() * 60 + start.getUTCMinutes();
+    // 23:59:59 это конец дня: окно до полуночи, а не до 23:59.
+    const to = end.getUTCHours() * 60 + end.getUTCMinutes() + (end.getUTCSeconds() ? 1 : 0);
+    if (to === from) return [0, 1440];
+    return [from, to < from ? to + 1440 : to];
+  }
+
+  // Долгое событие в «Сейчас» только в свои часы работы или за 2 часа до открытия.
+  function openSoon(ev) {
+    if (!ev.long) return true;
+    const [from, to] = dayWindow(ev);
+    const now = nsk(Date.now());
+    const start = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const end = start + NOW_AHEAD / 60000;
+    return [0, 1440, -1440].some((shift) => from < end + shift && to > start + shift);
+  }
+
   function isNow(ev) {
     const now = Date.now();
     return ev.s <= now && ev.e > now;
@@ -87,7 +112,7 @@
       const start = Date.UTC(year, month - 1, day) - OFF;
       return [Math.max(start, now), start + DAY];
     }
-    if (when === 'now') return [now, now + 1];
+    if (when === 'now') return [now, now + NOW_AHEAD];
     if (when === 'today') return [now, dayStart(1)];
     if (when === 'tomorrow') return [dayStart(1), dayStart(2)];
     if (when === 'weekend') return weekendRange();
@@ -196,6 +221,7 @@
           <span class="tag tag--badge ${mark.modifier} card__badge">${esc(mark.text)}</span>
           <span class="tag tag--light card__cat">${esc(category(ev.cat).name)}</span>
           ${likeHtml(ev.id, 'card__like')}
+          ${ev.age !== undefined ? `<span class="card__age">${Number(ev.age)}+</span>` : ''}
         </div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="sobytie.html?id=${encodeURIComponent(ev.id)}">${esc(ev.t)}</a></h3>
@@ -585,7 +611,7 @@
   }
 
   KP.ui = {
-    BOT, esc, icon, plural, fmtTime, fmtDate, dayName, dayOffset, whenText, isNow, whenRange, category, eventImage,
+    BOT, esc, icon, plural, fmtTime, fmtDate, dayName, dayOffset, whenText, isNow, openSoon, whenRange, category, eventImage,
     upcoming, findEvent, priceText, plan, going, cardHtml, metaHtml, gatherHtml, likeHtml, catTagHtml,
     ISO_DATE, isoDate, openDialog, closeDialog, mountDialog, bindDialog, dialogHead, sheetHtml, toast, share, reveal, reduceMotion, raiseLayer, lowerLayer,
   };
