@@ -357,6 +357,20 @@
     document.addEventListener('pointercancel', (event) => release(event, true));
   }
 
+  /* Верхний слой для выпадающих панелей. Панель внутри блока с z-index (подбор на первом экране) иначе
+     уходила под соседний блок с z-index побольше (плашку категорий), а внутри окна с прокруткой обрезалась
+     бы его краем. Браузер без popover оставляет панель с position: fixed. */
+
+  function raiseLayer(node) {
+    if (!node.showPopover) return;
+    if (!node.popover) node.popover = 'manual';
+    if (!node.matches(':popover-open')) node.showPopover();
+  }
+
+  function lowerLayer(node) {
+    if (node.hidePopover && node.matches(':popover-open')) node.hidePopover();
+  }
+
   /* Сообщения внизу экрана */
 
   let toastTimer;
@@ -573,7 +587,7 @@
   KP.ui = {
     BOT, esc, icon, plural, fmtTime, fmtDate, dayName, dayOffset, whenText, isNow, whenRange, category, eventImage,
     upcoming, findEvent, priceText, plan, going, cardHtml, metaHtml, gatherHtml, likeHtml, catTagHtml,
-    ISO_DATE, isoDate, openDialog, closeDialog, mountDialog, bindDialog, dialogHead, sheetHtml, toast, share, reveal, reduceMotion,
+    ISO_DATE, isoDate, openDialog, closeDialog, mountDialog, bindDialog, dialogHead, sheetHtml, toast, share, reveal, reduceMotion, raiseLayer, lowerLayer,
   };
 
   document.addEventListener('DOMContentLoaded', init);

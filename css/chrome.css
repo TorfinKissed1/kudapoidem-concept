@@ -753,12 +753,18 @@
   transform: rotate(180deg);
 }
 
+/* Панель открывается в верхнем слое (popover, см. select.js): поверх плашек со своим z-index и вне
+   контейнеров с overflow. Сброс правил браузера для popover: место задаёт скрипт. */
 .select__panel {
   position: fixed;
+  inset: auto;
   z-index: var(--z-float);
   display: none;
   max-height: 320px;
+  margin: 0;
   padding: 6px;
+  border: 0;
+  color: inherit;
   border-radius: var(--radius-m);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);

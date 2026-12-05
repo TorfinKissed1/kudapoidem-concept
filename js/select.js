@@ -2,7 +2,7 @@
    открывается окном на весь экран. Работает через делегирование, поэтому годится и для разметки,
    которую рисует скрипт. Выбор сообщается событием kp:select на корневом .select, в detail лежит value. */
 (function (KP) {
-  const { esc, icon, mountDialog, dialogHead, openDialog, closeDialog } = KP.ui;
+  const { esc, icon, mountDialog, dialogHead, openDialog, closeDialog, raiseLayer, lowerLayer } = KP.ui;
   // animationend приходит не всегда (iPhone, свёрнутая вкладка): без таймера список застрял бы закрывающимся.
   const CLOSE_FALLBACK = 500;
   const phone = matchMedia('(max-width: 768px)');
@@ -50,6 +50,7 @@
     select.classList.remove('select--closing');
     place(select);
     select.classList.add('select--open');
+    raiseLayer(select.querySelector('.select__panel'));
     select.querySelector('[data-select-button]').setAttribute('aria-expanded', 'true');
     opened = select;
   }
@@ -59,21 +60,28 @@
     select.querySelector('[data-select-button]').setAttribute('aria-expanded', 'false');
     if (opened === select) opened = null;
     const panel = select.querySelector('.select__panel');
-    const finish = () => select.classList.remove('select--open', 'select--closing');
+    // Скрытая панель роняет фокус на body, и Tab начинает с начала страницы: возвращаем его на кнопку.
+    if (panel.contains(document.activeElement)) select.querySelector('[data-select-button]').focus();
+    const finish = () => {
+      select.classList.remove('select--open', 'select--closing');
+      lowerLayer(panel);
+    };
     if (instant || reduceMotion.matches) return finish();
     select.classList.add('select--closing');
     const done = () => {
       panel.removeEventListener('animationend', done);
       clearTimeout(timer);
-      finish();
+      // Список успели открыть снова, пока он закрывался: закрывать уже нечего.
+      if (select.classList.contains('select--closing')) finish();
     };
     const timer = setTimeout(done, CLOSE_FALLBACK);
     panel.addEventListener('animationend', done);
   }
 
-  function choose(select, value) {
+  // Ставит значение без события kp:select: скрипт страницы меняет список сам (сброс, соседний чип).
+  function set(select, value) {
     const option = select.querySelector(`.select__option[data-value="${CSS.escape(value)}"]`);
-    if (!option) return;
+    if (!option) return false;
     select.querySelectorAll('.select__option').forEach((node) => {
       const active = node === option;
       node.classList.toggle('select__option--active', active);
@@ -81,6 +89,11 @@
     });
     select.dataset.value = value;
     select.querySelector('[data-select-label]').textContent = option.textContent;
+    return true;
+  }
+
+  function choose(select, value) {
+    if (!set(select, value)) return;
     select.dispatchEvent(new CustomEvent('kp:select', { bubbles: true, detail: { value } }));
   }
 
@@ -132,17 +145,76 @@
     }
   });
 
+  /* Клавиатура по образцу WAI-ARIA для кнопки со списком. Enter и пробел на пункте не перехватываются:
+     пункт это кнопка, и браузер нажимает её так же, как мышь. */
+
+  const OPEN_KEYS = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
+  // Пробел нажимает кнопку на отпускании, а к отпусканию фокус уже на пункте: без этой пометки
+  // браузер мог бы выбрать пункт сразу после открытия.
+  let spaceOpened = false;
+
+  function focusOption(options, index) {
+    const option = options[Math.max(0, Math.min(index, options.length - 1))];
+    if (option) option.focus();
+  }
+
+  function openByKey(select) {
+    if (phone.matches) {
+      openChoice(select);
+      const options = [...choice.querySelectorAll('.choice__option')];
+      return focusOption(options, options.findIndex((option) => option.classList.contains('choice__option--active')));
+    }
+    if (!select.classList.contains('select--open')) open(select);
+    const options = [...select.querySelectorAll('.select__option')];
+    focusOption(options, options.findIndex((option) => option.classList.contains('select__option--active')));
+  }
+
+  function moveInList(event, list) {
+    const options = [...list.querySelectorAll('[role="option"]')];
+    const index = options.indexOf(document.activeElement);
+    const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    focusOption(options, next);
+  }
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && opened) close(opened);
+    if (event.key === 'Escape') {
+      if (!opened) return;
+      // Список в окне: Esc закрывает только список, а не окно под ним.
+      event.preventDefault();
+      return close(opened);
+    }
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('[data-select-button]');
+    if (button && OPEN_KEYS.includes(event.key)) {
+      event.preventDefault();
+      spaceOpened = event.key === ' ';
+      return openByKey(button.closest('[data-select]'));
+    }
+    const list = event.target.closest('.select__panel, [data-choice-list]');
+    if (!list) return;
+    // Без мгновенного закрытия Tab ушёл бы с кнопки в пункты ещё видимой закрывающейся панели.
+    if (event.key === 'Tab') return opened && close(opened, true);
+    moveInList(event, list);
   });
 
-  // Прокрутка уводит кнопку из-под панели: панель закрывается.
+  document.addEventListener('keyup', (event) => {
+    if (event.key !== ' ' || !spaceOpened) return;
+    spaceOpened = false;
+    event.preventDefault();
+  });
+
+  // При прокрутке панель идёт за кнопкой и закрывается, только когда кнопка ушла с экрана. Закрытие на любую
+  // прокрутку гасило список сразу после открытия, если страница ещё докручивалась (возврат «Назад», инерция).
   document.addEventListener('scroll', (event) => {
     if (!opened) return;
     if (event.target instanceof Element && event.target.closest('.select__panel')) return;
-    close(opened, true);
+    const box = opened.querySelector('[data-select-button]').getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) close(opened, true);
+    else place(opened);
   }, true);
   window.addEventListener('resize', () => { if (opened) close(opened, true); });
 
-  KP.select = { html, close };
+  KP.select = { html, close, set };
 })(window.KP = window.KP || {});
