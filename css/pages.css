@@ -813,6 +813,23 @@
   flex-shrink: 0;
 }
 
+.notice__text {
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+}
+
+.notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: var(--space-s);
+}
+
+/* «Сроки» под картой: отступ от карты как между секциями */
+.map-deadline {
+  margin-top: var(--space-section);
+}
+
 .notice__art {
   flex: 0 1 360px;
   align-self: flex-end;
@@ -839,6 +856,15 @@
 
   .notice__button {
     width: 100%;
+  }
+
+  .notice__actions {
+    width: 100%;
+    padding-bottom: var(--space-xs);
+  }
+
+  .notice__actions .button {
+    flex: 1 1 100%;
   }
 }
 

@@ -4,6 +4,8 @@
   const { gatherHtml, whenRange, icon, bindDialog, reveal } = KP.ui;
   const WHEN = [
     { value: 'all', label: 'Все' },
+    // У сбора есть только начало: «Прямо сейчас» значит «начнётся в ближайшие 2 часа».
+    { value: 'now', label: 'Прямо сейчас' },
     { value: 'today', label: 'Сегодня' },
     { value: 'tomorrow', label: 'Завтра' },
     { value: 'weekend', label: 'На выходных' },

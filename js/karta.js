@@ -1,5 +1,6 @@
 /* Карта событий на API Яндекс Карт 2.1. Метки красятся цветом категории, карточки под картой повторяют фильтры.
-   «Рядом со мной» спрашивает место у браузера и сортирует карточки по расстоянию по прямой.
+   «Рядом со мной» спрашивает место у браузера и сортирует карточки по расстоянию по прямой. Радиус оставляет
+   события не дальше выбранных километров; без места выбор радиуса сначала спрашивает место.
    Без карты (API не загрузился) фильтры и карточки работают как обычно. */
 (function (KP) {
   const { CATS, DISTS } = KP.data;
@@ -8,6 +9,8 @@
   const CENTER = [55.03, 82.92];
   const EARTH_KM = 6371;
   const MAX_FIT_ZOOM = 14;
+  const RADII = [1, 3, 5, 10];
+  const MAP_WHEN = ['now', 'today', 'tomorrow', 'weekend', 'week'];
   const LIST_TITLES = { all: 'События на карте', now: 'Прямо сейчас в Новосибирске', today: 'Сегодня в Новосибирске',
     tomorrow: 'Завтра в Новосибирске', weekend: 'На выходных', week: 'На этой неделе' };
 
@@ -17,6 +20,8 @@
   let markerLayout = null;
   let me = null;
   let meMark = null;
+  // Радиус в км, 0 значит любой.
+  let radius = 0;
   const byId = new Map();
 
   // Гаверсинус: расстояние по прямой, дорог и мостов не знает, поэтому подписано «по прямой».
@@ -71,7 +76,7 @@
     return `
       <div class="filters__group">
         <p class="filters__title">Дата</p>
-        <div class="chips">${F.whenChipsHtml(state, ['today', 'weekend', 'week'], 'chips__item--size_s')}</div>
+        <div class="chips">${F.whenChipsHtml(state, MAP_WHEN, 'chips__item--size_s')}</div>
         ${F.dateSelectHtml(state)}
       </div>
       <fieldset class="filters__group">
@@ -86,6 +91,12 @@
           <span class="switch__label">${icon('navigate', 'icon--size_s')}Рядом со мной</span><span class="switch__track"></span>
         </button>
       </div>
+      <div class="filters__group">
+        <p class="filters__title">Радиус</p>
+        <div class="chips">${[0, ...RADII].map((km) => `
+          <button class="chips__item chips__item--size_s ${km === radius ? 'chips__item--active' : ''}" type="button"
+            data-map-radius="${km}" aria-pressed="${km === radius}">${km ? `${km} км` : 'Любой'}</button>`).join('')}</div>
+      </div>
       <button class="button button--ghost button--size_s filters__reset" type="button" data-reset>${icon('refresh', 'icon--size_s')}Сбросить фильтры</button>`;
   }
 
@@ -97,7 +108,9 @@
   function events() {
     const list = F.apply(state).filter((ev) => Number.isFinite(ev.lat) && Number.isFinite(ev.lng));
     if (!me) return list.map((ev) => ({ ev, km: null }));
-    return list.map((ev) => ({ ev, km: distanceKm(me, ev) })).sort((a, b) => a.km - b.km);
+    return list.map((ev) => ({ ev, km: distanceKm(me, ev) }))
+      .filter(({ km }) => !radius || km <= radius)
+      .sort((a, b) => a.km - b.km);
   }
 
   function renderMarks(list) {
@@ -165,19 +178,40 @@
     map.setCenter([me.lat, me.lng], 13, { duration: 300 });
   }
 
+  // С радиусом карта показывает всё, что в него вошло, а не центр на посетителе.
+  function renderNearby() {
+    render();
+    if (radius) fit();
+  }
+
   function toggleNear() {
     if (me) {
       me = null;
+      radius = 0;
       showMe();
       return render();
     }
-    if (!navigator.geolocation) return toast('Браузер не определяет местоположение');
+    if (!navigator.geolocation) {
+      radius = 0;
+      render();
+      return toast('Браузер не определяет местоположение');
+    }
     navigator.geolocation.getCurrentPosition((position) => {
       me = { lat: position.coords.latitude, lng: position.coords.longitude };
       showMe();
-      render();
+      renderNearby();
       toast('Сначала ближайшие к вам');
-    }, () => toast('Не удалось определить место'), { timeout: 10000, maximumAge: 60000 });
+    }, () => {
+      radius = 0;
+      render();
+      toast('Не удалось определить место');
+    }, { timeout: 10000, maximumAge: 60000 });
+  }
+
+  function setRadius(km) {
+    radius = km;
+    if (radius && !me) return toggleNear();
+    return renderNearby();
   }
 
   function toggleFull(box, on = !box.classList.contains('map-layout__map--full')) {
@@ -218,8 +252,11 @@
         return change({ cats: state.cats.includes(id) ? state.cats.filter((item) => item !== id) : [...state.cats, id] });
       }
       if (event.target.closest('[data-near]')) return toggleNear();
+      const km = event.target.closest('[data-map-radius]');
+      if (km) return setRadius(Number(km.dataset.mapRadius));
       if (event.target.closest('[data-reset]')) {
         me = null;
+        radius = 0;
         showMe();
         return change({ ...F.EMPTY, when: 'all' });
       }
