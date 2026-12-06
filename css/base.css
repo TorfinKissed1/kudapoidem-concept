@@ -640,21 +640,24 @@ input[type="search"]::-webkit-search-cancel-button {
   line-height: 1.45;
 }
 
-.check__link {
+.check__link,
+.form__link {
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color var(--transition);
 }
 
 @media (hover: hover) {
-  .check__link:hover {
+  .check__link:hover,
+  .form__link:hover {
     color: var(--color-accent);
   }
 }
 
 /* Вертикальный отступ у строчной ссылки расширяет область нажатия, не сдвигая строки. */
 @media (max-width: 768px) {
-  .check__link {
+  .check__link,
+  .form__link {
     padding-block: 6px;
   }
 }

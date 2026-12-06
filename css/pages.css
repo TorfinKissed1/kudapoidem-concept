@@ -1085,6 +1085,14 @@
   justify-self: start;
 }
 
+/* Соглашение принимается отправкой формы: галка нужна только согласию на обработку данных (152-ФЗ, ст. 9) */
+.form__note {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
 @media (max-width: 768px) {
   .form {
     grid-template-columns: 1fr;
