@@ -826,7 +826,7 @@
 }
 
 /* «Сроки» под картой: отступ от карты как между секциями */
-.map-deadline {
+.org-deadline {
   margin-top: var(--space-section);
 }
 
@@ -1341,4 +1341,33 @@
   .mine__clear {
     width: 100%;
   }
+}
+
+/* Текстовая страница «Документы»: теги внутри .prose, как у текста из редактора в теме. */
+
+.page-text {
+  padding-top: var(--space-section);
+}
+
+.page-text__body {
+  max-width: 880px;
+}
+
+.prose {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+
+.prose > * + * {
+  margin-top: var(--space-m);
+}
+
+.prose h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.prose > * + h2 {
+  margin-top: var(--space-l);
 }

@@ -9,7 +9,8 @@
   const CENTER = [55.03, 82.92];
   const EARTH_KM = 6371;
   const MAX_FIT_ZOOM = 14;
-  const RADII = [1, 3, 5, 10];
+  // Бегунок радиуса от 1 до RADIUS_MAX км, крайнее правое положение (RADIUS_MAX + 1) значит «любой».
+  const RADIUS_MAX = 10;
   const MAP_WHEN = ['now', 'today', 'tomorrow', 'weekend', 'week'];
   const LIST_TITLES = { all: 'События на карте', now: 'Прямо сейчас в Новосибирске', today: 'Сегодня в Новосибирске',
     tomorrow: 'Завтра в Новосибирске', weekend: 'На выходных', week: 'На этой неделе' };
@@ -71,6 +72,25 @@
       </label>`;
   }
 
+  function radiusText() {
+    return radius ? `${radius} км` : 'Любой';
+  }
+
+  function radiusFill() {
+    return `${(((radius || RADIUS_MAX + 1) - 1) / RADIUS_MAX) * 100}%`;
+  }
+
+  // Бегунки в боковой панели и в окне фильтров показывают один радиус. Во время перетаскивания панели не
+  // перерисовываются (иначе бегунок пропал бы из-под пальца), поэтому значение и подпись меняются на месте.
+  function paintRadius() {
+    document.querySelectorAll('[data-map-radius]').forEach((input) => {
+      input.value = String(radius || RADIUS_MAX + 1);
+      input.style.setProperty('--range-fill', radiusFill());
+      input.setAttribute('aria-valuetext', radiusText());
+      input.closest('[data-range]').querySelector('[data-range-value]').textContent = radiusText();
+    });
+  }
+
   function panelHtml() {
     const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
     return `
@@ -92,10 +112,12 @@
         </button>
       </div>
       <div class="filters__group">
-        <p class="filters__title">Радиус</p>
-        <div class="chips">${[0, ...RADII].map((km) => `
-          <button class="chips__item chips__item--size_s ${km === radius ? 'chips__item--active' : ''}" type="button"
-            data-map-radius="${km}" aria-pressed="${km === radius}">${km ? `${km} км` : 'Любой'}</button>`).join('')}</div>
+        <label class="range" data-range>
+          <span class="range__head"><span class="filters__title">Радиус</span><output class="range__value" data-range-value>${radiusText()}</output></span>
+          <input class="range__input" type="range" min="1" max="${RADIUS_MAX + 1}" step="1" value="${radius || RADIUS_MAX + 1}"
+            aria-label="Радиус" aria-valuetext="${radiusText()}" style="--range-fill:${radiusFill()}" data-map-radius>
+          <span class="range__scale" aria-hidden="true"><span>1 км</span><span>Любой</span></span>
+        </label>
       </div>
       <button class="button button--ghost button--size_s filters__reset" type="button" data-reset>${icon('refresh', 'icon--size_s')}Сбросить фильтры</button>`;
   }
@@ -208,12 +230,6 @@
     }, { timeout: 10000, maximumAge: 60000 });
   }
 
-  function setRadius(km) {
-    radius = km;
-    if (radius && !me) return toggleNear();
-    return renderNearby();
-  }
-
   function toggleFull(box, on = !box.classList.contains('map-layout__map--full')) {
     box.classList.toggle('map-layout__map--full', on);
     document.querySelector('[data-map-full-text]').textContent = on ? 'Свернуть карту' : 'Открыть карту в полный экран';
@@ -252,8 +268,6 @@
         return change({ cats: state.cats.includes(id) ? state.cats.filter((item) => item !== id) : [...state.cats, id] });
       }
       if (event.target.closest('[data-near]')) return toggleNear();
-      const km = event.target.closest('[data-map-radius]');
-      if (km) return setRadius(Number(km.dataset.mapRadius));
       if (event.target.closest('[data-reset]')) {
         me = null;
         radius = 0;
@@ -264,11 +278,22 @@
       const zoom = event.target.closest('[data-zoom]');
       if (zoom && map) map.setZoom(map.getZoom() + Number(zoom.dataset.zoom), { duration: 200, checkZoomRange: true });
     });
+    // Радиус без места бесполезен: место спрашиваем, когда бегунок отпустили, а не на каждом шаге.
     page.addEventListener('change', (event) => {
       const price = event.target.closest('[data-map-price]');
       if (price) change({ price: price.checked ? price.dataset.mapPrice : 'any' });
+      if (!event.target.matches('[data-map-radius]')) return;
+      if (radius && !me) toggleNear();
+      else if (radius) fit();
     });
     page.addEventListener('input', (event) => {
+      if (event.target.matches('[data-map-radius]')) {
+        const value = Number(event.target.value);
+        radius = value > RADIUS_MAX ? 0 : value;
+        paintRadius();
+        if (me) render({ typing: true });
+        return;
+      }
       if (!event.target.matches('[data-f-q]')) return;
       Object.assign(state, { q: event.target.value.trim().slice(0, 80) });
       F.toUrl(state);

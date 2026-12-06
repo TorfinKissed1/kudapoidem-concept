@@ -6,16 +6,16 @@
   <title>Событие: Куда пойдём?</title>
   <meta name="theme-color" content="#f8f5ef">
   <link rel="icon" href="img/ui/favicon.svg" type="image/svg+xml">
-  <script src="js/preloader.js?v=11"></script>
-  <script src="js/i18n.js?v=11"></script>
+  <script src="js/preloader.js?v=12"></script>
+  <script src="js/i18n.js?v=12"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=11">
-  <link rel="stylesheet" href="css/chrome.css?v=11">
-  <link rel="stylesheet" href="css/card.css?v=11">
-  <link rel="stylesheet" href="css/pages.css?v=11">
-  <link rel="stylesheet" href="css/map.css?v=11">
+  <link rel="stylesheet" href="css/base.css?v=12">
+  <link rel="stylesheet" href="css/chrome.css?v=12">
+  <link rel="stylesheet" href="css/card.css?v=12">
+  <link rel="stylesheet" href="css/pages.css?v=12">
+  <link rel="stylesheet" href="css/map.css?v=12">
 </head>
 <body>
   <div class="preloader" aria-hidden="true"><svg class="preloader__mark"><use href="#logo"></use></svg></div>
@@ -271,9 +271,16 @@
         <a class="footer__contact" href="tel:+73830000000">+7 (383) 000-00-00</a>
         <a class="footer__contact" href="mailto:hello@example.com">hello@example.com</a>
       </p>
+      <nav class="footer__docs" aria-label="Документы">
+        <a class="footer__doc" href="dokumenty.html#politika">Политика обработки персональных данных</a>
+        <a class="footer__doc" href="dokumenty.html#soglasie">Согласие на обработку персональных данных</a>
+        <a class="footer__doc" href="dokumenty.html#soglashenie">Пользовательское соглашение</a>
+        <a class="footer__doc" href="dokumenty.html#reklama">Реклама на сайте</a>
+      </nav>
     </div>
     <div class="container footer__bottom">
       <span>© 2026 Куда пойдём? Новосибирск</span>
+      <p class="footer__note">Анонсы собраны из открытых источников и от организаторов. Время, цену и наличие мест уточняйте у организатора.</p>
     </div>
     <div class="footer__city" aria-hidden="true"></div>
   </footer>
@@ -373,7 +380,12 @@
         <label class="check form__wide">
           <input class="check__input" type="checkbox" name="consent" data-check>
           <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
-          <span class="check__text">Даю согласие на обработку персональных данных</span>
+          <span class="check__text">Даю согласие на <a class="check__link" href="dokumenty.html#soglasie" target="_blank" rel="noopener">обработку персональных данных</a></span>
+        </label>
+        <label class="check form__wide">
+          <input class="check__input" type="checkbox" name="terms" data-check>
+          <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+          <span class="check__text">Принимаю <a class="check__link" href="dokumenty.html#soglashenie" target="_blank" rel="noopener">пользовательское соглашение</a></span>
         </label>
         <button class="button form__submit" type="submit">Отправить на проверку</button>
       </form>
@@ -383,14 +395,14 @@
   <!-- /org-dialog -->
 
   <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
-  <script src="js/data.js?v=11"></script>
-  <script src="js/ui.js?v=11"></script>
-  <script src="js/contacts.js?v=11"></script>
-  <script src="js/lang.js?v=11"></script>
-  <script src="js/select.js?v=11"></script>
-  <script src="js/filters.js?v=11"></script>
-  <script src="js/forms.js?v=11"></script>
-  <script src="js/zayavka.js?v=11"></script>
-  <script src="js/sobytie.js?v=11"></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/ui.js?v=12"></script>
+  <script src="js/contacts.js?v=12"></script>
+  <script src="js/lang.js?v=12"></script>
+  <script src="js/select.js?v=12"></script>
+  <script src="js/filters.js?v=12"></script>
+  <script src="js/forms.js?v=12"></script>
+  <script src="js/zayavka.js?v=12"></script>
+  <script src="js/sobytie.js?v=12"></script>
 </body>
 </html>
