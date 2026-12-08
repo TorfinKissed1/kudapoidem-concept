@@ -44,8 +44,29 @@
     renderList();
   }
 
+  // Вид списка: карточки или строки. Класс стоит на .afisha, который перерисовка списка не трогает, поэтому
+  // карточки после фильтра сразу в нужном виде. Выбор помнит браузер.
+  const VIEW_KEY = 'kp-view';
+
+  function initView(root) {
+    const buttons = root.querySelectorAll('[data-view]');
+    const show = (view) => {
+      root.classList.toggle('afisha--list', view === 'list');
+      buttons.forEach((button) => {
+        button.classList.toggle('view-switch__button--active', button.dataset.view === view);
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      });
+    };
+    show(root.classList.contains('afisha--list') ? 'list' : 'cards');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      show(button.dataset.view);
+      try { localStorage.setItem(VIEW_KEY, button.dataset.view); } catch (e) { /* приватный режим: вид не запомнится */ }
+    }));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.querySelector('main');
+    initView(document.querySelector('[data-afisha]'));
     F.bind(page, state, render);
     bindDialog(document.getElementById('filters'));
     document.querySelector('[data-sort]').innerHTML = KP.select.html({ title: 'Сортировка', name: 'sort', value: sort, options: SORTS, iconName: 'sort' });
