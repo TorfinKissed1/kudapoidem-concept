@@ -99,12 +99,18 @@
     setText('[data-ev-place-name]', ev.place);
     setText('[data-ev-when-side]', whenText(ev));
     setText('[data-ev-place-side]', [ev.place, ev.addr].filter(Boolean).join(', '));
-    document.querySelectorAll('[data-ev-route]').forEach((link) => { link.href = `https://yandex.ru/maps/?rtext=~${ev.lat},${ev.lng}&rtt=auto`; });
+    // Маршрут по координатам, а не поиском по названию: площадку вроде «Сбор у метро» поиск не находит.
+    // Точку «откуда» оставляем пустой, её подставляет сама карта по местоположению. Событие без точки
+    // на карте ведём по адресу.
+    const hasPoint = Number.isFinite(ev.lat) && Number.isFinite(ev.lng);
+    const yandexTo = hasPoint ? `${ev.lat},${ev.lng}` : encodeURIComponent(`Новосибирск, ${ev.addr || ev.place}`);
+    document.querySelectorAll('[data-ev-route]').forEach((link) => { link.href = `https://yandex.ru/maps/?rtext=~${yandexTo}&rtt=auto`; });
     document.querySelector('[data-ev-bot]').href = BOT;
     setText('[data-ev-addr]', [ev.addr, ev.dist].filter(Boolean).join(', '));
     document.querySelector('[data-ev-hashtags]').innerHTML = (ev.tags || []).map((tag) => `<span class="tag">#${esc(tag)}</span>`).join('');
-    document.querySelector('[data-ev-2gis]').href = `https://2gis.ru/novosibirsk/search/${encodeURIComponent(`${ev.place}, ${ev.addr}`)}`;
-    document.querySelector('[data-ev-yandex]').href = `https://yandex.ru/maps/?pt=${ev.lng},${ev.lat}&z=16&l=map`;
+    document.querySelector('[data-ev-2gis]').href = hasPoint
+      ? `https://2gis.ru/novosibirsk/directions/points/%7C${ev.lng}%2C${ev.lat}`
+      : `https://2gis.ru/novosibirsk/search/${encodeURIComponent(`${ev.place}, ${ev.addr}`)}`;
     document.querySelector('[data-ev-more]').href = `afisha.html?cat=${cat.id}`;
     // Ссылка события из заявки организатора это «Ссылка на билеты»: у платного будущего события по ней покупают билет.
     if (ev.src) {
