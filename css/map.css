@@ -509,7 +509,7 @@
   position: relative;
   flex: 1 1 50%;
   min-width: 0;
-  min-height: 240px;
+  min-height: 400px;
   border-radius: var(--radius-l);
   background: var(--color-tile);
   box-shadow: var(--shadow-card);
@@ -562,7 +562,15 @@
 
   .event__map {
     flex: none;
-    height: 260px;
+    height: 380px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* На телефоне карта не выше половины экрана, иначе страницу не прокрутить мимо неё пальцем. */
+  .event__map {
+    height: min(340px, 50svh);
   }
 }
 
