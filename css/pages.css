@@ -878,6 +878,11 @@
   gap: 6px;
 }
 
+/* Категории в панели карты нужны только в окне: на компьютере над картой их лента. */
+.filters--side .filters__group--cats {
+  display: none;
+}
+
 .filters-dialog__foot {
   display: flex;
   gap: var(--space-s);
@@ -885,6 +890,7 @@
 
 .filters-dialog__foot .button {
   flex: 1 1 0;
+  padding: 0 var(--space-m);
 }
 
 /* Баннер «Не пропустите» и «Своё сообщество»: рисунок города стоит в строке, текст на него не наезжает */

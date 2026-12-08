@@ -91,15 +91,28 @@
     });
   }
 
+  // Панель выводится дважды, сбоку и в окне, одной разметкой: категории в ней видны только в окне, кнопка
+  // «Сбросить фильтры» стоит вне панели у боковой копии (karta.html), в окне сброс в нижней строке.
   function panelHtml() {
     const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
+    const cats = CATS.map((cat) => {
+      const active = state.cats.includes(cat.id);
+      return `<button class="chips__item chips__item--size_s ${active ? 'chips__item--active' : ''}" type="button" data-map-cat="${cat.id}" aria-pressed="${active}"
+        style="--cat-color:${cat.c}">${icon(cat.icon, 'icon--size_s map-cats__icon')}${esc(cat.n)}</button>`;
+    }).join('');
     return `
+      <div class="filters__group filters__group--cats">
+        <p class="filters__title">Категории</p>
+        <div class="chips">
+          <button class="chips__item chips__item--size_s ${state.cats.length ? '' : 'chips__item--active'}" type="button" data-map-cat="" aria-pressed="${!state.cats.length}">Все события</button>${cats}
+        </div>
+      </div>
       <div class="filters__group">
         <p class="filters__title">Дата</p>
         <div class="chips">${F.whenChipsHtml(state, MAP_WHEN, 'chips__item--size_s')}</div>
         ${F.dateSelectHtml(state)}
       </div>
-      <fieldset class="filters__group">
+      <fieldset class="filters__group filters__group--checks">
         <legend class="filters__title">Формат</legend>
         ${checkHtml('free', 'Бесплатно')}
         ${checkHtml('paid', 'Платно')}
@@ -118,8 +131,7 @@
             aria-label="Радиус" aria-valuetext="${radiusText()}" style="--range-fill:${radiusFill()}" data-map-radius>
           <span class="range__scale" aria-hidden="true"><span>1 км</span><span>Любой</span></span>
         </label>
-      </div>
-      <button class="button button--ghost button--size_s filters__reset" type="button" data-reset>${icon('refresh', 'icon--size_s')}Сбросить фильтры</button>`;
+      </div>`;
   }
 
   function listTitle() {
