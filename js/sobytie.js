@@ -106,9 +106,12 @@
     document.querySelector('[data-ev-2gis]').href = `https://2gis.ru/novosibirsk/search/${encodeURIComponent(`${ev.place}, ${ev.addr}`)}`;
     document.querySelector('[data-ev-yandex]').href = `https://yandex.ru/maps/?pt=${ev.lng},${ev.lat}&z=16&l=map`;
     document.querySelector('[data-ev-more]').href = `afisha.html?cat=${cat.id}`;
+    // Ссылка события из заявки организатора это «Ссылка на билеты»: у платного будущего события по ней покупают билет.
     if (ev.src) {
+      const sells = !ev.free && ev.e > Date.now();
       const source = document.querySelector('[data-ev-source]');
-      source.innerHTML = `Источник: <a class="event__source-link" href="${esc(ev.src)}" target="_blank" rel="noopener">пост НГС Афиши в Telegram</a>`;
+      source.innerHTML = `<a class="button event__tickets" href="${esc(ev.src)}" target="_blank" rel="noopener">${icon(sells ? 'ticket' : 'arrow-right', 'icon--size_s')}${sells ? 'Билеты' : 'Подробнее'}</a>
+        <p class="event__source">Источник: пост НГС Афиши в Telegram</p>`;
       source.hidden = false;
     }
     document.querySelector('[data-similar]').innerHTML = similar(ev).map((item) => cardHtml(item)).join('');

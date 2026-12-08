@@ -348,9 +348,19 @@
   font-size: var(--fs-small);
 }
 
-.event__source-link {
-  color: var(--color-accent);
-  font-weight: 600;
+/* Кнопка на сайт организатора под фактами: у платного события «Билеты», у остальных «Подробнее». На телефоне
+   правая колонка уходит под вкладки, поэтому кнопка стоит в верху карточки, а не в колонке. */
+.event__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+@media (max-width: 768px) {
+  .event__tickets {
+    width: 100%;
+  }
 }
 
 .event__side {
