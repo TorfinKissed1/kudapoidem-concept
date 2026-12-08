@@ -251,6 +251,13 @@
   }
 }
 
+/* Область нажатия на телефоне не меньше 44 px (остальное в chrome.css). */
+@media (max-width: 767px) {
+  .finder__reset {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 768px) {
   .finder {
     width: 100%;
