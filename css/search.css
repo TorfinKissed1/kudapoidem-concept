@@ -1,0 +1,115 @@
+/* Поиск на весь экран на телефоне (js/search-screen.js). Окно на весь экран берёт от .dialog: там же анимация
+   открытия и закрытия и отступ под вырезом экрана. */
+
+.search-screen__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m) var(--space-s) var(--space-s);
+  padding-top: max(var(--space-s), env(safe-area-inset-top));
+  border-bottom: 1px solid var(--color-line);
+}
+
+.search-screen__field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-screen__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-s) var(--space-m) max(var(--space-l), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.search-screen__row,
+.search-screen__event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.search-screen__row {
+  min-height: 56px;
+}
+
+.search-screen__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0 13px;
+  color: var(--color-muted);
+}
+
+.search-screen__image {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-s);
+  background: var(--color-tile);
+  color: var(--color-muted);
+  object-fit: cover;
+}
+
+.search-screen__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.search-screen__title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-screen__title--event {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.search-screen__sub {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-screen__price {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.search-screen__all {
+  gap: 6px;
+  width: 100%;
+  margin-top: var(--space-m);
+}
+
+.search-screen__empty {
+  padding: var(--space-xl) 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .search-screen__row:hover,
+  .search-screen__event:hover {
+    color: var(--color-accent);
+  }
+}
