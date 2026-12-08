@@ -844,6 +844,69 @@
 .catalog__main {
   flex: 1 1 auto;
   min-width: 0;
+  scroll-margin-top: calc(var(--header-height) + var(--space-m));
+}
+
+.catalog__pager {
+  margin-top: var(--space-xl);
+}
+
+/* Страницы выдачи: номера кружками как чипы, текущая красная, стрелки по краям */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+.pager__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--space-s);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.pager__item--current {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.pager__item--disabled {
+  background: var(--color-tile);
+  color: var(--color-muted);
+}
+
+.pager__gap {
+  min-width: 20px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .pager__item:not(.pager__item--current):not(.pager__item--disabled):hover {
+    border-color: var(--color-accent);
+  }
+}
+
+/* Узкий телефон: первая, текущая и последняя страницы и стрелки, соседи текущей прячутся */
+@media (max-width: 480px) {
+  .pager {
+    gap: 6px;
+  }
+
+  .pager__item--far {
+    display: none;
+  }
 }
 
 /* Пустая выдача тянется на экран (base.css, .empty--page), а фильтры остаются слева своей высоты. */
@@ -879,6 +942,55 @@
   margin-bottom: 2px;
   font-size: 15px;
   font-weight: 700;
+}
+
+/* «Показать ещё» под длинным списком категорий: текстовая кнопка, стрелка разворачивается, когда список открыт */
+.filters__more {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.filters__more-icon {
+  transition: transform var(--transition);
+}
+
+.filters__more--open .filters__more-icon {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .filters__more:hover {
+    color: var(--color-accent-dark);
+  }
+}
+
+.filters__appear {
+  animation: filters-appear 0.3s var(--ease-out);
+}
+
+.filters__disappear {
+  animation: filters-disappear 0.2s ease-in forwards;
+}
+
+@keyframes filters-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes filters-disappear {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .filters__reset {

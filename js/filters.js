@@ -34,6 +34,47 @@
     { value: '16', label: 'С 16 лет' },
   ];
 
+  // Длинный список категорий в фильтре свёрнут до CAT_LIMIT, остальные открывает кнопка. Выбранная категория
+  // из хвоста держит список открытым, иначе отметки не видно.
+  const CAT_LIMIT = 10;
+  let catsOpen = false;
+
+  function catsSplit(selected) {
+    const extra = CATS.slice(CAT_LIMIT);
+    return { main: CATS.slice(0, CAT_LIMIT), extra, open: catsOpen || extra.some((cat) => selected.includes(cat.id)) };
+  }
+
+  function catsMoreLabel(open, count) {
+    return open ? 'Свернуть' : `Показать ещё ${count}`;
+  }
+
+  function catsMoreHtml(extra, open) {
+    if (!extra.length) return '';
+    return `<button class="filters__more ${open ? 'filters__more--open' : ''}" type="button" data-cats-more="${extra.length}" aria-expanded="${open}">
+      <span data-cats-more-label>${catsMoreLabel(open, extra.length)}</span>${KP.ui.icon('chevron-down', 'icon--size_s filters__more-icon')}</button>`;
+  }
+
+  // Кнопка не перерисовывает панель: фокус остаётся на ней. Открытие меняет все копии панели сразу (сбоку и в окне).
+  function toggleCats(button) {
+    catsOpen = button.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('[data-cats-more]').forEach((more) => {
+      more.classList.toggle('filters__more--open', catsOpen);
+      more.setAttribute('aria-expanded', String(catsOpen));
+      more.querySelector('[data-cats-more-label]').textContent = catsMoreLabel(catsOpen, Number(more.dataset.catsMore));
+    });
+    // Пункты прячутся после анимации ухода: hidden сразу убрал бы их рывком.
+    const open = catsOpen;
+    document.querySelectorAll('[data-cat-extra]').forEach((item) => {
+      item.classList.remove('filters__appear', 'filters__disappear');
+      if (open) item.hidden = false;
+      item.classList.add(open ? 'filters__appear' : 'filters__disappear');
+      item.addEventListener('animationend', () => {
+        item.classList.remove('filters__appear', 'filters__disappear');
+        if (!catsOpen) item.hidden = true;
+      }, { once: true });
+    });
+  }
+
   // Значения из адреса не доверяем: неизвестное заменяется значением по умолчанию.
   function fromUrl() {
     const params = new URLSearchParams(location.search);
@@ -128,12 +169,14 @@
   }
 
   function panelHtml(state) {
-    const cats = CATS.map((cat) => `
-      <label class="check">
+    const { main, extra, open } = catsSplit(state.cats);
+    const catHtml = (cat, isExtra) => `
+      <label class="check" ${isExtra ? `data-cat-extra ${open ? '' : 'hidden'}` : ''}>
         <input class="check__input" type="checkbox" data-f-cat="${cat.id}" ${state.cats.includes(cat.id) ? 'checked' : ''}>
         <span class="check__box">${KP.ui.icon('check', 'icon--size_s')}</span>
         <span class="check__text"><span class="check__dot" style="--tag-color:${cat.c}"></span>${esc(cat.n)}</span>
-      </label>`).join('');
+      </label>`;
+    const cats = main.map((cat) => catHtml(cat, false)).join('') + extra.map((cat) => catHtml(cat, true)).join('') + catsMoreHtml(extra, open);
     const prices = PRICES.map((item) => `<button class="chips__item ${item.value === state.price ? 'chips__item--active' : ''}" type="button"
       data-f-price="${item.value}" aria-pressed="${item.value === state.price}">${item.label}</button>`).join('');
     const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
@@ -177,6 +220,8 @@
       if (when) return change({ when: when.dataset.fWhen });
       const price = event.target.closest('[data-f-price]');
       if (price) return change({ price: price.dataset.fPrice });
+      const more = event.target.closest('[data-cats-more]');
+      if (more) return toggleCats(more);
       if (event.target.closest('[data-reset]')) change({ ...EMPTY });
     });
     root.addEventListener('change', (event) => {
@@ -201,5 +246,5 @@
     });
   }
 
-  KP.filters = { WHEN, EMPTY, fromUrl, query, toUrl, apply, matches, activeCount, countText, whenChipsHtml, dateSelectHtml, timeSelectHtml, panelHtml, bind };
+  KP.filters = { WHEN, EMPTY, fromUrl, query, toUrl, apply, matches, activeCount, countText, whenChipsHtml, dateSelectHtml, timeSelectHtml, panelHtml, bind, catsSplit, catsMoreHtml, toggleCats };
 })(window.KP = window.KP || {});

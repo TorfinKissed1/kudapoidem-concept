@@ -95,17 +95,20 @@
   // «Сбросить фильтры» стоит вне панели у боковой копии (karta.html), в окне сброс в нижней строке.
   function panelHtml() {
     const dists = [{ value: '', label: 'Все районы' }, ...DISTS.map((dist) => ({ value: dist, label: dist }))];
-    const cats = CATS.map((cat) => {
+    const { main, extra, open } = F.catsSplit(state.cats);
+    const catHtml = (cat, isExtra) => {
       const active = state.cats.includes(cat.id);
       return `<button class="chips__item chips__item--size_s ${active ? 'chips__item--active' : ''}" type="button" data-map-cat="${cat.id}" aria-pressed="${active}"
-        style="--cat-color:${cat.c}">${icon(cat.icon, 'icon--size_s map-cats__icon')}${esc(cat.n)}</button>`;
-    }).join('');
+        style="--cat-color:${cat.c}" ${isExtra ? `data-cat-extra ${open ? '' : 'hidden'}` : ''}>${icon(cat.icon, 'icon--size_s map-cats__icon')}${esc(cat.n)}</button>`;
+    };
+    const cats = main.map((cat) => catHtml(cat, false)).join('') + extra.map((cat) => catHtml(cat, true)).join('');
     return `
       <div class="filters__group filters__group--cats">
         <p class="filters__title">Категории</p>
         <div class="chips">
           <button class="chips__item chips__item--size_s ${state.cats.length ? '' : 'chips__item--active'}" type="button" data-map-cat="" aria-pressed="${!state.cats.length}">Все события</button>${cats}
         </div>
+        ${F.catsMoreHtml(extra, open)}
       </div>
       <div class="filters__group">
         <p class="filters__title">Дата</p>
@@ -279,6 +282,8 @@
         if (!id) return change({ cats: [] });
         return change({ cats: state.cats.includes(id) ? state.cats.filter((item) => item !== id) : [...state.cats, id] });
       }
+      const more = event.target.closest('[data-cats-more]');
+      if (more) return F.toggleCats(more);
       if (event.target.closest('[data-near]')) return toggleNear();
       if (event.target.closest('[data-reset]')) {
         me = null;
