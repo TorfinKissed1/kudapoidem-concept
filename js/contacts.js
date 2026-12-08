@@ -36,6 +36,16 @@
       if (nextAway !== away) root.classList.toggle('float-contacts--away', (away = nextAway));
     };
 
+    // На Android ссылка MAX идёт через intent://: обычную https-ссылку приложению отдаёт только Chrome, Яндекс Браузер
+    // и встроенные браузеры открывают страницу max.ru с предложением установить приложение. Без приложения
+    // intent:// ведёт на ту же страницу. Новая вкладка под intent:// осталась бы пустой.
+    if (/Android/i.test(navigator.userAgent)) {
+      root.querySelectorAll('[data-android-href]').forEach((link) => {
+        link.href = link.dataset.androidHref;
+        link.removeAttribute('target');
+      });
+    }
+
     root.hidden = false;
     sync();
     window.addEventListener('scroll', sync, { passive: true });
