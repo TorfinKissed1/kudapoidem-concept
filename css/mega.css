@@ -1,0 +1,339 @@
+/* Меню «Категории»: кнопка в шапке (index.html), панель под шапкой на компьютере и лист на планшете и телефоне.
+   Разметку панели и листа собирает и открывает js/mega.js. */
+
+/* Кнопка. На компьютере таблетка с подписью, до 1024 круглая кнопка со значком: шапка там узкая. */
+
+.header__cats {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 42px;
+  padding: 0 18px 0 14px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.header__cats:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.header__cats-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+
+.header__cats--open {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.header__cats--open .header__cats-icon {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .header__cats:not(.header__cats--open):hover {
+    color: var(--color-accent);
+  }
+}
+
+/* Шапка не помещается (ui.js, initHeaderFit): от кнопки остаётся значок. До 1024 кнопка и так круглая, 44 px. */
+@media (min-width: 1025px) {
+  .header--compact-cats .header__cats {
+    padding: 0;
+    width: 42px;
+    justify-content: center;
+  }
+
+  .header--compact-cats .header__cats-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header__cats {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header__cats-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Панель под шапкой */
+
+.mega {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-top: var(--space-s);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+}
+
+.mega--open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.mega__inner {
+  display: flex;
+  gap: var(--space-xl);
+  max-height: calc(100dvh - var(--header-height) - var(--space-xl));
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mega__cats {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: var(--space-l);
+  border-right: 1px solid var(--color-line);
+}
+
+.mega__cat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.mega__cat-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--cat-color, var(--color-accent));
+}
+
+.mega__cat-name {
+  min-width: 0;
+}
+
+.mega__cat-arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.mega__cat--active {
+  background: var(--color-tile);
+}
+
+.mega__cat--active .mega__cat-arrow {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .mega__cat:hover,
+  .mega__sub:hover,
+  .mega__title:hover {
+    color: var(--color-accent);
+  }
+}
+
+.mega__pane {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+  min-width: 0;
+  padding-top: var(--space-s);
+}
+
+.mega__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  transition: color var(--transition);
+}
+
+.mega__subs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0 var(--space-l);
+  width: 100%;
+}
+
+.mega__sub {
+  display: block;
+  padding: var(--space-s) 0;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.mega__quick {
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .mega {
+    display: none;
+  }
+}
+
+/* Лист на планшете и телефоне */
+
+.mega-sheet__quick {
+  margin-bottom: var(--space-m);
+}
+
+.mega-sheet__item + .mega-sheet__item {
+  border-top: 1px solid var(--color-line);
+}
+
+.mega-sheet__cat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mega-sheet__cat::-webkit-details-marker {
+  display: none;
+}
+
+.mega-sheet__cat:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mega-sheet__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--cat-color, var(--color-accent));
+}
+
+.mega-sheet__chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-muted);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.mega-sheet__group[open]:not(.mega-sheet__group--closing) .mega-sheet__chevron {
+  transform: rotate(180deg);
+}
+
+.mega-sheet__subs {
+  padding: 0 0 var(--space-s) 34px;
+}
+
+.mega-sheet__group[open] .mega-sheet__subs {
+  animation: mega-subs-in 0.25s var(--ease-out);
+}
+
+.mega-sheet__group--closing[open] .mega-sheet__subs {
+  animation: mega-subs-out 0.2s ease-in forwards;
+}
+
+.mega-sheet__sub {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.mega-sheet__sub--all {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .mega-sheet__cat:hover,
+  .mega-sheet__sub:hover {
+    color: var(--color-accent);
+  }
+}
+
+@keyframes mega-subs-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mega-subs-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* На телефоне логотип, кнопка «Категории», «Мои заявки» и язык с длинными переводами («Менің өтінімдерім»)
+   прижимали язык к краю экрана: зазоры и поля кнопки языка меньше, на самых узких «Мои заявки» в две строки
+   шириной по самому длинному слову и логотип мельче. */
+@media (max-width: 480px) {
+  .header__inner {
+    gap: var(--space-s);
+  }
+
+  .lang-switch__button {
+    padding: 0 var(--space-xs);
+  }
+}
+
+@media (max-width: 374px) {
+  .header__requests {
+    width: min-content;
+    max-width: 5em;
+  }
+
+  .logo {
+    gap: var(--space-s);
+  }
+
+  .logo__text {
+    font-size: 14px;
+  }
+}

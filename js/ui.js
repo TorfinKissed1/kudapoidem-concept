@@ -559,17 +559,24 @@
   }
 
   // Длина пунктов шапки зависит от языка: казахский на 1440 не влезает, русский влезает и на 1240. Поэтому
-  // шапка ужимается по шагам, пока не поместится: второстепенные пункты, потом подпись «Мой план».
-  const HEADER_STEPS = ['header--compact-nav', 'header--compact-plan'];
+  // шапка ужимается по шагам, пока не поместится: подписи «Мой план» и «Категории», второстепенные пункты,
+  // последним «Мои заявки» в две строки.
+  const HEADER_STEPS = ['header--compact-plan', 'header--compact-cats', 'header--compact-nav', 'header--compact-requests'];
 
   function initHeaderFit() {
     const header = document.querySelector('.header');
     const inner = header && header.querySelector('.header__inner');
     if (!inner) return;
+    // scrollWidth не видит пункты, заехавшие в правый отступ контейнера: сверяем правый край пунктов с краем содержимого.
+    const overflows = () => {
+      const edge = inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight);
+      const right = Math.max(...[...inner.children].map((node) => node.getBoundingClientRect().right));
+      return inner.scrollWidth > inner.clientWidth || right > edge + 0.5;
+    };
     const fit = () => {
       header.classList.remove(...HEADER_STEPS);
       for (const step of HEADER_STEPS) {
-        if (inner.scrollWidth <= inner.clientWidth) break;
+        if (!overflows()) break;
         header.classList.add(step);
       }
     };

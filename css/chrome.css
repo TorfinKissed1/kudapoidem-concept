@@ -115,8 +115,8 @@
   }
 }
 
-/* Шапка не помещается в строку (ui.js, initHeaderFit): второстепенные пункты остаются в подвале, потом от
-   «Мой план» остаётся кружок, подпись слышит экранный диктор. */
+/* Шапка не помещается в строку (ui.js, initHeaderFit): от «Мой план» остаётся кружок, подпись слышит экранный
+   диктор; затем второстепенные пункты остаются только в подвале, последним «Мои заявки» встают в две строки. */
 .header--compact-plan .header__plan-text {
   position: absolute;
   width: 1px;
@@ -129,6 +129,25 @@
 
 .header--compact-nav .header__link--secondary {
   display: none;
+}
+
+/* До 1024 у «Мои заявки» свой перенос ниже, этот шаг только для компьютерной шапки. */
+@media (min-width: 1025px) {
+  .header--compact-requests .header__inner {
+    gap: var(--space-s);
+  }
+
+  .header--compact-requests .header__link {
+    padding: 0 6px;
+  }
+
+  .header--compact-requests .header__requests {
+    max-width: 9em;
+    font-size: var(--fs-caption);
+    line-height: 1.15;
+    text-align: right;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 1024px) {
