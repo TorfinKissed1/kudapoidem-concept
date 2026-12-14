@@ -39,14 +39,20 @@
   }
 
   // Соседи текущей помечены «дальними»: на узком телефоне они прячутся, остаются первая, текущая и последняя.
+  // Где между ними спрятались номера, а пропуска нет, стоит многоточие только для телефона.
   function pagerHtml(total) {
     if (total < 2) return '';
     const arrow = (number, dir, label) => (number < 1 || number > total
       ? `<span class="pager__item pager__item--disabled" aria-hidden="true">${icon(`arrow-${dir}`, 'icon--size_s')}</span>`
       : `<a class="pager__item" href="${pageHref(number)}" data-page="${number}" aria-label="${label}">${icon(`arrow-${dir}`, 'icon--size_s')}</a>`);
-    const items = pageNumbers(total).map((number) => {
+    const numbers = pageNumbers(total);
+    const at = numbers.indexOf(page);
+    const phoneGap = '<span class="pager__gap pager__gap--phone" aria-hidden="true">…</span>';
+    const before = page > 2 && !numbers.slice(0, at).includes(0) ? phoneGap : '';
+    const after = total - page > 1 && !numbers.slice(at + 1).includes(0) ? phoneGap : '';
+    const items = numbers.map((number) => {
       if (!number) return '<span class="pager__gap" aria-hidden="true">…</span>';
-      if (number === page) return `<span class="pager__item pager__item--current" aria-current="page">${number}</span>`;
+      if (number === page) return `${before}<span class="pager__item pager__item--current" aria-current="page">${number}</span>${after}`;
       const far = number !== 1 && number !== total ? 'pager__item--far' : '';
       return `<a class="pager__item ${far}" href="${pageHref(number)}" data-page="${number}">${number}</a>`;
     }).join('');
