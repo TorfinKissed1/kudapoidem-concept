@@ -470,6 +470,14 @@ input[type="search"]::-webkit-search-cancel-button {
   display: none;
 }
 
+/* Мышью ленту без полосы прокрутки не прокрутить: на компьютере таблетки переносятся, а не уходят за край. */
+@media (min-width: 1025px) {
+  .chips--rail {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
 .chips__item {
   display: inline-flex;
   flex-shrink: 0;
