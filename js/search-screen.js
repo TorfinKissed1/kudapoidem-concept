@@ -120,16 +120,33 @@
       origin = field;
       input.placeholder = field.placeholder;
       input.value = field.value;
-      // Без этого после закрытия фокус вернулся бы в поле страницы и снова открыл экран.
+      // Без этого после «Назад» фокус вернулся бы в поле страницы, и на телефоне снова выехала бы клавиатура.
       field.blur();
       ui.openDialog(screen);
       input.focus({ preventScroll: true });
       search();
     };
 
+    // Экран открывает касание или клик. Фокус с клавиатуры (Tab в узком окне, масштаб 200%) оставляет обычное
+    // поле с подсказками, иначе обход страницы Tab'ом выбрасывал бы в окно на весь экран.
+    let pressed = null;
     fields.forEach((field) => {
+      field.addEventListener('pointerdown', (event) => {
+        // Правая кнопка открывает меню вставки, а не экран.
+        if (event.button === 0) pressed = field;
+      });
+      // Касание ушло в прокрутку страницы: focus не придёт, а следующий фокус с клавиатуры не должен открыть экран.
+      field.addEventListener('pointercancel', () => {
+        pressed = null;
+      });
       field.addEventListener('focus', () => {
-        if (PHONE.matches) open(field);
+        const tap = pressed === field;
+        pressed = null;
+        if (tap && PHONE.matches) open(field);
+      });
+      // Поле уже в фокусе с клавиатуры: касание не даёт нового focus, экран открывает click.
+      field.addEventListener('click', () => {
+        if (PHONE.matches && !screen.open) open(field);
       });
     });
 
