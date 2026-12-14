@@ -470,6 +470,8 @@
   z-index: 1;
   display: flex;
   flex: 1 1 auto;
+  /* Шаги переносятся, а не выталкивают кнопки за край баннера на длинных языках у 1025 px. */
+  min-width: 0;
   flex-direction: column;
   gap: 10px;
   padding: 28px 0;
